@@ -19,7 +19,7 @@ const demos = {
 		load: () => import('./scenes/belt'),
 	},
 	percolation: {
-		info: 'Percolation on Z³ &mdash; open edges in an L³ box, largest cluster in gold; θ<sub>L</sub>(p) jumps near p<sub>c</sub> ≈ 0.2488',
+		info: 'Percolation on Z³ &mdash; open edges in an L³ box, largest cluster in gold; θ<sub>L</sub>(p) jumps near p<sub>c</sub> (≈ 0.2488 bond, 0.3116 site)',
 		load: () => import('./scenes/percolation'),
 	},
 	unitdistance: {
