@@ -14,6 +14,10 @@ const demos = {
 		info: 'Hopf fibration &mdash; each circle is the set of unit quaternions that rotate ẑ to one point of S²',
 		load: () => import('./scenes/hopf'),
 	},
+	zeta: {
+		info: 'Riemann zeta over the critical strip &mdash; height log|&zeta;(s)|, hue arg &zeta;(s); white dots are zeros on Re s = &frac12;',
+		load: () => import('./scenes/zeta'),
+	},
 } satisfies Record<string, { info: string; load: () => Promise<{ setup: DemoSetup }> }>;
 
 type DemoName = keyof typeof demos;
