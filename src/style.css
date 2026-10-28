@@ -14,8 +14,14 @@ canvas {
 
 #info {
   position: absolute;
-  top: 10px;
+  top: 46px; /* below the 36px nav bar */
   width: 100%;
   text-align: center;
   pointer-events: none;
+}
+
+/* lil-gui sits below the nav bar */
+.lil-gui.autoPlace {
+  top: 44px !important;
+  max-height: calc(100% - 52px) !important;
 }

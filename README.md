@@ -1,6 +1,14 @@
 # Quaternions
 
-Interactive three.js playground for quaternions. Switch demos with the panel or the URL hash:
+Interactive three.js playground for quaternions and some of the mathematics around them.
+
+- `/` – overview: every demo as a live, animated card (4 × 3 matrix on desktop). The SVG
+  thumbnails reuse the demos' own math modules; they animate only while visible and respect
+  `prefers-reduced-motion`.
+- `/lab/#name` – the lab: one shared renderer, switch demos with the one-line nav bar.
+  Old `/#name` links redirect here.
+
+Demos (registry in `src/demos.ts`):
 
 - `#slerp` – interpolate a cube between two orientations (shortest vs long path, rotation axis)
 - `#hopf` – the Hopf fibration S³ → S²: every point of S² has a circle of unit quaternions
@@ -24,7 +32,7 @@ Anything about 2026 research results is labelled on screen as claim/preprint whe
 and the illustrations do not reproduce those proofs or constructions.
 
 Each demo is a module in `src/scenes/` exporting `setup(ctx)`; `src/main.ts` owns the
-renderer, camera, controls and GUI.
+renderer, camera, controls and GUI. The overview lives in `src/overview/`, the nav bar in `src/nav.ts`.
 
 ```bash
 npm install

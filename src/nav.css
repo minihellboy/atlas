@@ -1,0 +1,61 @@
+.topnav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px;
+  background: rgba(14, 14, 19, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #23232d;
+  font: 13px/1 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.topnav a {
+  color: #9a9aaa;
+  text-decoration: none;
+}
+
+.topnav a:hover {
+  color: #e8e8f0;
+}
+
+.topnav .brand {
+  color: #c8c8d4;
+  letter-spacing: 0.01em;
+}
+
+.topnav .brand b {
+  color: #f0f0f6;
+  font-weight: 650;
+}
+
+.topnav .links {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topnav .links a {
+  padding: 6px 9px;
+  border-radius: 5px;
+}
+
+.topnav .links a.active,
+.topnav .brand.active b {
+  color: #fff;
+}
+
+.topnav .links a.active {
+  background: #262633;
+}
+
+.topnav .note {
+  margin-left: auto;
+  color: #5c5c6c;
+  font: 11px ui-monospace, monospace;
+}

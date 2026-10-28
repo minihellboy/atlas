@@ -1,0 +1,186 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0f;
+  --card: #121218;
+  --line: #23232d;
+  --text: #d6d6e0;
+  --muted: #8a8a9a;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, sans-serif;
+}
+
+#app {
+  padding: 48px 16px 16px;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  color: #f2f2f8;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+header .legend {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+/* 4 × 3 matrix on desktop: 11 demos + about. Thumbnails shrink so the
+   whole lab fits one screen height. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+a.card:hover {
+  border-color: #4a4a60;
+  transform: translateY(-1px);
+}
+
+.thumb {
+  background: #0d0d12;
+  aspect-ratio: 16 / 9;
+  max-height: calc((100vh - 36px - 64px - 2 * 12px - 16px) / 3 - 74px);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.thumb svg,
+.thumb canvas {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+
+.meta {
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.meta h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f0f0f6;
+}
+
+.topic {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.meta p {
+  margin: 2px 0 6px;
+  color: #a6a6b4;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.small {
+  font-size: 11px;
+}
+
+.context {
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font: 10px/1.5 ui-monospace, monospace;
+  border: 1px solid;
+}
+
+.badge.classical {
+  color: #8fb3e8;
+  border-color: #33486a;
+}
+
+.badge.preprint {
+  color: #f2c14e;
+  border-color: #6a5626;
+}
+
+.badge.claim {
+  color: #f07a6e;
+  border-color: #6e322c;
+}
+
+.about {
+  padding: 12px 14px;
+  font-size: 12px;
+  color: #a6a6b4;
+}
+
+.about h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #f0f0f6;
+}
+
+.about p {
+  margin: 0 0 8px;
+}
+
+.about code {
+  color: #d6d6e0;
+}
