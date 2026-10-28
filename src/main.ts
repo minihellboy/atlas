@@ -38,6 +38,10 @@ const demos = {
 		info: 'Chirikov standard map &mdash; an area-preserving (symplectic) map of the torus; click the surface to add an orbit',
 		load: () => import('./scenes/symplectic'),
 	},
+	vortex: {
+		info: 'Vortex filaments &mdash; regularized Biot&ndash;Savart dynamics of concentrated vorticity (an illustration, not a blowup simulation)',
+		load: () => import('./scenes/vortex'),
+	},
 } satisfies Record<string, { info: string; load: () => Promise<{ setup: DemoSetup }> }>;
 
 type DemoName = keyof typeof demos;
