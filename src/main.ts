@@ -42,6 +42,10 @@ const demos = {
 		info: 'Vortex filaments &mdash; regularized Biot&ndash;Savart dynamics of concentrated vorticity (an illustration, not a blowup simulation)',
 		load: () => import('./scenes/vortex'),
 	},
+	condorcet: {
+		info: "Condorcet's paradox &mdash; transitive voters, cyclic majority; click stacks to add voters (shift+click removes)",
+		load: () => import('./scenes/condorcet'),
+	},
 } satisfies Record<string, { info: string; load: () => Promise<{ setup: DemoSetup }> }>;
 
 type DemoName = keyof typeof demos;
