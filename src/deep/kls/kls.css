@@ -1,0 +1,85 @@
+/* Page-specific styles for the KLS deep dive */
+
+.kls-stage {
+  position: relative;
+}
+
+.kls-stage canvas {
+  position: absolute;
+  display: block;
+}
+
+/* Paint the SVG (labels, overlays) above the absolutely positioned canvases */
+.kls-stage svg {
+  position: relative;
+}
+
+.kls-stage canvas.pixelated {
+  image-rendering: pixelated;
+}
+
+.kls-eq {
+  max-width: 740px;
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #e8dcb8;
+  font: 14px/1.7 var(--mono);
+  overflow-x: auto;
+}
+
+.kls-eq small {
+  display: block;
+  color: var(--dim);
+  font: 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kls-steps {
+  max-width: 740px;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.kls-steps li {
+  position: relative;
+  margin: 10px 0;
+  padding-left: 34px;
+  counter-increment: step;
+}
+
+.kls-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 11px/22px var(--mono);
+  text-align: center;
+}
+
+blockquote.kls-quote {
+  max-width: 700px;
+  margin: 16px 0;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--violet);
+  color: #d4cce6;
+  font: 16px/1.55 var(--serif);
+}
+
+blockquote.kls-quote cite {
+  display: block;
+  margin-top: 6px;
+  color: var(--dim);
+  font: 11px var(--mono);
+  font-style: normal;
+}
+

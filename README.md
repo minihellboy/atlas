@@ -12,9 +12,17 @@ Interactive three.js playground for quaternions and some of the mathematics arou
   where there is one, a link to its lab demo. Data in `src/timeline/entries.ts`; statuses are a
   snapshot of public reporting (2026-10-28), not a verdict.
 - `/deep/<name>/` – long-form deep dives on single results, with interactive figures that compute
-  what they show. So far: `/deep/threesum/` (Alman–Vassilevska Williams, truly subquadratic 3SUM).
+  what they show:
+  - `/deep/threesum/` – Alman–Vassilevska Williams, truly subquadratic 3SUM (Strassen pruning, lopsided triangles)
+  - `/deep/kls/` – the KLS conjecture (halving cuts, Neumann Laplacian, ball walk, thin shell, stochastic localization)
+  - `/deep/navierstokes/` – the 2026 blowup saga (2D spectral solver, Clay alternatives, CLM model, BKM, dated
+    chronology of the priority dispute, the Lean-vs-paper audit); linked from three timeline entries
+  - `/deep/yangmills/` – the Yang–Mills existence claim (SU(2) lattice gauge theory with unit-quaternion links:
+    heat bath vs the exact 2D result, gauge invariance, Wilson loops, running coupling, a 4⁴ lattice)
+
   Each is `deep/<name>/index.html` (picked up by `vite.config.ts` automatically) plus
-  `src/deep/<name>/`; shared styles and figure helpers are in `src/deep/`. A timeline entry links
+  `src/deep/<name>/`; shared styles, figure helpers (`figure.ts`) and page scaffolding (`page.ts`) are in
+  `src/deep/`. A timeline entry links
   to it with `deep: '<name>'`.
 
 Demos (registry in `src/demos.ts`):

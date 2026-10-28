@@ -1,0 +1,424 @@
+/* Page-specific styles for the Navier–Stokes deep dive */
+
+/* Display equations */
+.eq {
+  max-width: 740px;
+  margin: 16px 0;
+  padding: 12px 18px;
+  background: #0f0f15;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #ecdcb2;
+  font: 16px/1.7 var(--serif);
+  overflow-x: auto;
+}
+
+.eq .lbl {
+  float: right;
+  color: var(--dim);
+  font: 11px/2.4 var(--mono);
+}
+
+.eq i {
+  font-style: italic;
+}
+
+blockquote.q {
+  max-width: 700px;
+  margin: 16px 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid #3a3a4a;
+  color: #d0d0dc;
+  font: 16px/1.55 var(--serif);
+}
+
+blockquote.q cite {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font: 12px system-ui, sans-serif;
+  font-style: normal;
+}
+
+/* Figure 1: solver canvas beside the diagnostics plot */
+.ns-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.ns-grid canvas.field {
+  flex: 0 1 470px;
+  width: 470px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: #0d0d12;
+}
+
+.ns-grid .plot {
+  flex: 1 1 360px;
+  min-width: 300px;
+}
+
+.ns-grid .plot svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Figure 3: physical and self-similar views side by side */
+.zoom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.zoom-info table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.zoom-info th {
+  padding: 0 0 6px;
+  color: var(--dim);
+  font: 10px var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: right;
+  font-weight: 400;
+}
+
+.zoom-info th:first-child {
+  text-align: left;
+}
+
+.zoom-info td {
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+  color: #c6c6d2;
+}
+
+.zoom-info td.p,
+.zoom-info td.f {
+  width: 64px;
+  text-align: right;
+  font: 12px var(--mono);
+  color: #e4e4ee;
+}
+
+.zoom-info td.f {
+  color: var(--accent);
+}
+
+.zoom-info td i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 2px;
+}
+
+.zoom-info p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.zoom-info p b {
+  color: #e4e4ee;
+  font: 12px var(--mono);
+}
+
+.zoom-grid .view {
+  position: relative;
+}
+
+.zoom-grid canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: #0d0d12;
+}
+
+.zoom-grid .view p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+
+.zoom-grid .view p b {
+  color: #e4e4ee;
+  font-weight: 500;
+}
+
+/* Figure 2: the alternatives matrix */
+.alt-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 1250px) {
+  .alt-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+table.alt {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 13px;
+}
+
+table.alt th {
+  padding: 4px 6px;
+  color: var(--dim);
+  font: 10px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  font-weight: 400;
+}
+
+table.alt th.row {
+  width: 30%;
+  color: #c8c8d4;
+  font: 13px/1.35 system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+table.alt th.row small {
+  display: block;
+  color: var(--dim);
+  font: 11px var(--mono);
+}
+
+table.alt td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--c, var(--line));
+  border-radius: 5px;
+  background: #0f0f15;
+  color: #c6c6d2;
+  vertical-align: top;
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+table.alt td:hover {
+  background: #15151d;
+}
+
+table.alt td.sel {
+  background: #1a1a24;
+  border-color: #4a4a60;
+  border-left-color: var(--c);
+}
+
+table.alt td .tag {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--c);
+  font: 10px var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+table.alt td .clay {
+  float: right;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid #4a4a5a;
+  border-radius: 3px;
+  color: #e4e4ee;
+  font: 11px var(--mono);
+}
+
+.alt-detail {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0f0f15;
+  font-size: 13.5px;
+  color: #c6c6d2;
+}
+
+.alt-detail h4 {
+  margin: 0 0 6px;
+  color: #ececf4;
+  font: 600 16px var(--serif);
+}
+
+.alt-detail p {
+  margin: 6px 0;
+}
+
+.alt-detail .src {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 4px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: var(--c);
+  vertical-align: -1px;
+}
+
+/* Figure 6: the saga timeline */
+.saga-detail {
+  min-height: 118px;
+  margin: 4px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--c, var(--accent));
+  border-radius: 0 8px 8px 0;
+  background: #0f0f15;
+  font-size: 14px;
+  color: #c6c6d2;
+}
+
+.saga-detail .when {
+  color: var(--muted);
+  font: 11px var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.saga-detail h4 {
+  margin: 3px 0 6px;
+  color: #ececf4;
+  font: 600 17px var(--serif);
+}
+
+.saga-detail blockquote {
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 2px solid #3a3a4a;
+  color: #d8d8e2;
+  font: 15px/1.5 var(--serif);
+}
+
+.saga-detail .src {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.fig-body svg .ev {
+  cursor: pointer;
+}
+
+/* Figure 7: side-by-side statements from the audit */
+.audit-cmp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.audit-cmp > div {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--c);
+  border-radius: 6px;
+  background: #0f0f15;
+  font-size: 13px;
+  color: #c6c6d2;
+}
+
+.audit-cmp h5 {
+  margin: 0 0 6px;
+  color: var(--c);
+  font: 10px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.audit-cmp .m {
+  display: block;
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Chronology list */
+ol.chrono {
+  max-width: 820px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+
+ol.chrono li {
+  position: relative;
+  margin: 0;
+  padding: 6px 0 10px 18px;
+  color: #c6c6d2;
+}
+
+ol.chrono li::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c, var(--muted));
+}
+
+ol.chrono time {
+  display: inline-block;
+  min-width: 112px;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+
+ol.chrono .s {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+/* Two-panel figures that stack on narrow screens (see figures/split.ts) */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.split svg {
+  min-width: 0;
+  max-width: 620px;
+}
+
+/* The timeline needs its width: scroll inside the figure on narrow screens */
+.saga-scroll {
+  overflow-x: auto;
+}
+
+.saga-scroll svg {
+  min-width: 860px;
+}

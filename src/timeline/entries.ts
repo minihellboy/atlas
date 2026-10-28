@@ -382,6 +382,7 @@ export const entries: Entry[] = [
 		caveat: 'A hypodissipative Navier–Stokes version is announced but unreleased, pending Lean.',
 		demo: 'vortex',
 		thumb: 'blowup',
+		deep: 'navierstokes',
 		sources: [
 			{ label: 'Unite.AI', url: 'https://www.unite.ai/buckmaster-and-alpoge-post-ai-fluid-blowup-proofs-dispute-openai-contact/' },
 			NS_WIKI,
@@ -401,6 +402,7 @@ export const entries: Entry[] = [
 		caveat: 'No independent check yet; a 6 Oct preprint finds places where the Lean statements are weaker than the paper\'s.',
 		demo: 'vortex',
 		thumb: 'vortex',
+		deep: 'navierstokes',
 		sources: [
 			{ label: 'Clay Institute', url: 'https://www.claymath.org/news/navier-stokes-announcement/' },
 			{ label: 'Lean repo', url: 'https://github.com/openai/NavierStokesAndEuler' },
@@ -417,9 +419,10 @@ export const entries: Entry[] = [
 		origin: 'ai-assisted',
 		statement: 'For every log-concave distribution in Rⁿ, the cheapest way to cut it in two is, up to a constant independent of n, a flat cut by a hyperplane.',
 		story: 'The 1995 conjecture behind fast sampling of convex bodies. The previous best bound (July 2026) still grew slowly with n; the constant came in the 4 Oct revision, from about 100 AI-explored research directions pruned by hand. Two independent proofs appeared within days.',
-		who: 'Xinzhi Zhang, Zhao Song (Microsoft Research)',
+		who: 'Xinzhi Zhang (Microsoft Research), Zhao Song',
 		ladder: L(true, true, true, false),
 		thumb: 'kls',
+		deep: 'kls',
 		sources: [
 			{ label: 'Microsoft Research', url: 'https://www.microsoft.com/en-us/research/blog/solving-a-31-year-old-grand-challenge-in-mathematics-the-kls-conjecture/' },
 			{ label: 'arXiv 2610.01447', url: 'https://arxiv.org/abs/2610.01447' },
@@ -438,6 +441,7 @@ export const entries: Entry[] = [
 		who: 'Bastounis, Circelli, Hansen',
 		ladder: L(true, false, false, false),
 		thumb: 'translation',
+		deep: 'navierstokes',
 		sources: [{ label: 'arXiv 2610.08144', url: 'https://arxiv.org/abs/2610.08144' }],
 	},
 	{
@@ -521,6 +525,7 @@ export const entries: Entry[] = [
 		ladder: L(true, false, true, false),
 		caveat: 'Lean covers pure Yang–Mills existence only; nothing public to check yet.',
 		thumb: 'yangmills',
+		deep: 'yangmills',
 		sources: [{ label: 'Unite.AI', url: 'https://www.unite.ai/openai-says-its-models-produced-three-proofs-in-math-cs-and-physics/' }],
 	},
 ];

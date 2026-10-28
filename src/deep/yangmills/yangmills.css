@@ -1,0 +1,129 @@
+/* Page styles for the Yang–Mills deep dive (on top of ../deep.css) */
+
+/* --- Figure 1: three.js canvas with an overlay and a quaternion panel --- */
+.ym-3d {
+  position: relative;
+}
+
+.ym-3d canvas {
+  display: block;
+  border-radius: 6px;
+  cursor: grab;
+}
+
+.ym-3d canvas:active {
+  cursor: grabbing;
+}
+
+.ym-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ym-overlay span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #f2c14e;
+  font: 13px var(--mono);
+  text-shadow: 0 0 6px #111117;
+  white-space: nowrap;
+}
+
+.ym-overlay span.dim {
+  color: #8a8a9a;
+  font-size: 11px;
+}
+
+.ym-panel {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  width: 360px;
+  padding: 10px 12px;
+  background: rgba(11, 11, 15, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #b8b8c6;
+  font: 11.5px/1.6 var(--mono);
+  pointer-events: none;
+}
+
+.ym-panel b {
+  display: inline-block;
+  min-width: 2.2em;
+  color: #e4e4ee;
+  font-weight: 600;
+}
+
+.ym-panel .hi {
+  color: #f2c14e;
+}
+
+.ym-panel .hi b {
+  color: #f2c14e;
+}
+
+.ym-panel .sep {
+  height: 1px;
+  margin: 6px 0;
+  background: var(--line);
+}
+
+@media (max-width: 1350px) {
+  .ym-panel {
+    position: static;
+    width: auto;
+    margin-top: 10px;
+  }
+}
+
+/* --- Quotes from the announcement and the committee --- */
+blockquote.ym-quote {
+  max-width: 740px;
+  margin: 18px 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--violet);
+  color: #d4cfe4;
+  font: 16px/1.55 var(--serif);
+}
+
+blockquote.ym-quote cite {
+  display: block;
+  margin-top: 6px;
+  color: var(--dim);
+  font: 11px var(--mono);
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+
+/* --- Formula line --- */
+.ym-eq {
+  max-width: 740px;
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #e8dcb8;
+  font: 14px/1.7 var(--mono);
+  overflow-x: auto;
+}
+
+.ym-eq small {
+  color: var(--dim);
+  font-size: 11px;
+}
+
+/* Three status columns */
+.columns.three {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+@media (max-width: 1200px) {
+  .columns.three {
+    grid-template-columns: 1fr;
+  }
+}

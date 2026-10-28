@@ -1,0 +1,296 @@
+import { mountNav } from '../../nav';
+import { entries } from '../../timeline/entries';
+import { thumb } from '../../timeline/thumbs/blowup';
+import { heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
+import { alternativesFigure } from './figures/alternatives';
+import { auditFigure } from './figures/audit';
+import { bkmFigure } from './figures/bkm';
+import { clmFigure } from './figures/clm';
+import { ns2dFigure } from './figures/ns2d';
+import { sagaFigure } from './figures/saga';
+import { zoomFigure } from './figures/zoom';
+import '../deep.css';
+import './navierstokes.css';
+
+// Deep dive: the September 2026 Navier–Stokes blowup results (OpenAI;
+// Buckmaster–Alpöge), the priority dispute, and the Lean-vs-paper audit
+// (Bastounis–Circelli–Hansen, arXiv:2610.08144). Facts as of 29 October 2026.
+
+const BASE = import.meta.env.BASE_URL;
+const entry = entries.find((e) => e.id === 'navierstokes')!;
+mountNav('deep', null, 'timeline');
+
+const a = (href: string, label: string): string => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+const URL = {
+	clay: 'https://www.claymath.org/news/navier-stokes-announcement/',
+	clayProblems: 'https://www.claymath.org/millennium-problems/',
+	fefferman: 'https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf',
+	openai: 'https://openai.com/index/navier-stokes-solution/',
+	nsPaper: 'https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf',
+	eulerPaper: 'https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf',
+	repo: 'https://github.com/openai/NavierStokesAndEuler',
+	statement: 'https://cims.nyu.edu/~tristanb/statement.pdf',
+	baEuler: 'https://cims.nyu.edu/~tristanb/euler.pdf',
+	baBous: 'https://cims.nyu.edu/~tristanb/boussinesq.pdf',
+	baIpm: 'https://arxiv.org/abs/2609.16470',
+	audit: 'https://arxiv.org/abs/2610.08144',
+	wiki: 'https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_priority_controversy',
+	wikiNS: 'https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_equations',
+	unite: 'https://www.unite.ai/buckmaster-and-alpoge-post-ai-fluid-blowup-proofs-dispute-openai-contact/',
+	tao: 'https://terrytao.wordpress.com/2026/09/07/finite-time-blowup-with-smooth-forcing-term-for-the-incompressible-porous-medium-boussinesq-and-incompressible-euler-equations/',
+	taoToot: 'https://mathstodon.xyz/@tao/117233527638291447',
+	quanta: 'https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/',
+	sciam: 'https://www.scientificamerican.com/article/openais-blockbuster-navier-stokes-proof-isnt-what-we-thought-it-was/',
+	formal: 'https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millenium/NavierStokes.lean',
+	comparator: 'https://github.com/leanprover/comparator',
+};
+
+const SECTIONS: Sections = [
+	['equations', 'What the equations say'],
+	['problem', 'The million-dollar question'],
+	['hard', 'Why three dimensions are hard'],
+	['blowup', 'What blowup looks like'],
+	['road', 'The road to 2026'],
+	['week', 'Eleven days in September'],
+	['credit', 'Who did what first'],
+	['proof', 'What the proof does'],
+	['lean', 'Lean is not the paper'],
+	['status', 'Where things stand'],
+	['sources', 'Sources'],
+];
+
+const app = document.getElementById('app')!;
+app.innerHTML = `
+	<div class="progress"></div>
+	<header class="deep-hero">
+		<div>
+			<p class="eyebrow"><a href="${BASE}timeline/#navierstokes">Timeline 2026</a> · Deep dive · Physics &amp; PDE · 7–8 September 2026</p>
+			<h1>Finite-time blowup for <span style="white-space:nowrap">Navier–Stokes</span></h1>
+			<p class="dek">Within twelve hours, two AI-assisted teams posted proofs that fluids pushed by a perfectly smooth force can break down in finite time. One of them, OpenAI's, claims half of a Millennium Prize problem. The proofs are checked in Lean but not yet by referees, the credit is disputed, and the question most people mean by "Navier–Stokes", the one without a force, is still open.</p>
+			<dl class="facts">
+				<dt>Claim</dt><dd>Clay alternatives <b>(C)</b> on ℝ³ and <b>(D)</b> on the torus: for every viscosity ν &gt; 0, a fluid at rest pushed by a smooth, compactly supported force develops unbounded velocity at a finite time, with bounded energy</dd>
+				<dt>Papers</dt><dd>OpenAI: ${a(URL.nsPaper, 'Finite time blowup for Navier–Stokes')} (166 pp) and ${a(URL.eulerPaper, '… for the Euler equation')} (57 pp, no force) · Buckmaster–Alpöge: forced ${a(URL.baEuler, 'Euler')} (112 pp), ${a(URL.baBous, 'Boussinesq')} (76 pp), ${a(URL.baIpm, 'IPM')} (57 pp, with Coiculescu)</dd>
+				<dt>Made by</dt><dd>An internal OpenAI model, ~10,000 agents for ~88 hours · Tristan Buckmaster (NYU) and Levent Alpöge (Anthropic, in a personal capacity) with Claude, Codex and other models</dd>
+				<dt>Builds on</dt><dd>Diego Córdoba and Luis Martínez-Zoroa's forced-blowup program (2023–)</dd>
+				<dt>Status</dt><dd>${ladderHtml(entry)}</dd>
+			</dl>
+		</div>
+		<div class="hero-thumb"></div>
+	</header>
+	<div class="doc">
+		${tocHtml(SECTIONS)}
+		<article>
+			<section id="equations">
+				<h2><small>1</small>What the equations say</h2>
+				<p class="lead">A fluid, for a mathematician, is a velocity at every point of space. The Navier–Stokes equations say how that velocity changes: Newton's second law, applied to every small parcel of fluid at once.</p>
+				<div class="eq"><span class="lbl">momentum</span>∂<i>u</i>/∂<i>t</i> + (<i>u</i>·∇)<i>u</i> = <i>ν</i>Δ<i>u</i> − ∇<i>p</i> + <i>f</i><br><span class="lbl">incompressibility</span>∇·<i>u</i> = 0</div>
+				<p>On the left is the acceleration of a parcel: the change of velocity at a fixed point, plus the change from the parcel moving to where the flow is different. That second term, (u·∇)u, is the fluid carrying its own momentum around, and it is the only nonlinear term. On the right are the forces: viscous friction νΔu, which smooths velocity differences out at a rate set by the viscosity ν; the pressure gradient; and an external force f, such as gravity or a stirring paddle. The pressure is not a separate unknown in any real sense: it is whatever it has to be to keep the flow incompressible, and it depends on the velocity everywhere at once. Set ν = 0 and you get the <b>Euler equations</b> of an ideal, frictionless fluid.</p>
+				<p>The equations hold up for weather, aircraft and blood flow, but they treat the fluid as a continuum. If a solution started smooth and then developed infinite speed in a finite time, a <b>singularity</b> or <b>blowup</b>, the model itself would have broken down there. Whether that can happen is the question.</p>
+				<p>The quantity that tells the story is the <b>vorticity</b> ω = ∇ × u, the local spin of the fluid. Taking the curl of the momentum equation removes the pressure:</p>
+				<div class="eq"><span class="lbl">vorticity</span>∂<i>ω</i>/∂<i>t</i> + (<i>u</i>·∇)<i>ω</i> = (<i>ω</i>·∇)<i>u</i> + <i>ν</i>Δ<i>ω</i> + ∇ × <i>f</i></div>
+				<p>Vorticity is carried along with the flow, diffused by viscosity, and, through (ω·∇)u, <b>stretched</b>. In a plane flow the spin axis is perpendicular to the plane and the velocity does not change along it, so the stretching term is identically zero. The figure solves the two-dimensional equations in your browser.</p>
+				<div id="fig-ns2d"></div>
+				<p>Whatever you start with, the picture only gets simpler: vortices merge, shear layers roll up, and the largest vorticity never grows. In two dimensions this was settled long ago. All the difficulty lives in the stretching term, and the stretching term needs three dimensions.</p>
+			</section>
+
+			<section id="problem">
+				<h2><small>2</small>The million-dollar question</h2>
+				<p>In 2000 the Clay Mathematics Institute named the problem one of its seven Millennium Prize Problems, with US$1 million for a solution. The official description, by Charles Fefferman, is precise about what counts. The initial velocity must be smooth and divergence-free, and on ℝ³ it and the force must decay faster than any power of |x| (and the force also in time). A solution is "physically reasonable" if velocity and pressure are smooth for all t ≥ 0 and, on ℝ³, the energy ∫|u|² dx stays bounded. On the torus ℝ³/ℤ³ everything is periodic instead.</p>
+				<blockquote class="q">To give reasonable leeway to solvers while retaining the heart of the problem, we ask for a proof of one of the following four statements.<cite>C. L. Fefferman, ${a(URL.fefferman, 'Existence and smoothness of the Navier–Stokes equation')}, Clay Mathematics Institute</cite></blockquote>
+				<ul>
+					<li><b>(A)</b> Existence and smoothness on ℝ³: with <b>no force</b>, every admissible initial velocity has a smooth solution for all time with bounded energy.</li>
+					<li><b>(B)</b> The same on the torus ℝ³/ℤ³.</li>
+					<li><b>(C)</b> Breakdown on ℝ³: there exist an admissible initial velocity <b>and a smooth, decaying force</b> for which no such solution exists.</li>
+					<li><b>(D)</b> The same on the torus, with a smooth periodic force.</li>
+				</ul>
+				<p>The two halves are not each other's negations. (A) is about every unforced flow; (C) asks only for one bad force. So (A) and (C) could both be true, and a proof of (C) says nothing about (A). The force in (C) is also a large freedom: any velocity field at all satisfies the equations if you define f to be whatever is left over. The OpenAI paper says exactly this, and then the catch: "The challenge is to choose a flow that blows up while this residual remains smooth." The leftover force must stay smooth all the way through the blowup time, so the singularity has to come from the fluid's own dynamics, not from an infinite push.</p>
+				<div id="fig-alternatives"></div>
+				<p>For a long time almost everyone attacked (A) or tried to build unforced blowup. Córdoba and Martínez-Zoroa's insight, from 2023 on, was to use the freedom in (C) systematically: build the flow and the force together, and keep the force under control. Buckmaster's statement of 7 September puts it plainly: this route "is not the direction one arrives at in a few days by giving a model the problem statement".</p>
+			</section>
+
+			<section id="hard">
+				<h2><small>3</small>Why three dimensions are hard</h2>
+				<p class="lead">Stretching makes vorticity grow; viscosity smooths it. Which wins depends on scale, and at small scales the only quantity known to be controlled is too weak to decide.</p>
+				<p><b>Stretching.</b> A vortex tube that is stretched gets thinner and, like a skater pulling in her arms, spins faster. The faster spin can stretch it further. Viscosity fights back, but its effect depends on how thin the tube already is.</p>
+				<p><b>Scaling.</b> If u(x, t) solves the unforced equations, so does <span class="m">u<sub>λ</sub>(x, t) = λ u(λx, λ²t)</span> for every λ &gt; 0: the same flow, zoomed in by λ and sped up. Under this zoom the kinetic energy <span class="m">E = ½∫|u|² dx</span> becomes E/λ. A singularity is a zoom with λ → ∞, so it costs less and less energy, and energy, the one quantity Leray could control for all time in 1934, gives no obstruction to it. The norms that do not change under the zoom, such as ‖u‖ in L³, are called <b>critical</b>; energy is <b>supercritical</b>. Escauriaza, Seregin and Šverák proved in 2003 that an unforced solution whose L³ norm stays bounded cannot blow up. The distance between what is controlled and what would be needed is the heart of the difficulty.</p>
+				<p>Leray himself suggested the simplest scenario, a <b>self-similar</b> solution <span class="m">u = (T − t)<sup>−1/2</sup> U(x / (T − t)<sup>1/2</sup>)</span> that keeps its shape while it shrinks. Nečas, Růžička and Šverák showed in 1996 that no such solution has a profile U in L³, so the shape must change, or be stretched unevenly. The OpenAI construction does the latter: its core shrinks like τ<sup>1/2</sup> sideways but only like τ<sup>1/2−h</sup> along its axis, for a small h &lt; 1/100, where τ = T − t is the time left.</p>
+				<div id="fig-zoom"></div>
+				<p>Two older theorems frame what any singularity must look like. Leray showed in 1934 that weak solutions exist for all time, but not that they are smooth or unique. Caffarelli, Kohn and Nirenberg proved in 1982 that the singular set of a suitable weak solution has zero one-dimensional parabolic Hausdorff measure: in Fefferman's words, the singular set "cannot contain a spacetime curve" of the form x = φ(t). Singularities, if any, are rare points. And in 2016 Tao showed that a cleverly averaged version of the equations, with the same energy identity, does blow up: any proof of (A) must use finer structure of the nonlinearity than energy and harmonic analysis alone.</p>
+			</section>
+
+			<section id="blowup">
+				<h2><small>4</small>What blowup looks like</h2>
+				<p>Smooth data always give a smooth solution for a while. If it stops at a finite time T, the velocity must become unbounded; Leray already showed it must grow at least like <span class="m">(ν/(T − t))<sup>1/2</sup></span>. The sharper test for Euler is the Beale–Kato–Majda criterion of 1984, quoted in Fefferman's statement: a smooth Euler solution breaks down at T only if</p>
+				<div class="eq"><span class="lbl">BKM</span>∫<sub>0</sub><sup><i>T</i></sup> sup<sub><i>x</i></sub> |<i>ω</i>(<i>x</i>, <i>t</i>)| d<i>t</i> = ∞</div>
+				<p>so blowup is a statement about vorticity, and both 2026 Euler papers prove exactly this divergence. To see a quantity race to infinity, it helps to have an equation simple enough to solve exactly. In 1985 Constantin, Lax and Majda wrote down a one-dimensional model that keeps vorticity stretching through a nonlocal operator and throws away everything else.</p>
+				<div id="fig-clm"></div>
+				<p>For ω<sub>0</sub> = cos x the exact solution gives ‖ω(t)‖<sub>∞</sub> = 4 / (4 − t²), which the page checks against the numerical solution. Near T* = 2 that is about 1/(T* − t): exactly the borderline rate at which the BKM integral diverges, slowly.</p>
+				<div id="fig-bkm"></div>
+				<div class="aside">The model is an analogy, not evidence. Putting transport back into such models can change the outcome, and the real 3D question has many more ways to escape. What the models do show is the shape of the task: blowup is a race between amplification and everything that would stop it, run over infinitely many scales.</div>
+			</section>
+
+			<section id="road">
+				<h2><small>5</small>The road to 2026</h2>
+				<p>Ninety years of partial results, read with hindsight, split into two programs: pin down regularity criteria and rule scenarios out, or construct a singularity in some nearby problem and creep towards the real one. The constructions moved fastest after 2013, first with computers, then with forcing.</p>
+				<table class="history">
+					<tr><th>Year</th><th>Result</th><th>Setting</th></tr>
+					<tr><td>1933–34</td><td>Wolibner, Hölder: 2D Euler is globally regular. Leray: weak solutions of 3D Navier–Stokes exist for all time; he proposes self-similar blowup</td><td class="bound">regularity · weak</td></tr>
+					<tr><td>1982</td><td>Caffarelli–Kohn–Nirenberg: singular set has zero 1D parabolic measure</td><td class="bound">partial regularity</td></tr>
+					<tr><td>1984</td><td>Beale–Kato–Majda: Euler blows up iff ∫‖ω‖<sub>∞</sub> dt = ∞</td><td class="bound">criterion</td></tr>
+					<tr><td>1996</td><td>Nečas–Růžička–Šverák: no Leray self-similar blowup with profile in L³</td><td class="bound">scenario excluded</td></tr>
+					<tr><td>2003</td><td>Escauriaza–Seregin–Šverák: bounded L³ norm prevents blowup</td><td class="bound">critical criterion</td></tr>
+					<tr><td>2013</td><td>Luo–Hou: numerical evidence of Euler blowup at the wall of a cylinder</td><td class="bound">numerics, boundary</td></tr>
+					<tr><td>2014–16</td><td>Tao: blowup for an averaged Navier–Stokes equation</td><td class="bound">model</td></tr>
+					<tr><td>2017–19</td><td>Buckmaster–Vicol: weak solutions of Navier–Stokes are not unique (convex integration)</td><td class="bound">weak</td></tr>
+					<tr><td>2019–21</td><td>Elgindi: Euler blowup on ℝ³ from C<sup>1,α</sup> data</td><td class="bound">Euler, rough data</td></tr>
+					<tr><td>2021–22</td><td>Albritton–Brué–Colombo: non-unique Leray solutions with a force in L¹L², singular at t = 0</td><td class="bound">NS, rough force</td></tr>
+					<tr><td>2022–23</td><td>Chen–Hou: computer-assisted proof of Euler and Boussinesq blowup with a boundary, smooth data</td><td class="bound">Euler, boundary</td></tr>
+					<tr><td>2023</td><td>Córdoba–Martínez-Zoroa: forced Euler blowup, force in C<sup>1,1/2−ε</sup> ∩ L². With Zheng: unforced Euler blowup, data smooth away from one point</td><td class="bound">Euler, forced</td></tr>
+					<tr><td>2024</td><td>Córdoba–Martínez-Zoroa(–Zheng): hypodissipative Navier–Stokes with a rough force; IPM with a smooth source</td><td class="bound">forced</td></tr>
+					<tr><td>2025</td><td>Wang et al. (Google DeepMind with Buckmaster, Gómez-Serrano, Lai and others): families of <i>unstable</i> self-similar singularities found numerically to near machine precision</td><td class="bound">numerics</td></tr>
+					<tr class="now"><td>2026</td><td>Buckmaster–Alpöge: Euler, Boussinesq and IPM with smooth force. OpenAI: Navier–Stokes with smooth force, (C) and (D); unforced Euler from smooth data</td><td class="bound">claims, Lean-checked</td></tr>
+				</table>
+				<p>Two numerical facts shaped expectations. The 2013 Luo–Hou scenario needed a wall, and Fefferman, quoted in Quanta, explains why that matters: with a boundary a singularity "tells you the fluid can form a singularity thanks to its interaction with the boundary — but without a boundary it's the fluid doing the crazy stuff." And the 2025 DeepMind-led paper argued that in the boundary-free problems the relevant singularities would be <i>unstable</i>, needing initial data tuned with infinite precision. Córdoba, quoted in the same Quanta article: "Ten years ago, nobody believed there was a singularity for Navier-Stokes."</p>
+			</section>
+
+			<section id="week">
+				<h2><small>6</small>Eleven days in September</h2>
+				<p class="lead">The mathematics and the dispute arrived together. This chronology uses the parties' own documents where they exist, and says so where it relies on reporting.</p>
+				<div id="fig-saga"></div>
+				<ol class="chrono">
+					<li style="--c: var(--accent)"><time>15–22 Aug</time>Buckmaster and Alpöge obtain smooth-forced blowup for Boussinesq and Euler, and check it in Lean a week later. <span class="s">(${a(URL.statement, 'statement')})</span></li>
+					<li style="--c: var(--blue)"><time>28 Aug – 1 Sep</time>OpenAI starts training a new internal model; on 1 September, "inspired by these rumors", it sets agents on all open Millennium problems. <span class="s">(${a(URL.openai, 'OpenAI')})</span></li>
+					<li style="--c: var(--accent)"><time>2–3 Sep</time>Alpöge contacts OpenAI; Buckmaster emails a mathematician there, explaining the work is personal and will be posted with its formalisation. <span class="s">(${a(URL.wiki, 'Wikipedia')}; ${a(URL.statement, 'statement')})</span></li>
+					<li style="--c: var(--blue)"><time>5–6 Sep</time>OpenAI's agents reach a resolution after about 88 hours; Lean takes 17 more. On the 6th OpenAI contacts Buckmaster; two calls follow. <span class="s">(${a(URL.openai, 'OpenAI')}; ${a(URL.statement, 'statement')})</span></li>
+					<li style="--c: var(--accent)"><time>7 Sep, 23:58 ET</time>Buckmaster posts a statement and the three preprints with Lean code. Tao calls it "a remarkable achievement". <span class="s">(${a('https://mastodon.social/@tristanbuckmaster/117233413705701198', 'Mastodon')}; ${a(URL.taoToot, 'Tao')})</span></li>
+					<li style="--c: var(--blue)"><time>8 Sep</time>OpenAI announces Navier–Stokes blowup, (C) and (D), with a paper, an unforced Euler companion and the Lean repository. Public dispute follows. <span class="s">(${a(URL.openai, 'OpenAI')}; ${a(URL.wiki, 'Wikipedia')})</span></li>
+					<li style="--c: var(--blue)"><time>10 Sep</time>OpenAI updates its post: Buckmaster's Codex prompts "could not have influenced the system in any way". <span class="s">(${a(URL.openai, 'OpenAI')})</span></li>
+					<li style="--c: var(--green)"><time>11 Sep</time>Clay: the problem "has apparently been settled"; credit by a "deliberately unhurried" process. Fields medallists publish an open letter. <span class="s">(${a(URL.clay, 'Clay')}; ${a(URL.wiki, 'Wikipedia')})</span></li>
+					<li style="--c: var(--violet)"><time>9–28 Sep</time>Follow-up preprints: density of blowup forces, constraints on the force, a readable rewrite of the profile construction. <span class="s">(arXiv 2609.10262, 2609.20803, 2609.35406)</span></li>
+					<li style="--c: var(--violet)"><time>6 Oct</time>Bastounis, Circelli and Hansen: the Lean code does not faithfully translate the paper. <span class="s">(${a(URL.audit, 'arXiv:2610.08144')})</span></li>
+					<li style="--c: var(--green)"><time>13 Oct</time>Scientific American: experts now see the two groups' methods as different. <span class="s">(${a(URL.sciam, 'Scientific American')})</span></li>
+				</ol>
+			</section>
+
+			<section id="credit">
+				<h2><small>7</small>Who did what first</h2>
+				<p>Some things are not in dispute. Buckmaster and Alpöge posted smooth-forced <b>Euler</b> blowup first, about twelve hours before OpenAI's announcement, and OpenAI's post recognises it: "We recognize the priority of their work on forced Euler and congratulate them on their remarkable mathematical achievement." The forced <b>Navier–Stokes</b> result, the one that matches Clay's (C) and (D), is OpenAI's; Buckmaster and Alpöge have announced a <i>hypodissipative</i> Navier–Stokes result but not released it. Both groups credit the underlying program to Córdoba and Martínez-Zoroa, and neither is after the money: OpenAI says it will not claim the prize, and Buckmaster said he had no interest in it, only in the pair being credited as "part of the [mathematical] story" (as reported by Wikipedia). What is disputed is how the two efforts are connected.</p>
+				<div class="columns">
+					<div class="panel" style="--c: var(--accent)">
+						<h3>Buckmaster's account</h3>
+						<ul>
+							<li>The forced route is "the route Luis and Diego opened and the one Levent and I had quietly chosen to attack. Almost nobody else I know of was working on it." Hearing "forced" was "a bright red flag".</li>
+							<li>He was told "very little human input" had been used; during the call it emerged that a team had worked on the problem, starting with easier ones including Euler, and that the prompt shown to him had itself been written with Codex.</li>
+							<li>OpenAI's first prompt, he says it was eventually agreed, had been sent "in the past few days, after information about our work had reached OpenAI." He asked whether the model had been trained on their Codex sessions and "did not get an answer."</li>
+							<li>He was offered a sequenced release, or a paper by him alone presenting OpenAI's result; Bubeck wanted Alpöge removed from authorship. He declined.</li>
+							<li>"I have not seen OpenAI's proof. … I do not know whether our data was used. I am not accusing anyone of anything."</li>
+						</ul>
+					</div>
+					<div class="panel" style="--c: var(--blue)">
+						<h3>OpenAI's account</h3>
+						<ul>
+							<li>The effort began on 1 September "after hearing a rumor which we later realized was related to Levent Alpöge, an Anthropic employee, and Tristan Buckmaster".</li>
+							<li>"We (the researchers and the agents) did not see any of their work through any means until they released it publicly — in particular, no specific user data was accessed in order to solve this problem."</li>
+							<li>It contacted the pair "to offer a concurrent release of our result and to recognize their priority in a joint announcement", believing they too had Navier–Stokes, and offered them the prompts and later the proof.</li>
+							<li>10 September update: Buckmaster's Codex prompts over the preceding two months "could not have influenced the system in any way, including through training."</li>
+							<li>"Our proofs also differ significantly. In the Euler case, Alpöge and Buckmaster proved a result with external forcing, while OpenAI's system proved a result without external forcing."</li>
+						</ul>
+					</div>
+				</div>
+				<p>According to Wikipedia's summary of the coverage, Sébastien Bubeck disputed parts of Buckmaster's version on X and apologised for his wording, Sam Altman said OpenAI had acted in good faith and that the methods "appear to be different", Alpöge replied that OpenAI's proof "looks more along the lines of another Euler blowup proof we had", and an OpenAI spokesperson later said no user inputs submitted after 3 July could have influenced the system.</p>
+				<p>On the mathematical question of resemblance, the clearest later evidence is from people reading the paper. OpenAI's own introduction cites Córdoba–Martínez-Zoroa and describes its mechanism as "a different role for the amplified disturbances". Scientific American, after talking to several groups working through the paper, reported on 13 October that "the resemblance between the two groups' methods now seems merely skin-deep", quoting Gonzalo Cao-Labora: "When you go to the details, it is a different approach." The same article notes that some experts think a smaller, earlier OpenAI agent team did follow the program, and quotes Camillo De Lellis on the influence question: "I honestly don't see a factual resolution of this."</p>
+				<div class="aside note">This page does not adjudicate priority. The Clay rules leave credit to the Institute's own process, which it calls deliberately unhurried. The documents above are what each side has put on the record.</div>
+				<p>The wider reaction was about the profession as much as the proof. Tao worried that "even the rumor of someone working on a problem can trigger a massive amount of AI-powered effort to flatten it before the original research project has time to reach its full potential". Buckmaster called it "a Deep Blue-Kasparov moment" and asked for "serious and unhurried discussion". On 11 September Fields medallists published the open letter "A Severe Misalignment of AI in Mathematics" against treating open problems as benchmarks.</p>
+			</section>
+
+			<section id="proof">
+				<h2><small>8</small>What the proof does</h2>
+				<p class="lead">OpenAI's Theorem 1.1: for every ν &gt; 0 there are a force f ∈ C<sub>c</sub><sup>∞</sup>(ℝ³ × (0, ∞)) and smooth u, p on ℝ³ × [0, 1), starting from u = 0 and supported in a fixed compact set, with bounded kinetic energy and lim sup<sub>t↑1</sub> ‖u(t)‖<sub>∞</sub> = ∞.</p>
+				<p>The construction, as the paper's physical description lays it out, has three parts.</p>
+				<ul>
+					<li><b>A collapsing vortex core.</b> Fluid spirals in towards an axis and flows out along it, in a profile that is self-similar to leading order, with the anisotropic scales of Figure 3. Viscosity is not a nuisance here but part of the balance: the radial Reynolds number stays bounded, so diffusion competes with the inflow at every scale, while the swirl Reynolds number grows like τ<sup>−h</sup>.</li>
+					<li><b>Pulses that supply the missing force.</b> Joining the core to the outside flow leaves a momentum imbalance in a surrounding annulus that becomes unbounded as t ↑ 1, so it cannot be paid for by a smooth force. Instead the flow carries ring-shaped oscillatory pulses, each seeded by an exponentially small force and amplified by the background shear, whose averaged quadratic momentum fluxes cancel the singular part of the imbalance. Their wavelength is sheared shorter until viscosity damps them; successive families sit at ever finer scales. Corrections to every order remove what is left.</li>
+					<li><b>A smooth outside and a cutoff.</b> Beyond the annulus the flow is a purely rotating "heat exterior" that solves the equations exactly, with smooth limits at fixed radius, so the whole flow can be cut off smoothly in space. Compact support then gives the torus case (D) for free.</li>
+				</ul>
+				<p>Córdoba and Martínez-Zoroa's program, which Buckmaster and Alpöge extended, also stacks amplified high-frequency layers, but as Tao summarised it, "the low frequency components are used to exponentially amplify the high frequency components, allowing them to take over the dynamics at just the right time before blowup for the next iteration to proceed." In OpenAI's construction the amplified pulses instead feed a mean force back onto a single collapsing vortex. Scientific American's summary, after talking to experts reading the paper: "OpenAI's proof builds its unnatural force in a totally distinct way."</p>
+				<p>The <b>Euler companion</b> paper goes further in one respect: it uses no force at all. From smooth, compactly supported initial data on ℝ³ it constructs a solution with lim sup ‖∇u‖<sub>∞</sub> = ∞ and a divergent BKM integral at a finite time. It is not a prize problem, but unforced blowup from smooth data in the whole space had been open; OpenAI says this was the "easier" problem its agents solved first, with nearly 100 agents in about 50 hours.</p>
+				<h3 style="font:600 20px var(--serif);color:#ececf4;margin:26px 0 8px">What the Lean certificate covers</h3>
+				<p>The ${a(URL.repo, 'repository')} formalises both papers in Lean 4 with Mathlib, in roughly 2,650 files. Its top-level targets are "Comparator challenges": reference statements of alternatives (C) and (D) adapted from Google DeepMind's ${a(URL.formal, 'Formal Conjectures')} formalisation of Fefferman's text, which the ${a(URL.comparator, 'Comparator')} tool checks the proof against. The (C) target reads:</p>
+				<div class="eq" style="font:13px/1.55 var(--mono);color:#d8d8e2;white-space:pre;max-width:860px">theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu > 0) :
+    ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),
+    InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧
+    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p)</div>
+				<p>If those definitions say what Fefferman says, and Lean's kernel and the checking pipeline are sound, a successful check establishes (C) itself. That is a strong guarantee, and it is about the statement. It does not say that the 166-page paper is correct, that its lemmas are the ones Lean proves, or that any human understands why the construction works.</p>
+			</section>
+
+			<section id="lean">
+				<h2><small>9</small>Lean is not the paper</h2>
+				<p>On 6 October Alexander Bastounis, Fabian Circelli and Anders Hansen posted ${a(URL.audit, '"Navier-Stokes lost in translation"')}. Their target is a common inference: an AI translates a natural-language proof into Lean, the Lean compiles, therefore the natural-language proof is right. They distinguish translating a proof into <i>some</i> Lean proof of an already-formalised theorem, where success means only that it compiles, from a semantically faithful translation of every definition, statement and argument, and argue that only the second validates the text.</p>
+				<blockquote class="q">Meeting the success criterion of (i) does not mean that the original NL proof is correct. Indeed, a full Lean compilation of the 'translation' does not guarantee a semantically faithful translation.<cite>Bastounis, Circelli, Hansen, arXiv:2610.08144, §1</cite></blockquote>
+				<p>They then compare OpenAI's paper with the Lean code at commit f9e8bc5 and give two worked examples where the formal lemma is not the paper's lemma.</p>
+				<div id="fig-audit"></div>
+				<ul>
+					<li><b>One more derivative in Lean.</b> In Lemma 8.6 the paper bounds the inverse of a transport operator on a 2D torus using four extra derivatives; the cited Lean results consistently use five. "The Lean code produced by OpenAI often has stronger conditions on bounds on the derivatives of various functions than the corresponding results in the NL paper."</li>
+					<li><b>A different bound by a different argument.</b> In the uniqueness lemma 10.5, the paper's pressure-flux estimate (10.19) and the closest Lean declaration differ in form, in the inequalities used and in whether they hold for almost every t or every t.</li>
+					<li><b>Possibly more.</b> They stress the two examples are not claimed to be the only ones, and for the Euler companion they predict that "the likelihood of substantial mistranslations is very high", without having checked it in the same detail.</li>
+				</ul>
+				<p>Just as important is what the audit does not say. Its disclaimer: "We do not make claims about the correctness of OpenAI's NL proof, we only make statements about mistranslations into Lean." Nothing in it questions the formal top-level theorem; its point is that the green check mark belongs to the Lean proof, and that "the NL proof by OpenAI and other autoformalised Lean proofs should not prima facie be trusted without the same peer review process and scrutiny that other proofs are subjected to." The authors go further, arguing via Hilbert's tenth problem that deciding whether an ambiguous text can be faithfully formalised is, in general, harder than the halting problem.</p>
+				<div class="aside">For a reader, the practical upshot is modest and important. A Lean certificate is excellent evidence that the formal statement is true, and that statement deserves its own check against the problem. The paper is a separate object: until someone has read it against the code, a weaker lemma in Lean can hide a gap in the prose, and the other way round.</div>
+			</section>
+
+			<section id="status">
+				<h2><small>10</small>Where things stand</h2>
+				<p>As of 29 October 2026:</p>
+				<div class="columns">
+					<div class="panel" style="--c: var(--accent)">
+						<h3>Claimed, machine-checked, not yet refereed</h3>
+						<ul>
+							<li>Navier–Stokes breakdown with a smooth force, alternatives (C) and (D), every ν &gt; 0 (OpenAI)</li>
+							<li>Unforced Euler blowup on ℝ³ from smooth, compactly supported data (OpenAI)</li>
+							<li>Euler, 2D Boussinesq and IPM blowup with smooth forcing (Buckmaster, Alpöge; IPM with Coiculescu)</li>
+						</ul>
+					</div>
+					<div class="panel" style="--c: var(--green)">
+						<h3>Still open</h3>
+						<ul>
+							<li>Alternatives (A) and (B): can an <i>unforced</i> 3D Navier–Stokes flow blow up, or do all stay smooth?</li>
+							<li>Unforced blowup for hypodissipative Navier–Stokes; Buckmaster and Alpöge's smooth-forced version is announced, unreleased</li>
+							<li>A human-readable account of OpenAI's whole argument</li>
+						</ul>
+					</div>
+				</div>
+				<p><b>Clay's process.</b> The Institute's statement of 11 September does not award anything: the prize rules "describe the process for evaluating what has been achieved and for assigning credit. The process is deliberately unhurried, but we will provide updates." Its Millennium Prize page now lists Navier–Stokes on its own under "Active problems", separate from both the unsolved problems and the solved Poincaré conjecture. Clay's president Martin Bridson stressed, in Nature's report as summarised by Wikipedia, that a solution must appear in peer-reviewed form and then be scrutinised further.</p>
+				<p><b>Independent checking</b> is under way but unfinished. Within three weeks there were follow-ups that take the construction as their input: Cao, Chi and Nie show that blowup forces are dense in a weak topology; Constantin, Ignatova and Vicol prove that in constructions of this type the force can be neither zero near the singular point nor real analytic; Lei and Ren, calling OpenAI's work "a major advance", rewrote the profile construction in readable form, with the pulse part still to come. None of these is a referee's verdict, and the audit shows why the Lean build cannot stand in for one.</p>
+				<p><b>The unforced problem</b> is where the field's attention goes next. Tao, on 8 September, saw "a non-negligible chance that the forcing term could be eliminated entirely, although there are an enormous number of technical difficulties". OpenAI's unforced Euler result and Buckmaster's hint that hypodissipative blowup "is suggestive of a path to unforced Euler" point the same way. If unforced Navier–Stokes blowup is ever proved, it will settle (A) and (B) in the negative and close the question the prize was really about.</p>
+				<p>Try a related demo in the lab: ${'<a href="' + BASE + 'lab/#vortex">leapfrogging vortex rings</a>'}.</p>
+			</section>
+
+			<section id="sources">
+				<h2><small>11</small>Sources</h2>
+				<ol class="sources">
+					<li>OpenAI, ${a(URL.openai, 'On the Navier–Stokes Millennium Prize Problem')}, 8 September 2026 (updated 10 September); ${a(URL.nsPaper, 'Finite time blowup for Navier–Stokes')}; ${a(URL.eulerPaper, 'Finite time blowup for the Euler equation')}; ${a(URL.repo, 'Lean repository openai/NavierStokesAndEuler')}.</li>
+					<li>T. Buckmaster, ${a(URL.statement, 'statement')}, 7 September 2026; L. Alpöge, T. Buckmaster, ${a(URL.baEuler, 'Blowup for the Euler equations with smooth forcing')}, ${a(URL.baBous, 'Blowup for the Boussinesq equations with smooth forcing')}; L. Alpöge, T. Buckmaster, M. P. Coiculescu, ${a(URL.baIpm, 'arXiv:2609.16470')}.</li>
+					<li>Clay Mathematics Institute, ${a(URL.clay, 'Navier–Stokes announcement')}, 11 September 2026; ${a(URL.clayProblems, 'The Millennium Prize Problems')}; C. L. Fefferman, ${a(URL.fefferman, 'Existence and smoothness of the Navier–Stokes equation')}.</li>
+					<li>A. Bastounis, F. Circelli, A. C. Hansen, ${a(URL.audit, 'Navier-Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs')}, arXiv:2610.08144, 6 October 2026.</li>
+					<li>T. Tao, ${a(URL.tao, 'blog post')}, 7 September 2026, and ${a(URL.taoToot, 'Mathstodon threads')}, 8 September 2026.</li>
+					<li>${a(URL.wiki, 'Wikipedia: Navier–Stokes priority controversy')} (for reported statements on X and in the press that are not available in primary form here); ${a(URL.unite, 'Unite.AI')}, 8 September 2026.</li>
+					<li>K. Kakaes, ${a(URL.quanta, 'AI Has Solved One of Math\'s $1 Million Millennium Prize Problems')}, Quanta, 8 September 2026; J. Howlett, ${a(URL.sciam, 'OpenAI\'s blockbuster Navier-Stokes proof isn\'t what we thought it was')}, Scientific American, 13 October 2026.</li>
+					<li>Follow-ups: S. Cao, Z. Chi, P. Nie, ${a('https://arxiv.org/abs/2609.10262', 'arXiv:2609.10262')}; P. Constantin, M. Ignatova, V. Vicol, ${a('https://arxiv.org/abs/2609.20803', 'arXiv:2609.20803')}; Z. Lei, X. Ren, ${a('https://arxiv.org/abs/2609.35406', 'arXiv:2609.35406')}.</li>
+					<li>Background: J. Leray, Acta Math. 63 (1934); L. Caffarelli, R. Kohn, L. Nirenberg, CPAM 35 (1982); J. T. Beale, T. Kato, A. Majda, CMP 94 (1984); P. Constantin, P. Lax, A. Majda, CPAM 38 (1985); J. Nečas, M. Růžička, V. Šverák, Acta Math. 176 (1996); L. Escauriaza, G. Seregin, V. Šverák, Russian Math. Surveys 58 (2003); T. Tao, ${a('https://arxiv.org/abs/1402.0290', 'arXiv:1402.0290')}; T. Buckmaster, V. Vicol, ${a('https://arxiv.org/abs/1709.10033', 'arXiv:1709.10033')}; T. Elgindi, ${a('https://arxiv.org/abs/1904.04795', 'arXiv:1904.04795')}; D. Albritton, E. Brué, M. Colombo, ${a('https://arxiv.org/abs/2112.03116', 'arXiv:2112.03116')}; J. Chen, T. Hou, ${a('https://arxiv.org/abs/2210.07191', 'arXiv:2210.07191')}, ${a('https://arxiv.org/abs/2305.05660', 'arXiv:2305.05660')}; G. Luo, T. Hou, ${a('https://arxiv.org/abs/1310.0497', 'arXiv:1310.0497')}; D. Córdoba, L. Martínez-Zoroa, ${a('https://arxiv.org/abs/2309.08495', 'arXiv:2309.08495')}, ${a('https://arxiv.org/abs/2410.22920', 'arXiv:2410.22920')}; with F. Zheng, ${a('https://arxiv.org/abs/2308.12197', 'arXiv:2308.12197')}, ${a('https://arxiv.org/abs/2407.06776', 'arXiv:2407.06776')}; Y. Wang et al., ${a('https://arxiv.org/abs/2509.14185', 'arXiv:2509.14185')}.</li>
+				</ol>
+				<p style="color:var(--dim);font-size:13px">Figures compute what they show: the 2D solver is checked against the exact Taylor–Green decay, the CLM solver against the exact formula, the BKM integrals by quadrature against closed forms, the core norms by grid integration against the predicted exponents, and the audit's sums and polynomial directly. Statements about the 2026 papers paraphrase their texts; quotations are verbatim from the cited sources.</p>
+			</section>
+		</article>
+	</div>
+	<footer class="deep-foot"><a href="${BASE}timeline/#navierstokes">← Back to the timeline</a></footer>`;
+
+mountFigure('fig-ns2d', ns2dFigure);
+mountFigure('fig-alternatives', alternativesFigure);
+mountFigure('fig-zoom', zoomFigure);
+mountFigure('fig-clm', clmFigure);
+mountFigure('fig-bkm', bkmFigure);
+mountFigure('fig-saga', sagaFigure);
+mountFigure('fig-audit', auditFigure);
+
+heroThumb(app.querySelector<HTMLElement>('.hero-thumb')!, thumb);
+trackReading(app, SECTIONS);
