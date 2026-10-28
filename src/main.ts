@@ -14,6 +14,10 @@ const demos = {
 		info: 'Hopf fibration &mdash; each circle is the set of unit quaternions that rotate ẑ to one point of S²',
 		load: () => import('./scenes/hopf'),
 	},
+	fourcolor: {
+		info: 'Four-coloring a map on the sphere &mdash; greedy + Kempe chain swaps on a spherical Voronoi map',
+		load: () => import('./scenes/fourcolor'),
+	},
 } satisfies Record<string, { info: string; load: () => Promise<{ setup: DemoSetup }> }>;
 
 type DemoName = keyof typeof demos;
