@@ -1,7 +1,7 @@
 import { mountNav } from '../../nav';
 import { entries } from '../../timeline/entries';
 import { thumb } from '../../timeline/thumbs/threesum';
-import { whenVisible } from '../figure';
+import { heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
 import { identityFigure, pruningFigure } from './figures/strassen';
 import { lopsidedFigure } from './figures/lopsided';
 import { mapFigure } from './figures/map';
@@ -17,14 +17,7 @@ const entry = entries.find((e) => e.id === 'threesum')!;
 mountNav('deep', null, 'timeline');
 
 const ARXIV = 'https://arxiv.org/abs/2610.06783';
-const RUNGS: [keyof typeof entry.ladder, string][] = [
-	['announced', 'announced'],
-	['checked', 'checked'],
-	['formalized', 'Lean'],
-	['published', 'published'],
-];
-
-const SECTIONS: [string, string][] = [
+const SECTIONS: Sections = [
 	['problem', 'Three numbers, zero'],
 	['hypothesis', 'A hypothesis that held up a field'],
 	['small', 'How small is n^0.0008?'],
@@ -49,13 +42,13 @@ app.innerHTML = `
 				<dt>Authors</dt><dd>Josh Alman, Virginia Vassilevska Williams</dd>
 				<dt>Found by</dt><dd>Claude (Anthropic); the authors understood, simplified, strengthened and extended it</dd>
 				<dt>Results</dt><dd><span class="m">3SUM O(n^1.9992)</span> · <span class="m">APSP O(n^2.9995)</span> · <span class="m">Exact Triangle O(n^2.9983)</span>, deterministic, integers bounded by a polynomial in n</dd>
-				<dt>Status</dt><dd><div class="ladder">${RUNGS.map(([k, label], i) => `<span class="rung r${i} ${entry.ladder[k] ? 'on' : ''}">${label}</span>`).join('')}</div></dd>
+				<dt>Status</dt><dd>${ladderHtml(entry)}</dd>
 			</dl>
 		</div>
 		<div class="hero-thumb"></div>
 	</header>
 	<div class="doc">
-		<nav class="toc"><p>Contents</p><ol>${SECTIONS.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>
+		${tocHtml(SECTIONS)}
 		<article>
 			<section id="problem">
 				<h2><small>1</small>Three numbers, zero</h2>
@@ -169,34 +162,13 @@ app.innerHTML = `
 	</div>
 	<footer class="deep-foot"><a href="${BASE}timeline/#threesum">← Back to the timeline</a></footer>`;
 
-const mount = (id: string, fn: (host: HTMLElement) => void): void => {
-	try {
-		fn(document.getElementById(id)!);
-	} catch (error) {
-		console.error(`figure ${id} failed`, error);
-	}
-};
-mount('fig-scan', scanFigure);
-mount('fig-map', mapFigure);
-mount('fig-speedup', speedupFigure);
-mount('fig-lopsided', lopsidedFigure);
-mount('fig-identity', identityFigure);
-mount('fig-pruning', pruningFigure);
+mountFigure('fig-scan', scanFigure);
+mountFigure('fig-map', mapFigure);
+mountFigure('fig-speedup', speedupFigure);
+mountFigure('fig-lopsided', lopsidedFigure);
+mountFigure('fig-identity', identityFigure);
+mountFigure('fig-pruning', pruningFigure);
 
 // Hero: the timeline thumbnail, full size
-const hero = app.querySelector<HTMLElement>('.hero-thumb')!;
-const heroUpdate = thumb(hero);
-whenVisible(hero, (t) => heroUpdate(t));
-
-// Reading progress and the active contents entry
-const progress = app.querySelector<HTMLElement>('.progress')!;
-const tocLinks = new Map([...app.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [a.hash.slice(1), a]));
-function onScroll(): void {
-	const max = document.documentElement.scrollHeight - innerHeight;
-	progress.style.width = `${(scrollY / Math.max(1, max)) * 100}%`;
-	let current = SECTIONS[0][0];
-	for (const [id] of SECTIONS) if (document.getElementById(id)!.getBoundingClientRect().top < 140) current = id;
-	for (const [id, a] of tocLinks) a.classList.toggle('active', id === current);
-}
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+heroThumb(app.querySelector<HTMLElement>('.hero-thumb')!, thumb);
+trackReading(app, SECTIONS);
