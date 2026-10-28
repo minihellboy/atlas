@@ -50,7 +50,7 @@ export const entries: Entry[] = [
 		area: 'Combinatorics',
 		kind: 'proof',
 		origin: 'human',
-		statement: 'Any set of nonzero residues mod a prime p can be ordered so that all its partial sums are distinct.',
+		statement: 'Any set of nonzero residues mod a prime p can be ordered so that its partial sums a₁, a₁+a₂, … are all distinct.',
 		story: 'The 1971 problem fell in four papers; the last, 27 pages, covered medium-sized sets: start from a random order and repair every zero-sum stretch by a swap.',
 		who: 'Lisa Sauermann, Huy Tuan Pham (after Müyesser–Pokrovskiy, Bedert–Kravitz and others)',
 		ladder: L(true, false, false, false),
