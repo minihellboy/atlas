@@ -7,6 +7,10 @@ Interactive three.js playground for quaternions and some of the mathematics arou
   `prefers-reduced-motion`.
 - `/lab/#name` – the lab: one shared renderer, switch demos with the one-line nav bar.
   Old `/#name` links redirect here.
+- `/timeline/` – 2026 in proofs: a dated list of recent results, each with a status ladder
+  (announced → checked → Lean → published), human vs AI-assisted, sources, a live thumbnail and,
+  where there is one, a link to its lab demo. Data in `src/timeline/entries.ts`; statuses are a
+  snapshot of public reporting (2026-10-28), not a verdict.
 
 Demos (registry in `src/demos.ts`):
 
@@ -28,10 +32,21 @@ Demos (registry in `src/demos.ts`):
 - `#condorcet` – Condorcet cycles, the octahedron of pairwise statements and a Möbius band
 - `#symplectic` – the Chirikov standard map on the torus with Lyapunov colouring
 
+Timeline demos (section `timeline`):
+
+- `#graham` – Graham's rearrangement: partial-sum walks mod p on a helix, random order + repair
+- `#cycles` – cycle double covers of Petersen, snarks and random cubic graphs (exact search, verified)
+- `#boltzmann` – event-driven hard-sphere gas relaxing to Maxwell, Boltzmann's H, Loschmidt reversal
+- `#crouzeix` – numerical range W(A), |p| over the plane and the ratio ‖p(A)‖ / max_W |p| ≤ 2
+- `#ehrhart` – lattice bodies whose centroid is the only interior lattice point, volume vs (n+1)ⁿ/n!
+- `#sendov` – draggable roots in the unit disk, critical points as saddles of log|p|, an adversary
+- `#sandwich` – G(n,p₁) ⊆ G_{n,d} ⊆ G(n,p₂) as three stacked layers (illustrative coupling)
+
 Anything about 2026 research results is labelled on screen as claim/preprint where it is one,
 and the illustrations do not reproduce those proofs or constructions.
 
-Each demo is a module in `src/scenes/` exporting `setup(ctx)`; `src/main.ts` owns the
+Each demo is a module `src/scenes/<name>.ts` exporting `setup(ctx)` (found by file name) plus an
+entry in `src/demos.ts`; timeline thumbnails are `src/timeline/thumbs/<key>.ts` exporting `thumb`; `src/main.ts` owns the
 renderer, camera, controls and GUI. The overview lives in `src/overview/`, the nav bar in `src/nav.ts`.
 
 ```bash
