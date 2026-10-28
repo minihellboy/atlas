@@ -159,10 +159,10 @@ a {
 
 .track .dot {
   position: absolute;
-  bottom: calc(4px + var(--level, 0) * 10px);
+  bottom: 5px;
   width: 9px;
   height: 9px;
-  margin-left: -4.5px;
+  margin-left: calc(-4.5px + var(--shift, 0px));
   border-radius: 50%;
   background: var(--c);
   box-shadow: 0 0 0 2px var(--bg);
@@ -232,7 +232,7 @@ a {
 .spine {
   position: relative;
   padding: 8px 40px 40px;
-  max-width: 1500px;
+  max-width: 1760px;
 }
 
 .spine::before {
@@ -305,7 +305,7 @@ a {
 }
 
 .body.has-thumb {
-  grid-template-columns: 1fr minmax(320px, 400px);
+  grid-template-columns: 1fr minmax(360px, 480px);
 }
 
 .entry.k-claim .body {

@@ -23,7 +23,7 @@ const app = document.getElementById('app')!;
 app.innerHTML = `
 	<header>
 		<h1>Quaternions Lab</h1>
-		<p>${demos.length} interactive three.js demos, from rotations and the Hopf fibration to problems in the 2026 research news. Click a card to open it.</p>
+		<p>${demos.length} interactive three.js demos, from rotations and the Hopf fibration to problems in the 2026 research news. Click a card to open it. <a class="tl-link" href="${BASE}timeline/">Timeline 2026 →</a></p>
 		<div class="legend">
 			<span class="badge classical">classical</span>
 			<span class="badge preprint">preprint</span>

@@ -184,3 +184,13 @@ a.card:hover {
 .about code {
   color: #d6d6e0;
 }
+
+.tl-link {
+  margin-left: 8px;
+  color: #5fd3a6;
+  text-decoration: none;
+}
+
+.tl-link:hover {
+  text-decoration: underline;
+}

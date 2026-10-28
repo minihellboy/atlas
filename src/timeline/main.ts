@@ -78,9 +78,8 @@ const track = app.querySelector<HTMLElement>('.track')!;
 const running: Running[] = [];
 const cards = new Map<string, HTMLElement>();
 
-// Dots closer than this (fraction of the year) stack upwards in the ribbon
-const STACK = 0.009;
-const placed: number[] = [];
+// Entries on the same day sit side by side in the ribbon
+const sameDay = new Map<string, number>();
 
 let currentMonth = -1;
 for (const e of sorted) {
@@ -102,8 +101,9 @@ for (const e of sorted) {
 	dot.href = `#${e.id}`;
 	const x = yearPos(e.date);
 	dot.style.left = `${x * 100}%`;
-	dot.style.setProperty('--level', String(placed.filter((p) => Math.abs(p - x) < STACK).length));
-	placed.push(x);
+	const k = sameDay.get(e.date) ?? 0;
+	sameDay.set(e.date, k + 1);
+	dot.style.setProperty('--shift', `${k * 11}px`);
 	dot.title = `${dateLabel(e)} · ${e.title}`;
 	dot.dataset.id = e.id;
 	track.appendChild(dot);
