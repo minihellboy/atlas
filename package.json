@@ -1,0 +1,23 @@
+{
+  "name": "quaternions",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "three:dev": "npm --prefix ../three.js run build && npm i ../three.js",
+    "three:release": "npm i -E three@latest"
+  },
+  "dependencies": {
+    "lil-gui": "0.21.0",
+    "three": "file:../three.js"
+  },
+  "devDependencies": {
+    "@types/three": "0.186.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.5"
+  }
+}
