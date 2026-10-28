@@ -34,6 +34,10 @@ const demos = {
 		info: 'Four-coloring a map on the sphere &mdash; greedy + Kempe chain swaps on a spherical Voronoi map',
 		load: () => import('./scenes/fourcolor'),
 	},
+	symplectic: {
+		info: 'Chirikov standard map &mdash; an area-preserving (symplectic) map of the torus; click the surface to add an orbit',
+		load: () => import('./scenes/symplectic'),
+	},
 } satisfies Record<string, { info: string; load: () => Promise<{ setup: DemoSetup }> }>;
 
 type DemoName = keyof typeof demos;
