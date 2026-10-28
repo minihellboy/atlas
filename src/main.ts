@@ -14,6 +14,10 @@ const demos = {
 		info: 'Hopf fibration &mdash; each circle is the set of unit quaternions that rotate ẑ to one point of S²',
 		load: () => import('./scenes/hopf'),
 	},
+	kakeya: {
+		info: 'Kakeya needle problem &mdash; turning a unit needle in ever smaller area, and Kakeya sets in R³',
+		load: () => import('./scenes/kakeya'),
+	},
 } satisfies Record<string, { info: string; load: () => Promise<{ setup: DemoSetup }> }>;
 
 type DemoName = keyof typeof demos;
