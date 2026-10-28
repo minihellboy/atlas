@@ -154,6 +154,6 @@ export const thumb: Thumb = (host) => {
 		label(ctx, PX1, PY1 + 10, 'p', '#6a6a7a', 8, 'right');
 		label(ctx, 214, 146, 'θ(p_c) = 0 in Z^d:', '#e4e4ea', 8.5);
 		label(ctx, 214, 158, 'd=2, d≥11 known', '#9a9aaa', 8);
-		label(ctx, 214, 170, '3 ≤ d ≤ 10: 2026', '#5fad56', 8);
+		label(ctx, 214, 170, '3 ≤ d ≤ 10: claimed 2026', '#f2c14e', 8);
 	};
 };

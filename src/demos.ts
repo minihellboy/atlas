@@ -191,7 +191,7 @@ export const demos: DemoMeta[] = [
 		label: 'Boltzmann',
 		title: 'Hard spheres → Boltzmann',
 		topic: 'Kinetic theory',
-		blurb: 'Elastic billiard balls forget their start: speeds relax to Maxwell, entropy H rises.',
+		blurb: "Elastic billiard balls forget their start: speeds relax to Maxwell, Boltzmann's H falls.",
 		status: 'classical',
 		context: 'Deng–Hani–Ma, Fields 2026',
 		info: 'Hard-sphere gas &mdash; reversible collisions, irreversible statistics: the speed histogram relaxes to the Maxwell&ndash;Boltzmann law',
