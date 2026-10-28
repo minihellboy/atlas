@@ -562,7 +562,8 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 		(Livson, Pritam &amp; Prokopenko, 2026): gluing the two cycle faces with an orientation-reversing twist
 		(which they equate with x ~ &minus;x) gives the non-orientable ℝP²; a Klein bottle if those faces stay open.
 		Our illustration, not their proof: walking from one cycle face to the other is a closed loop in ℝP²,
-		and the antipodal twin comes back with its flag flipped.
+		and the antipodal twin comes back with its flag flipped. (x ~ &minus;x also identifies each ranking with
+		its reverse, e.g. A&gt;B&gt;C with C&gt;B&gt;A.)
 		<span id="cd-walker" style="color:#ffe066"></span></div>`;
 	document.body.appendChild(panel);
 	const statusText = panel.querySelector('#cd-status') as HTMLDivElement;

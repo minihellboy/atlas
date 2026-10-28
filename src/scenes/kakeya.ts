@@ -427,7 +427,7 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui }) => {
 				<b>Squeezed</b>: the tube in direction (a,&thinsp;b,&thinsp;c) sits over the planar needle of direction (a,&thinsp;b) in the
 				Perron set K (depth k&nbsp;=&nbsp;${params.k}), so all lie in K&thinsp;&times;&thinsp;[&minus;&frac12;,&thinsp;&frac12;]: volume = area(K) = ${fmt(area3D)}.
 				With a measure-zero planar Kakeya set this volume is 0.<br><br>
-				Volume can vanish &mdash; dimension cannot. Hong Wang and Joshua Zahl (2025 preprint, arXiv:2502.17655) proved
+				Volume can vanish &mdash; dimension cannot. Hong Wang (2026 Fields Medal) and Joshua Zahl (2025 preprint, arXiv:2502.17655) proved
 				the 3D Kakeya conjecture: every Kakeya set in R³ has Hausdorff and Minkowski dimension 3.
 				This prism is 3-dimensional for an easy reason (planar Kakeya sets have dimension 2, Davies 1971);
 				ruling out every cleverer arrangement is the hard part, and is <i>not</i> what is drawn here.`;

@@ -170,8 +170,8 @@ function makeLabel(text: string, color = '#ccc', size = 11): CSS2DObject {
 // --- Demo --------------------------------------------------------------------
 
 export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => {
-	camera.position.set(3, 32, 22);
-	controls.target.set(2.5, 0, 1.5);
+	camera.position.set(-2, 16, 30);
+	controls.target.set(3, -3, 2);
 	camera.far = 400;
 	camera.updateProjectionMatrix();
 	scene.background = new THREE.Color(0x0b0b10);

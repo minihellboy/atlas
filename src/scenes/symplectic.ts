@@ -560,7 +560,7 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 	};
 
 	const mapFolder = gui.addFolder('Standard map');
-	mapFolder
+	const presetController = mapFolder
 		.add(params, 'preset', Object.keys(K_PRESETS))
 		.name('K preset')
 		.onChange((name: string) => {
@@ -568,7 +568,12 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 			kController.updateDisplay();
 			onK();
 		});
-	const kController = mapFolder.add(params, 'K', 0, 8, 0.0001).onChange(onK);
+	// Dragging K by hand clears the preset unless it lands exactly on one
+	const kController = mapFolder.add(params, 'K', 0, 8, 0.0001).onChange(() => {
+		params.preset = Object.keys(K_PRESETS).find((name) => K_PRESETS[name] === params.K) ?? '';
+		presetController.updateDisplay();
+		onK();
+	});
 	mapFolder.add(params, 'orbits', 20, MAX_ORBITS, 10).onFinishChange(allocate);
 	mapFolder.add(params, 'iterations', 100, 5000, 100).onFinishChange(allocate);
 	mapFolder.add(params, 'pointsPerFrame', 5000, 200000, 5000).name('points / frame');
