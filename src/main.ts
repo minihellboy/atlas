@@ -14,6 +14,10 @@ const demos = {
 		info: 'Hopf fibration &mdash; each circle is the set of unit quaternions that rotate ẑ to one point of S²',
 		load: () => import('./scenes/hopf'),
 	},
+	belt: {
+		info: 'Belt trick &mdash; π₁(SO(3)) = Z/2: a 360° twist cannot be undone with the object held fixed, a 720° twist can',
+		load: () => import('./scenes/belt'),
+	},
 } satisfies Record<string, { info: string; load: () => Promise<{ setup: DemoSetup }> }>;
 
 type DemoName = keyof typeof demos;
