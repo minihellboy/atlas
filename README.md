@@ -11,6 +11,11 @@ Interactive three.js playground for quaternions and some of the mathematics arou
   (announced → checked → Lean → published), human vs AI-assisted, sources, a live thumbnail and,
   where there is one, a link to its lab demo. Data in `src/timeline/entries.ts`; statuses are a
   snapshot of public reporting (2026-10-28), not a verdict.
+- `/deep/<name>/` – long-form deep dives on single results, with interactive figures that compute
+  what they show. So far: `/deep/threesum/` (Alman–Vassilevska Williams, truly subquadratic 3SUM).
+  Each is `deep/<name>/index.html` (picked up by `vite.config.ts` automatically) plus
+  `src/deep/<name>/`; shared styles and figure helpers are in `src/deep/`. A timeline entry links
+  to it with `deep: '<name>'`.
 
 Demos (registry in `src/demos.ts`):
 

@@ -7,7 +7,7 @@ const BASE = import.meta.env.BASE_URL;
 
 export const NAV_HEIGHT = 36;
 
-export type Page = 'overview' | 'timeline' | 'lab';
+export type Page = 'overview' | 'timeline' | 'lab' | 'deep';
 
 export function mountNav(page: Page, current: string | null, section: Section, note = ''): HTMLElement {
 	const nav = document.createElement('nav');
@@ -27,7 +27,7 @@ export function mountNav(page: Page, current: string | null, section: Section, n
 	const pages = document.createElement('div');
 	pages.className = 'pages';
 	link(pages, BASE, 'Overview', page === 'overview');
-	link(pages, `${BASE}timeline/`, 'Timeline 2026', page === 'timeline');
+	link(pages, `${BASE}timeline/`, 'Timeline 2026', page === 'timeline' || page === 'deep');
 	nav.appendChild(pages);
 
 	const links = document.createElement('div');

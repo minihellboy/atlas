@@ -118,6 +118,8 @@ function renderEntry(e: Entry): HTMLElement {
 	article.dataset.demo = e.demo ? '1' : '';
 
 	const demo = e.demo ? findDemo(e.demo) : undefined;
+	// The thumbnail opens the deep dive if there is one, else the lab demo
+	const href = e.deep ? `${BASE}deep/${e.deep}/` : demo ? `${BASE}lab/#${demo.name}` : '';
 	const thumb = e.thumb ? thumbs[e.thumb] : undefined;
 	const ladder = RUNGS.map(([key, label, help], i) => `<span class="rung r${i} ${e.ladder[key] ? 'on' : ''}" title="${help}">${label}</span>`).join('');
 
@@ -133,11 +135,12 @@ function renderEntry(e: Entry): HTMLElement {
 				<div class="ladder">${ladder}</div>
 				${e.caveat ? `<p class="caveat">${e.caveat}</p>` : ''}
 				<div class="links">
+					${e.deep ? `<a class="open" href="${BASE}deep/${e.deep}/">Deep dive →</a>` : ''}
 					${demo ? `<a class="open" href="${BASE}lab/#${demo.name}">Open demo: ${demo.title} →</a>` : ''}
 					${e.sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a>`).join('')}
 				</div>
 			</div>
-			${thumb ? `<${demo ? `a href="${BASE}lab/#${demo.name}"` : 'div'} class="thumb"></${demo ? 'a' : 'div'}>` : ''}
+			${thumb ? `<${href ? `a href="${href}"` : 'div'} class="thumb"></${href ? 'a' : 'div'}>` : ''}
 		</div>`;
 
 	if (thumb) {

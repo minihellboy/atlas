@@ -33,6 +33,7 @@ export interface Entry {
 	ladder: Ladder;
 	caveat?: string;
 	demo?: string; // /lab/#demo
+	deep?: string; // long-form page at /deep/<deep>/
 	thumb?: string; // src/timeline/thumbs/<thumb>.ts or an overview thumbnail
 	sources: Source[];
 }
@@ -445,13 +446,14 @@ export const entries: Entry[] = [
 		title: 'Faster 3SUM and all-pairs shortest paths',
 		area: 'Complexity',
 		kind: 'proof',
-		origin: 'ai-assisted',
+		origin: 'ai',
 		statement: 'Deterministic 3SUM in O(n<sup>1.9992</sup>) and APSP in O(n<sup>2.9995</sup>) for polynomially bounded integers.',
 		story: 'Tiny exponents, big news: both problems anchor fine-grained complexity, where n² and n³ were believed optimal.',
-		who: 'Josh Alman, Virginia Vassilevska Williams (with an Anthropic model)',
+		who: 'Claude (Anthropic) found the algorithm; Josh Alman and Virginia Vassilevska Williams simplified, extended and wrote it up',
 		ladder: L(true, false, true, false),
 		thumb: 'threesum',
-		sources: [WIKI_AI],
+		deep: 'threesum',
+		sources: [{ label: 'arXiv 2610.06783', url: 'https://arxiv.org/abs/2610.06783' }, WIKI_AI],
 	},
 	{
 		id: 'quasirh',
