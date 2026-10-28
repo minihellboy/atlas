@@ -18,6 +18,10 @@ const demos = {
 		info: 'Belt trick &mdash; π₁(SO(3)) = Z/2: a 360° twist cannot be undone with the object held fixed, a 720° twist can',
 		load: () => import('./scenes/belt'),
 	},
+	percolation: {
+		info: 'Percolation on Z³ &mdash; open edges in an L³ box, largest cluster in gold; θ<sub>L</sub>(p) jumps near p<sub>c</sub> ≈ 0.2488',
+		load: () => import('./scenes/percolation'),
+	},
 } satisfies Record<string, { info: string; load: () => Promise<{ setup: DemoSetup }> }>;
 
 type DemoName = keyof typeof demos;
