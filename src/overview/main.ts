@@ -1,9 +1,10 @@
-import { demos, findDemo, statusLabel } from '../demos';
+import { findDemo, sectionDemos, statusLabel } from '../demos';
 import { mountNav } from '../nav';
 import { fourcolor, kakeya, unitdistance, zeta } from './thumbs/analysis';
 import { condorcet, percolation, vortex } from './thumbs/misc';
 import { belt, hopf, slerp, symplectic } from './thumbs/rotations';
 import type { Thumb } from './thumbs/svg';
+import { runThumbs, type Running } from './runner';
 import './overview.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -14,7 +15,9 @@ if (findDemo(legacy)) location.replace(`${BASE}lab/#${legacy}`);
 
 const thumbs: Record<string, Thumb> = { slerp, hopf, belt, symplectic, zeta, unitdistance, kakeya, fourcolor, percolation, vortex, condorcet };
 
-mountNav(null);
+mountNav('overview', null, 'lab');
+
+const demos = sectionDemos('lab');
 
 const app = document.getElementById('app')!;
 app.innerHTML = `
@@ -31,12 +34,6 @@ app.innerHTML = `
 const grid = app.querySelector<HTMLDivElement>('.grid')!;
 
 // --- Cards -------------------------------------------------------------------
-
-interface Running {
-	card: HTMLElement;
-	update: (time: number) => void;
-	visible: boolean;
-}
 
 const running: Running[] = [];
 
@@ -55,7 +52,7 @@ for (const demo of demos) {
 
 	try {
 		const update = thumbs[demo.name](card.querySelector<HTMLDivElement>('.thumb')!);
-		running.push({ card, update, visible: false });
+		running.push({ card, update });
 	} catch (error) {
 		console.error(`thumbnail ${demo.name} failed`, error);
 	}
@@ -74,34 +71,4 @@ grid.appendChild(about);
 
 // --- Animation ---------------------------------------------------------------
 
-// Only cards on screen animate, at ~30 fps; reduced motion renders one frame
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const observer = new IntersectionObserver((entries) => {
-	for (const entry of entries) {
-		const r = running.find((x) => x.card === entry.target);
-		if (r) r.visible = entry.isIntersecting;
-	}
-});
-for (const r of running) observer.observe(r.card);
-
-const t0 = performance.now();
-let last = 0;
-
-function frame(now: number): void {
-	requestAnimationFrame(frame);
-	if (now - last < 1000 / 30) return;
-	last = now;
-	const time = (now - t0) / 1000;
-	for (const r of running) {
-		if (!r.visible) continue;
-		try {
-			r.update(time);
-		} catch (error) {
-			console.error(error);
-			r.visible = false;
-		}
-	}
-}
-
-if (reduced) for (const r of running) r.update(3);
-else requestAnimationFrame(frame);
+runThumbs(running);

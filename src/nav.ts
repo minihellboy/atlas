@@ -1,30 +1,39 @@
-import { demos } from './demos';
+import { sectionDemos, type Section } from './demos';
 import './nav.css';
 
-// One-line top bar shared by the overview and the lab
+// One-line top bar shared by the overview, the timeline and the lab: brand,
+// the two pages, then the demos of the current section
 const BASE = import.meta.env.BASE_URL;
 
 export const NAV_HEIGHT = 36;
 
-export function mountNav(current: string | null, note = ''): HTMLElement {
+export type Page = 'overview' | 'timeline' | 'lab';
+
+export function mountNav(page: Page, current: string | null, section: Section, note = ''): HTMLElement {
 	const nav = document.createElement('nav');
 	nav.className = 'topnav';
 
-	const brand = document.createElement('a');
-	brand.className = 'brand' + (current === null ? ' active' : '');
-	brand.href = BASE;
-	brand.innerHTML = '<b>Quaternions</b> Lab';
-	nav.appendChild(brand);
+	const link = (parent: Element, href: string, label: string, active: boolean, className = ''): HTMLAnchorElement => {
+		const a = document.createElement('a');
+		a.href = href;
+		a.innerHTML = label;
+		a.className = [className, active ? 'active' : ''].filter(Boolean).join(' ');
+		parent.appendChild(a);
+		return a;
+	};
+
+	link(nav, BASE, '<b>Quaternions</b> Lab', false, 'brand');
+
+	const pages = document.createElement('div');
+	pages.className = 'pages';
+	link(pages, BASE, 'Overview', page === 'overview');
+	link(pages, `${BASE}timeline/`, 'Timeline 2026', page === 'timeline');
+	nav.appendChild(pages);
 
 	const links = document.createElement('div');
 	links.className = 'links';
-	for (const demo of demos) {
-		const a = document.createElement('a');
-		a.href = `${BASE}lab/#${demo.name}`;
-		a.textContent = demo.label;
-		a.title = demo.title;
-		if (demo.name === current) a.className = 'active';
-		links.appendChild(a);
+	for (const demo of sectionDemos(section)) {
+		link(links, `${BASE}lab/#${demo.name}`, demo.label, demo.name === current).title = demo.title;
 	}
 	nav.appendChild(links);
 
