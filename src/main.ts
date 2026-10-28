@@ -14,6 +14,10 @@ const demos = {
 		info: 'Hopf fibration &mdash; each circle is the set of unit quaternions that rotate ẑ to one point of S²',
 		load: () => import('./scenes/hopf'),
 	},
+	unitdistance: {
+		info: 'Erdős unit distance problem &mdash; lattices rescaled so their most popular distance √m is 1; pairs counted exactly',
+		load: () => import('./scenes/unitdistance'),
+	},
 } satisfies Record<string, { info: string; load: () => Promise<{ setup: DemoSetup }> }>;
 
 type DemoName = keyof typeof demos;
