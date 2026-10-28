@@ -22,6 +22,10 @@ const demos = {
 		info: 'Percolation on Z³ &mdash; open edges in an L³ box, largest cluster in gold; θ<sub>L</sub>(p) jumps near p<sub>c</sub> ≈ 0.2488',
 		load: () => import('./scenes/percolation'),
 	},
+	unitdistance: {
+		info: 'Erdős unit distance problem &mdash; lattices rescaled so their most popular distance √m is 1; pairs counted exactly',
+		load: () => import('./scenes/unitdistance'),
+	},
 } satisfies Record<string, { info: string; load: () => Promise<{ setup: DemoSetup }> }>;
 
 type DemoName = keyof typeof demos;
