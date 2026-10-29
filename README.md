@@ -98,3 +98,10 @@ npm run dev
 - `npm run three:release` – switch back to the latest npm release
 
 `@types/three` tracks npm releases only, so typings may lag behind dev APIs.
+
+## Research review
+
+The October 29 source snapshot, proof locations and exposition corrections are in
+[research/README.md](research/README.md). `npm run research:fetch` retrieves eight
+version-pinned primary PDFs with SHA-256 verification into `research/papers/`.
+The `/deep/` hub includes reading paths through the proof mechanisms.

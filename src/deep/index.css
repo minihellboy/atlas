@@ -1,5 +1,29 @@
 /* /deep/: the list of deep dives */
 
+.study-paths {
+  padding: 32px 56px 0;
+  max-width: 1180px;
+}
+
+.study-paths h2 {
+  margin: 8px 0;
+  font: 600 30px var(--serif);
+  color: #f2f2f8;
+}
+
+.study-paths > p { max-width: 760px; color: var(--muted); }
+.study-path-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.study-path-grid a { padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); text-decoration: none; }
+.study-path-grid a:hover, .study-path-grid a:focus-visible { border-color: var(--green); }
+.study-path-grid b { display: block; color: var(--green); font: 19px var(--serif); }
+.study-path-grid span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
+.study-paths .study-scope { font-size: 12px; margin-top: 16px; }
+
+@media (max-width: 760px) {
+  .study-paths { padding: 24px 16px 0; }
+  .study-path-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 .index-hero {
   grid-template-columns: minmax(0, 860px);
   padding-bottom: 40px;

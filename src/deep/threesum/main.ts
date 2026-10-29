@@ -90,14 +90,14 @@ app.innerHTML = `
 				<p>The algorithm never looks like 3SUM. A chain of known reductions does the translating. 3SUM, and separately APSP through the ${tex`(\min,+)`}-product, reduce to <b>Exact Triangle</b>: in an edge-weighted graph, find a triangle whose weights sum to zero. A further reduction turns Exact Triangle into instances of a strange-looking unweighted problem. Earlier versions of this step were randomized; the paper derandomizes it by hashing modulo a prime chosen with fast matrix multiplication, following Chan and Xu.</p>
 				<p>The strange problem is <b>lopsided all-edges sparse triangle</b>: a three-part graph with two big parts of ${tex`n`} vertices, a tiny middle part of ${tex`n^{\eps}`} vertices (${tex`\eps < 0.12`}), few edges, and the question "which edges between the big parts lie in a triangle?". In matrix language it is a product ${tex`XY`} of a thin ${tex`n \times n^{\eps}`} matrix with a wide one, where you only need the entries at the edges.</p>
 				<div id="fig-lopsided"></div>
-				<p>Computing all ${tex`n^2`} entries of ${tex`XY`} would already cost ${tex`n^2`}, too much. Computing each wanted entry as a dot product costs ${tex`n^{\eps}`} each, also too much when there are many edges. The paper's core result, its Theorem 1, computes up to ${tex`N^2/\sqrt D`} wanted entries of an ${tex`N \times D`} by ${tex`D \times N`} product in ${tex`O(N^2/D^{0.063})`} operations: polynomially less than the size of the output grid.</p>
+				<p>Computing all ${tex`n^2`} entries of ${tex`XY`} would already cost ${tex`n^2`}, too much. Computing each wanted entry as a dot product costs ${tex`n^{\eps}`} each, also too much when there are many edges. The paper's core result, its Theorem 1, assumes ${tex`D \le N^{1/18}`} and polynomially bounded integer entries. It computes up to ${tex`N^2/\sqrt D`} wanted entries of an ${tex`N \times D`} by ${tex`D \times N`} product in ${tex`O(N^2/D^{0.063})`} operations: polynomially less than the size of the output grid.</p>
 			</section>
 
 			<section id="strassen">
 				<h2><small>5</small>Fewer multiplications</h2>
 				<p>The engine is fast matrix multiplication, the line of work started by Strassen in 1969. His observation: two ${tex`2 \times 2`} matrices can be multiplied with seven multiplications instead of eight, at the price of extra additions. Applied recursively to blocks, the seven-for-eight trade compounds into ${tex`N^{2.807}`}.</p>
 				<div id="fig-identity"></div>
-				<p>Later identities do better. The paper uses one of Schönhage's (1981), which computes an inner product and an outer product together with ten multiplications instead of thirteen, inside Coppersmith's algorithm for rectangular products. The authors report that their first attempts with the more famous Coppersmith–Winograd identities did not work; what made Schönhage's identity usable was its sparsity.</p>
+				<p>Later identities do better. The paper uses one of Schönhage's (1981), which combines an inner product and an outer product using ten bilinear products together with structured error terms, inside Coppersmith's algorithm for rectangular products. Removing those error terms during the recursion is an essential part of the construction. The authors report that their first attempts with the more famous Coppersmith–Winograd identities did not work; what made Schönhage's identity usable was its sparsity.</p>
 			</section>
 
 			<section id="wanted">
@@ -131,7 +131,7 @@ app.innerHTML = `
 					<div class="panel" style="--c: var(--green)">
 						<h3>Still standing</h3>
 						<ul>
-							<li>The Strong Exponential Time Hypothesis (SETH)</li>
+							<li>SETH is untouched by this paper; the separate <a href="${BASE}deep/eth/">26 October ETH claims</a> would refute it if correct</li>
 							<li>The Orthogonal Vectors hypothesis</li>
 							<li>OMv (online matrix–vector multiplication) without hints</li>
 							<li>${tex`k`}-SUM for ${tex`k \ge 4`}</li>
@@ -139,7 +139,7 @@ app.innerHTML = `
 						</ul>
 					</div>
 				</div>
-				<p>The surviving hypotheses survive for a structural reason: their reductions do not produce lopsided instances, so the algorithm has nothing to work on.</p>
+				<p>The 3SUM technique gives no refutation of these other hypotheses. Its guarantees require particular matrix shapes and sparse outputs; applying them outside those conditions needs a new argument. This list reflects the research snapshot of 29 October 2026, including the later ETH claims.</p>
 			</section>
 
 			<section id="found">

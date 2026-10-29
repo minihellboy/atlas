@@ -24,6 +24,18 @@ app.innerHTML = `
 			<p class="dek">Long pages on single results from the 2026 timeline, each built around figures that compute the mathematics in the browser: solvers, lattices, reductions and counterexamples, checked against what the papers predict. Each page says plainly what is proved, what is only claimed, and who has checked it.</p>
 		</div>
 	</header>
+	<section class="study-paths" aria-labelledby="study-paths-title">
+		<p class="eyebrow">Research snapshot · 29 October 2026</p>
+		<h2 id="study-paths-title">Follow the mechanism</h2>
+		<p>Read a theorem through the operation that makes its proof work. These paths connect exact experiments, the missing uniform estimate, and consequences for computing.</p>
+		<div class="study-path-grid">
+			<a href="${BASE}deep/threesum/#wanted"><b>Compute only what is needed</b><span>Sparse outputs → bilinear identities → graph algorithms</span></a>
+			<a href="${BASE}deep/kls/#proof"><b>Control every observable</b><span>Tilts → cumulants → spectral gaps → sampling</span></a>
+			<a href="${BASE}deep/localsmoothing/#question"><b>Account for every scale</b><span>Focusing → logarithms → regularity → Fourier analysis</span></a>
+			<a href="${BASE}deep/eth/#web"><b>Track the size of a reduction</b><span>Counting → encodings → which speedups transfer</span></a>
+		</div>
+		<p class="study-scope">Eight primary PDFs fetched at pinned versions. Selected statements and proof mechanisms cross-checked; this is an exposition, with no independent full proof audit or Lean rebuild. Each deep dive links its original sources.</p>
+	</section>
 	<main class="deep-list"></main>`;
 
 const list = app.querySelector<HTMLElement>('.deep-list')!;
