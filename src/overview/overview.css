@@ -78,10 +78,10 @@ section {
   scroll-margin-top: 44px;
 }
 
-/* Deep dives: larger cards, four to a row */
+/* Deep dives: larger cards, three to a row */
 .deep-band {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 

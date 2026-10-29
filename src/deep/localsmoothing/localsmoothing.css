@@ -1,0 +1,258 @@
+/* Page-specific styles for the local smoothing deep dive */
+
+.lsm-stage {
+  position: relative;
+}
+
+.lsm-stage canvas {
+  position: absolute;
+  display: block;
+  image-rendering: auto;
+}
+
+/* Paint the SVG (labels, overlays) above the absolutely positioned canvases */
+.lsm-stage svg {
+  position: relative;
+}
+
+.lsm-caveat {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Equation cards: KaTeX display blocks with small caption labels */
+.lsm-eq {
+  max-width: 740px;
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #e8dcb8;
+  overflow-x: auto;
+}
+
+.lsm-eq.lsm-thm {
+  border-left: 2px solid var(--accent);
+  color: #d6d6e0;
+  font-size: 15px;
+}
+
+.lsm-eq .tex-block {
+  margin: 6px 0;
+}
+
+.lsm-eq small {
+  display: block;
+  color: var(--dim);
+  font: 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lsm-eq small .katex {
+  font-size: 1.15em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lsm-eq .tex-block + small {
+  margin-top: 8px;
+}
+
+/* Segmented controls inside a figure's control row */
+.lsm-choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Detail panel under the implication web */
+.lsm-detail {
+  min-height: 74px;
+  margin: 4px 0 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #0e0e14;
+  color: #c6c6d2;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.lsm-detail b {
+  margin-right: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lsm-detail-st {
+  margin-top: 6px;
+  color: var(--muted);
+  font: 11.5px var(--mono);
+}
+
+/* Quaternion figure: three.js view beside the Gram matrix */
+.lsm-quat {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.lsm-quat-view {
+  position: relative;
+  min-width: 0;
+}
+
+.lsm-quat-view canvas {
+  display: block;
+  border-radius: 6px;
+  cursor: grab;
+}
+
+.lsm-quat-view canvas:active {
+  cursor: grabbing;
+}
+
+.lsm-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lsm-overlay > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #c8c8d4;
+  font: 11px var(--mono);
+  text-shadow: 0 0 4px #0f0f15, 0 0 8px #0f0f15;
+  white-space: nowrap;
+}
+
+.lsm-overlay > span.axis {
+  color: #8a8a9a;
+  font: italic 14px var(--serif);
+}
+
+.lsm-quat-side {
+  min-width: 0;
+  padding-top: 6px;
+}
+
+table.lsm-gram {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font: 12px var(--mono);
+  table-layout: fixed;
+}
+
+table.lsm-gram th {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+table.lsm-gram td {
+  padding: 6px 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #ececf4;
+  text-align: center;
+}
+
+table.lsm-gram td.moved {
+  border-color: var(--red);
+}
+
+.lsm-checks {
+  margin-top: 12px;
+  color: #b9b9c6;
+  font: 12px/1.8 var(--mono);
+}
+
+/* Lean listing and its line-by-line reading */
+pre.lsm-lean {
+  max-width: 1000px;
+  margin: 16px 0;
+  padding: 14px 18px;
+  background: #0d0d13;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #d8d8e4;
+  font: 12.5px/1.6 var(--mono);
+  overflow-x: auto;
+}
+
+pre.lsm-lean .k {
+  color: #b48cf2;
+}
+
+pre.lsm-lean .c {
+  color: #6a6a7a;
+}
+
+pre.lsm-lean .n {
+  display: inline-block;
+  min-width: 34px;
+  color: #f2c14e;
+  user-select: none;
+}
+
+ol.lsm-lean-notes {
+  max-width: 900px;
+  padding-left: 0;
+  list-style: none;
+  color: #c6c6d2;
+  font-size: 14px;
+}
+
+ol.lsm-lean-notes li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+ol.lsm-lean-notes li > span:first-child {
+  color: var(--accent);
+  font: 12px/1.9 var(--mono);
+}
+
+@media (max-width: 900px) {
+  .lsm-quat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  table.lsm-gram {
+    font-size: 10.5px;
+  }
+
+  table.lsm-gram th {
+    font-size: 9.5px;
+  }
+
+  ol.lsm-lean-notes li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .history td.bound {
+    white-space: normal;
+  }
+}
+
+/* Long file paths in the source list may break anywhere */
+.sources a {
+  overflow-wrap: anywhere;
+}

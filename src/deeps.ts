@@ -76,6 +76,17 @@ export const deeps: DeepMeta[] = [
 		thumb: 'threesum',
 	},
 	{
+		name: 'localsmoothing',
+		title: 'Local smoothing in every dimension',
+		label: 'Local smoothing',
+		question: 'How much does a focusing wave really grow, and how did a quaternionic Monge–Ampère equation answer it in every dimension?',
+		blurb: 'Sogge’s conjecture and the chain to Bochner–Riesz, restriction and Kakeya; imaginary light rays, a positive conserved tensor, and the determinant that produces 2n/(n−1).',
+		date: '2026-10-26',
+		entries: ['localsmoothing', 'harmonic3d'],
+		thumb: 'localsmoothing',
+		thread: 'Local smoothing',
+	},
+	{
 		name: 'eth',
 		title: 'The Exponential Time Hypothesis',
 		label: 'ETH',

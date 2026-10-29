@@ -13,6 +13,7 @@ Interactive three.js playground for quaternions and some of the mathematics arou
   links to its lab demos and deep dive. Several entries telling one story (the Navier–Stokes saga)
   form a thread; an `aside` comments on a thread and is not counted as a result. Data in
   `src/timeline/entries.ts`; statuses are a snapshot of public reporting (2026-10-29), not a verdict.
+- `npm run test:navierstokes` – numerical checks for the Navier–Stokes page (Node test runner).
 - `/deep/` – index of the deep dives.
 - `/deep/<name>/` – long-form deep dives on single results, with interactive figures that compute
   what they show:
@@ -28,6 +29,10 @@ Interactive three.js playground for quaternions and some of the mathematics arou
     chronology of the priority dispute, the Lean-vs-paper audit); linked from three timeline entries
   - `/deep/yangmills/` – the Yang–Mills existence claim (SU(2) lattice gauge theory with unit-quaternion links:
     heat bath vs the exact 2D result, gauge invariance, Wilson loops, running coupling, a 4⁴ lattice)
+  - `/deep/localsmoothing/` – Sogge's local smoothing conjecture in every dimension (a focusing wave by radial
+    Fourier integration, the exponent diagram, the implication web, imaginary light rays as an angular filter,
+    the quaternionic Gram rows, the determinant (β+α)α^(n−1) behind 2n/(n−1), two circles and two logarithms,
+    the Lean comparator statements)
   - `/deep/eth/` – the October 2026 ETH refutation claims (live SAT bench with five solvers in a worker, the 3-SAT
     threshold, growth calculator for the Lean and paper bounds, the paper's three costs, a toy swap-polynomial
     construction, disjoint sparsification, Beigel–Tarui parity, the eight-square identity, the reduction web,
