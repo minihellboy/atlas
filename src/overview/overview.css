@@ -78,10 +78,10 @@ section {
   scroll-margin-top: 44px;
 }
 
-/* Deep dives: one row of five larger cards */
+/* Deep dives: larger cards, four to a row */
 .deep-band {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -117,12 +117,6 @@ section {
 .rung.on.r3 { background: #6a5626; color: #fbe9b8; }
 
 @media (max-width: 1200px) {
-  .deep-band {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 860px) {
   .deep-band {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

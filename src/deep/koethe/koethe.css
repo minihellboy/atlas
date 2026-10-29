@@ -1,0 +1,130 @@
+/* Page styles for the Köthe deep dive (on top of ../deep.css) */
+
+.koe-eq {
+  max-width: 740px;
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #e8dcb8;
+  font: 14px/1.75 var(--mono);
+  overflow-x: auto;
+}
+
+.koe-eq small {
+  display: block;
+  color: var(--dim);
+  font: 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.koe-steps {
+  max-width: 740px;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.koe-steps li {
+  position: relative;
+  margin: 10px 0;
+  padding-left: 34px;
+  counter-increment: step;
+}
+
+.koe-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 11px/22px var(--mono);
+  text-align: center;
+}
+
+.sketch {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border: 1px solid #6a5626;
+  border-radius: 3px;
+  color: var(--accent);
+  font: 10px/1.6 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+/* --- Figure 1: three.js canvas with a matrix panel --- */
+.koe-3d {
+  position: relative;
+}
+
+.koe-3d canvas {
+  display: block;
+  border-radius: 6px;
+  cursor: grab;
+}
+
+.koe-3d canvas:active {
+  cursor: grabbing;
+}
+
+.koe-panel {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  width: 300px;
+  padding: 10px 12px;
+  background: rgba(11, 11, 15, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #b8b8c6;
+  font: 11.5px/1.6 var(--mono);
+  pointer-events: none;
+}
+
+.koe-panel .h {
+  color: var(--accent);
+}
+
+.koe-panel pre {
+  margin: 6px 0;
+  color: #e4e4ee;
+  font: 13px/1.45 var(--mono);
+}
+
+.koe-panel .sub {
+  color: var(--muted);
+}
+
+/* --- Figure 3: the explanation box inside the SVG --- */
+.koe-info {
+  color: #b9b9c8;
+  font: 13px/1.5 system-ui, sans-serif;
+}
+
+.koe-info b {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 14px/1.35 var(--serif);
+}
+
+/* Phone widths: the shared rules are in deep.css */
+@media (max-width: 760px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .koe-panel {
+    position: static;
+    width: auto;
+    margin-top: 8px;
+  }
+}

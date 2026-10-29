@@ -15,6 +15,36 @@ export interface DeepMeta {
 
 export const deeps: DeepMeta[] = [
 	{
+		name: 'unitdistance',
+		title: 'The unit distance conjecture falls',
+		label: 'Unit distance',
+		question: 'How can n points in the plane have n<sup>1+ε</sup> pairs at distance exactly 1, beating every grid?',
+		blurb: 'Erdős’s grid, CM fields of growing degree, unit-modulus elements in every embedding, and the shadow of a high-dimensional lattice.',
+		date: '2026-05-15',
+		entries: ['unitdistance'],
+		thumb: 'unitdistance',
+	},
+	{
+		name: 'jacobian',
+		title: 'The Jacobian conjecture fails in dimension 3',
+		label: 'Jacobian',
+		question: 'How can a polynomial map preserve volume everywhere and still cover space three times?',
+		blurb: 'An explicit degree-7 map of ℂ³ with Jacobian −2 that sends three points to one; its fibres, a cubic and the surface where preimages escape to infinity.',
+		date: '2026-07-20',
+		entries: ['jacobian'],
+		thumb: 'jacobian',
+	},
+	{
+		name: 'koethe',
+		title: 'Köthe’s conjecture is false',
+		label: 'Köthe',
+		question: 'How can two nil left ideals add up to something that is not nil?',
+		blurb: 'Weighted shifts on an infinite staircase, a nil algebra on two generators, and a 2×2 matrix whose powers never die.',
+		date: '2026-09-14',
+		entries: ['kothe'],
+		thumb: 'koethe',
+	},
+	{
 		name: 'navierstokes',
 		title: 'Finite-time blowup for Navier–Stokes',
 		label: 'Navier–Stokes',

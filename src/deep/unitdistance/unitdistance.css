@@ -1,0 +1,181 @@
+/* Page styles for the unit distance deep dive (on top of ../deep.css) */
+
+.ud-stage {
+  position: relative;
+}
+
+.ud-stage canvas {
+  position: absolute;
+  display: block;
+}
+
+/* Paint the SVG (labels, overlays) above the absolutely positioned canvases */
+.ud-stage svg {
+  position: relative;
+}
+
+/* --- Figure 3: three.js canvas with a quaternion panel and a two-plane inset --- */
+.ud-3d {
+  position: relative;
+}
+
+.ud-3d canvas {
+  display: block;
+  border-radius: 6px;
+  cursor: grab;
+}
+
+.ud-3d canvas:active {
+  cursor: grabbing;
+}
+
+.ud-panel {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  width: 372px;
+  padding: 10px 12px;
+  background: rgba(11, 11, 15, 0.84);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #b8b8c6;
+  font: 11.5px/1.6 var(--mono);
+  pointer-events: none;
+}
+
+.ud-panel b {
+  color: #e4e4ee;
+  font-weight: 600;
+}
+
+.ud-panel .sep {
+  height: 1px;
+  margin: 6px 0;
+  background: var(--line);
+}
+
+.ud-panel .dim {
+  color: #8a8a9a;
+}
+
+.fig-body svg.ud-inset {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  width: 240px;
+  height: 128px;
+  padding: 4px;
+  background: rgba(11, 11, 15, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .fig-body svg.ud-inset {
+    display: none;
+  }
+
+  .ud-panel {
+    position: static;
+    width: auto;
+    margin-top: 10px;
+  }
+}
+
+/* --- Prose helpers --- */
+.ud-eq {
+  max-width: 740px;
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #e8dcb8;
+  font: 14px/1.7 var(--mono);
+  overflow-x: auto;
+}
+
+.ud-eq small {
+  display: block;
+  color: var(--dim);
+  font: 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ud-steps {
+  max-width: 740px;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.ud-steps li {
+  position: relative;
+  margin: 10px 0;
+  padding-left: 34px;
+  counter-increment: step;
+}
+
+.ud-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 11px/22px var(--mono);
+  text-align: center;
+}
+
+blockquote.ud-quote {
+  max-width: 700px;
+  margin: 16px 0;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--violet);
+  color: #d4cce6;
+  font: 16px/1.55 var(--serif);
+}
+
+blockquote.ud-quote cite {
+  display: block;
+  margin-top: 6px;
+  color: var(--dim);
+  font: 11px var(--mono);
+  font-style: normal;
+}
+
+table.ud-params {
+  max-width: 740px;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 14px 0;
+}
+
+table.ud-params td {
+  padding: 5px 14px 5px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: #c6c6d2;
+}
+
+table.ud-params td:first-child {
+  color: var(--accent);
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+table.ud-params td.num {
+  color: #e8dcb8;
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+/* Long monospace formulas in the hero facts may break on narrow screens */
+.deep-hero .facts .m {
+  overflow-wrap: anywhere;
+}

@@ -77,7 +77,7 @@ export const thumb: Thumb = (host) => {
 		label(ctx, R, 62, `det J = ${det.toFixed(4)}`, '#5fad56');
 		label(ctx, R, 76, `cell area ${hiArea.toFixed(4)}`, '#f2c14e');
 		label(ctx, R, 88, `       was ${(h * h).toFixed(4)}`, '#6a6a7a', 8);
-		label(ctx, R, 118, '2026: det J ≡ 1', '#e2574c');
+		label(ctx, R, 118, '2026: det J ≡ −2', '#e2574c');
 		label(ctx, R, 130, 'but NOT invertible,', '#e2574c');
 		label(ctx, R, 142, 'in C³ → C³', '#e2574c');
 		label(ctx, R, 170, 'illustration (R²)', '#5c5c6c', 8);

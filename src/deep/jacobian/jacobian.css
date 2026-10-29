@@ -1,0 +1,252 @@
+/* Page-specific styles for the Jacobian deep dive (on top of ../deep.css) */
+
+/* --- SVG stages with canvases underneath --- */
+.jac-stage {
+  position: relative;
+}
+
+.jac-stage canvas {
+  position: absolute;
+  display: block;
+}
+
+.jac-stage svg {
+  position: relative;
+}
+
+/* --- Equations and steps --- */
+.jac-eq {
+  max-width: 740px;
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #e8dcb8;
+  font: 14px/1.7 var(--mono);
+  overflow-x: auto;
+}
+
+.jac-eq small {
+  display: block;
+  color: var(--dim);
+  font: 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jac-steps {
+  max-width: 740px;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.jac-steps li {
+  position: relative;
+  margin: 10px 0;
+  padding-left: 34px;
+  counter-increment: step;
+}
+
+.jac-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 11px/22px var(--mono);
+  text-align: center;
+}
+
+/* --- Figure 3: exact arithmetic --- */
+.jac-exact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  min-height: 320px;
+}
+
+.jac-map,
+.jac-log {
+  padding: 12px 14px;
+  background: #0c0c11;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 12.5px/1.75 var(--mono);
+  color: #e8dcb8;
+  overflow-x: auto;
+}
+
+.jac-map .jac-k {
+  margin: 10px 0 2px;
+  color: var(--dim);
+  font: 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jac-map .jac-k:first-child {
+  margin-top: 0;
+}
+
+.jac-log {
+  color: #d6d6e0;
+  overflow-y: auto;
+  max-height: 420px;
+}
+
+.jac-log div {
+  animation: jac-in 0.25s both;
+  overflow-wrap: anywhere;
+}
+
+.jac-log .h {
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+
+.jac-log .dim,
+.jac-log span.dim {
+  color: var(--muted);
+}
+
+.jac-log .small {
+  font-size: 11.5px;
+}
+
+.jac-log .ok {
+  margin-top: 6px;
+  color: var(--green);
+}
+
+.jac-log .bad {
+  color: var(--red);
+}
+
+@keyframes jac-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+/* --- three.js figures: one canvas, two panels, HTML labels --- */
+.jac-3d {
+  position: relative;
+}
+
+.jac-3d canvas {
+  display: block;
+  border-radius: 6px;
+  cursor: grab;
+}
+
+.jac-3d canvas:active {
+  cursor: grabbing;
+}
+
+.jac-overlay {
+  position: absolute;
+  top: 10px;
+  left: 18px;
+  right: 18px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.jac-overlay > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #c8c8d4;
+  font: 11px var(--mono);
+  text-shadow: 0 0 4px #0f0f15, 0 0 8px #0f0f15;
+  white-space: nowrap;
+}
+
+.jac-overlay > span.tick {
+  color: #565666;
+  font-size: 10px;
+}
+
+.jac-overlay > span.axis {
+  color: #8a8a9a;
+  font: italic 13px var(--serif);
+}
+
+.jac-overlay > span.pt {
+  color: #e8e8f0;
+}
+
+.jac-overlay > span.far {
+  color: var(--accent);
+}
+
+.jac-overlay > span.title {
+  top: 10px;
+  transform: none;
+  color: #e4e4ee;
+  font: 13px var(--serif);
+}
+
+.jac-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid #23232d;
+}
+
+.jac-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 40px;
+  min-height: 84px;
+  margin-top: 10px;
+  padding: 9px 14px;
+  background: #0c0c11;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #c8c8d4;
+  font: 12px/1.65 var(--mono);
+}
+
+.jac-panel .h {
+  color: var(--dim);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.jac-panel b {
+  color: #f0f0f6;
+  font-weight: 600;
+}
+
+.jac-panel .dim {
+  color: var(--muted);
+}
+
+.jac-panel .sep {
+  margin: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.jac-panel i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+@media (max-width: 900px) {
+  .jac-exact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

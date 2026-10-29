@@ -523,3 +523,49 @@ footer.deep-foot .back {
     gap: 20px;
   }
 }
+
+/* Phone widths: one column, 16px gutters */
+@media (max-width: 760px) {
+  .deep-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 72px 16px 32px;
+  }
+
+  .deep-hero h1 {
+    font-size: 38px;
+  }
+
+  .dek {
+    font-size: 17px;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .facts dd {
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .ladder {
+    flex-wrap: wrap;
+  }
+
+  .doc {
+    padding: 24px 16px 56px;
+  }
+
+  .fig-body,
+  .controls,
+  .caption {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  footer.deep-foot {
+    padding: 24px 16px 40px;
+  }
+}

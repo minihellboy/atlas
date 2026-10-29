@@ -16,6 +16,12 @@ Interactive three.js playground for quaternions and some of the mathematics arou
 - `/deep/` – index of the deep dives.
 - `/deep/<name>/` – long-form deep dives on single results, with interactive figures that compute
   what they show:
+  - `/deep/unitdistance/` – the unit distance disproof (Erdős's grid, Gaussian unit circle, ℚ(ζ₈) in ℂ² = ℍ with
+    q_L v q_R double rotations, the shadow of a lattice, pigeonholing ideal classes, the 6.24·10⁻³⁸ exponent)
+  - `/deep/jacobian/` – the dimension-3 Jacobian counterexample (exact BigInt checks of det J ≡ −2 and the
+    collision, the fibre cubic Q·x³ + (4 − 3bc)x − 2c, real preimage counts, preimages escaping through Q = 0)
+  - `/deep/koethe/` – the Köthe counterexample (nilpotent shears, weighted shifts on a staircase, Lemma 2.3,
+    square–domino tilings of Hⁿ, the two nil columns whose sum W = H² is not nilpotent)
   - `/deep/threesum/` – Alman–Vassilevska Williams, truly subquadratic 3SUM (Strassen pruning, lopsided triangles)
   - `/deep/kls/` – the KLS conjecture (halving cuts, Neumann Laplacian, ball walk, thin shell, stochastic localization)
   - `/deep/navierstokes/` – the 2026 blowup saga (2D spectral solver, Clay alternatives, CLM model, BKM, dated

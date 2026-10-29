@@ -130,7 +130,7 @@ export const unitdistance: Thumb = (host) => {
 	text(svg, right, 72, `${pairs.length / 2} unit pairs`, { 'font-size': 10, fill: '#e4e4ea' });
 	text(svg, right, 100, 'upper bound', { 'font-size': 9 });
 	text(svg, right, 112, 'O(n^4/3)', { 'font-size': 9, fill: '#e2574c' });
-	text(svg, right, 134, 'n^(1+δ) claimed', { 'font-size': 9 });
+	text(svg, right, 134, 'n^(1+ε) proved', { 'font-size': 9 });
 	text(svg, right, 146, 'May 2026', { 'font-size': 9, fill: '#5fad56' });
 
 	const neighbours: number[][] = Array.from({ length: n }, () => []);
