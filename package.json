@@ -8,6 +8,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc",
+    "test:navierstokes": "node --test tests/navierstokes.test.cjs",
     "three:dev": "npm --prefix ../three.js run build && npm i ../three.js",
     "three:release": "npm i -E three@latest",
     "serve": "vite preview --host 127.0.0.1 --port 43822 --strictPort"

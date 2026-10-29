@@ -410,9 +410,10 @@ export function tail(f: Float64Array): number {
 // With ‖ω(t)‖∞ = (T − t)^{−α}, the integral ∫₀^t ‖ω‖∞ ds
 
 export function bkmExact(alpha: number, T: number, t: number): number {
-	const tau = T - t;
-	if (Math.abs(alpha - 1) < 1e-12) return Math.log(T / tau);
-	return (T ** (1 - alpha) - tau ** (1 - alpha)) / (1 - alpha);
+	const logRatio = Math.log1p(-t / T), power = 1 - alpha;
+	if (power === 0) return -logRatio;
+	// expm1 avoids cancellation for rates close to the logarithmic case α = 1.
+	return -(T ** power) * Math.expm1(power * logRatio) / power;
 }
 
 // Same integral by composite Simpson in the variable y = −log(T − s), where the

@@ -82,7 +82,7 @@ export function zoomFigure(host: HTMLElement): void {
 	const rows = [...info.querySelectorAll('tr')].slice(1).map((tr) => [tr.querySelector('.p')!, tr.querySelector('.f')!]);
 	const scal = info.querySelector('.z1')!, scal2 = info.querySelector('.z2')!;
 
-	let h = 0.08, lt = -1, playing = true;
+	let h = 0.009, lt = 0, playing = false;
 	let base: Record<string, number> = {};
 
 	function curves(): void {
@@ -140,7 +140,7 @@ export function zoomFigure(host: HTMLElement): void {
 		out.textContent = `τ = ${tau.toExponential(1)} · h = ${h.toFixed(3)}${h > 0.0101 ? ' (exaggerated: the paper has h < 1/100)' : ''}`;
 	}
 
-	const play = button(fig.controls, 'Pause', () => {
+	const play = button(fig.controls, 'Play', () => {
 		playing = !playing;
 		play.textContent = playing ? 'Pause' : 'Play';
 	});

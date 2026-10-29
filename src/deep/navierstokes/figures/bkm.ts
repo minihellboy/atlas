@@ -10,8 +10,8 @@ export function bkmFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
 		'Figure 5',
-		`Beale–Kato–Majda: blowup happens exactly when ${tex`\int \|\omega\|_\infty\,dt`} diverges`,
-		`Suppose the peak vorticity grows like ${tex`\|\omega(t)\|_\infty = (T-t)^{-\alpha}`}. First panel: that growth, on log axes. Second panel: the running integral ${tex`\int_0^t \|\omega\|_\infty\,ds`}, computed by Simpson's rule in the variable ${tex`-\log(T-s)`} (dots, one per decade) and by the closed form (line). For ${tex`\alpha < 1`} the integral converges even though ${tex`\|\omega\|_\infty\to\infty`}, so by the theorem this rate cannot occur at a real singularity. At ${tex`\alpha = 1`} the integral grows like ${tex`\log\big(1/(T-t)\big)`}, and at the ${tex`10^{-12}`} mark it is only about 28: the divergence that defines blowup can be slow. The presets mark rates from this page.`,
+		`The Euler continuation test: integrate the peak vorticity`,
+		`These are prescribed rates, not solutions of Euler or Navier–Stokes. Suppose ${tex`\|\omega(t)\|_\infty = (T-t)^{-\alpha}`}. Left: that growth, on log axes. Right: its running time integral, computed by Simpson's rule (dots) and the closed form (line). For a classical 3D Euler solution, a finite integral permits continuation; ${tex`\alpha<1`} therefore cannot describe its breakdown rate. At ${tex`\alpha=1`} the integral diverges logarithmically, reaching only about 28 at ${tex`T-t=10^{-12}`}. A divergent integral for a prescribed curve is compatible with the criterion; it does not construct a singular solution. The last preset is a dimensional estimate from the illustrative core in Figure 3, not a vorticity theorem about the full construction.`,
 	);
 	const S = splitSvg(fig.body, H, [[0, 565], [575, 525]]);
 	const P = [
@@ -74,12 +74,12 @@ export function bkmFigure(host: HTMLElement): void {
 			asymLabel.setAttribute('y', String(py(1, Math.log10(lim)) - 6));
 			asymLabel.setAttribute('text-anchor', 'end');
 			asymLabel.textContent = `limit 1/(1 − α) = ${lim.toPrecision(4)}`;
-			verdict.textContent = 'converges: not a possible blowup rate';
+			verdict.textContent = 'finite integral: excludes Euler breakdown';
 			verdict.setAttribute('fill', '#5fd3a6');
 		} else {
 			asym.setAttribute('stroke-opacity', '0');
 			asymLabel.textContent = '';
-			verdict.textContent = alpha === 1 ? 'diverges, logarithmically' : 'diverges, like (T − t)^(1 − α)';
+			verdict.textContent = alpha === 1 ? 'diverges logarithmically; no solution constructed' : 'diverges; no solution constructed';
 			verdict.setAttribute('fill', '#f07a6e');
 		}
 		const e = bkmExact(alpha, 1, 1 - 1e-12), s = bkmNumeric(alpha, 1, 1 - 1e-12);
