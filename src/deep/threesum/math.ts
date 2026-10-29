@@ -4,6 +4,28 @@
 
 export type Matrix = number[][];
 
+// Lemma 6 of Alman–Vassilevska Williams. The outer outputs contain errors;
+// only their sum with P0 cancels those errors to recover the inner product.
+export function schonhage(x: number[], y: number[], p: number[], q: number[], t = 1) {
+	const ph = [p[0], p[1], 0, p[2], p[3], 0, -p[0] - p[2], -p[1] - p[3], 0];
+	const qh = [q[0], q[1], -q[0] - q[1], q[2], q[3], -q[2] - q[3], 0, 0, 0];
+	const target = ph.map((_, k) => x[Math.floor(k / 3)] * y[k % 3]);
+	const cross = ph.map((v, k) => x[Math.floor(k / 3)] * qh[k] + v * y[k % 3]);
+	const quadratic = ph.map((v, k) => v * qh[k]);
+	const products = target.map((v, k) => v + t * cross[k] + t * t * quadratic[k]);
+	const correction = -x.reduce((a, b) => a + b, 0) * y.reduce((a, b) => a + b, 0);
+	const inner = p.reduce((sum, v, i) => sum + v * q[i], 0);
+	return { ph, qh, target, cross, quadratic, products, correction, inner,
+		recovered: products.reduce((a, b) => a + b, correction), expected: t * t * inner };
+}
+
+export function sparseProductBudget(alpha: number, wanted: number) {
+	const preprocessing = 2 - 0.063 * alpha;
+	const queries = wanted + 0.437 * alpha;
+	return { preprocessing, queries, total: Math.max(preprocessing, queries),
+		allowed: alpha > 0 && alpha <= 1 / 18 + 1e-12 && wanted <= 2 - alpha / 2 + 1e-12 };
+}
+
 // Strassen's seven products of 2×2 blocks: M_k = (Σ a·A)(Σ b·B), with the
 // coefficient vectors over (A11, A12, A21, A22) and (B11, B12, B21, B22)
 export const STRASSEN_A = [

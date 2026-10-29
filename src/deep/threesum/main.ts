@@ -7,7 +7,9 @@ import { lopsidedFigure } from './figures/lopsided';
 import { mapFigure } from './figures/map';
 import { scanFigure } from './figures/scan';
 import { speedupFigure } from './figures/speedup';
-import { tex } from '../../tex';
+import { schonhageFigure } from './figures/schonhage';
+import { budgetFigure } from './figures/budget';
+import { tex, texBlock } from '../../tex';
 import '../deep.css';
 
 // Deep dive: Alman & Vassilevska Williams, "Truly Subquadratic 3SUM and Truly
@@ -25,6 +27,8 @@ const SECTIONS: Sections = [
 	['triangles', 'From numbers to triangles'],
 	['strassen', 'Fewer multiplications'],
 	['wanted', 'Only the entries you want'],
+	['errors', 'Why the errors disappear'],
+	['applications', 'A query planner for algebra'],
 	['falls', 'What falls, what stands'],
 	['found', 'How it was found'],
 	['sources', 'Sources'],
@@ -106,11 +110,43 @@ app.innerHTML = `
 				<div id="fig-pruning"></div>
 				<p>The paper makes pruning pay with three ingredients:</p>
 				<ul>
-					<li><b>A sparse identity.</b> In Schönhage's identity each outer output receives exactly one product, so a wanted entry pulls in far fewer leaves.</li>
+					<li><b>A sparse identity.</b> Each outer output receives exactly one product, including structured errors. After filtering the errors as below, a wanted entry pulls in far fewer leaves.</li>
 					<li><b>A tunable trade-off.</b> Choosing which product of the identity to recurse into trades the number of leaves against how many wanted entries share each leaf. Balancing them, ${tex`N^2/\sqrt D`} wanted entries need only about ${tex`N^2/D^{1/18}`} leaves.</li>
 					<li><b>Shared encodings.</b> The additions on ${tex`X`} depend only on ${tex`X`} and those on ${tex`Y`} only on ${tex`Y`}, so each block's encoding is computed once and reused by every call. When ${tex`N \ge D^{18}`} this preprocessing is negligible.</li>
 				</ul>
 				<p>The price is the exponent: Coppersmith's full algorithm handles thin matrices up to ${tex`D = N^{0.321}`}, the pruned one only up to ${tex`N^{0.12}`}. That is still enough for the lopsided instances that 3SUM and APSP produce, and that is the whole proof strategy.</p>
+			</section>
+
+			<section id="errors">
+				<h2><small>Proof mechanism</small>Why the errors disappear</h2>
+				<p class="lead">Sharing work is useful only if the extra terms can be removed without undoing the saving.</p>
+				<p>Take three-vectors ${tex`x,y`} and four-vectors ${tex`p,q`}. Extend the four ${tex`p`} entries to a ${tex`3\times3`} array ${tex`\hat p`} whose columns sum to zero; extend ${tex`q`} to ${tex`\hat q`} whose rows sum to zero. The arrays are arranged so that ${tex`\sum_{ij}\hat p_{ij}\hat q_{ij}=\langle p,q\rangle`}. Form nine products ${tex`P_{ij}=(x_i+\hat p_{ij})(y_j+\hat q_{ij})`} and a tenth ${tex`P_0=-(\sum_i x_i)(\sum_j y_j)`}. Then</p>
+				<div class="study-eq">${texBlock`P_{ij}=x_i y_j+\underbrace{x_i\hat q_{ij}+\hat p_{ij}y_j+\hat p_{ij}\hat q_{ij}}_{\text{unwanted outer terms}},\qquad P_0+\sum_{ij}P_{ij}=\langle p,q\rangle.`}</div>
+				<p>The second identity is exact: the tenth product cancels ${tex`\sum x_i y_j`}; zero row and column sums cancel the two mixed sums. The first identity still contains errors. This is why ten scalar multiplications alone do not compute the nine outer entries and the independent inner product exactly.</p>
+				<div id="fig-schonhage"></div>
+				<details class="proof-detail"><summary>The recursion removes errors by counting inner levels</summary>
+					<p>At ${tex`L`} levels, an input entry is indexed by a string of inner letters (${tex`p`} or ${tex`q`}) and outer letters (${tex`x`} or ${tex`y`}). Keep only input strings with exactly ${tex`m`} inner levels, setting every other input to zero. Consider an output whose inner letters ${tex`z_0`} occur on a set ${tex`Q`} of exactly ${tex`m`} levels.</p>
+					<p>A term contributing to ${tex`z_0`} forces both inputs to be inner at that level. Thus all ${tex`m`} permitted inner levels in both inputs are already used up by ${tex`Q`}. At every remaining level both inputs must be outer. Every error term has an outer output but at least one inner input, so none can survive. This is Lemma 9: the surviving coefficient is exactly the intended matrix product.</p>
+					<p>There are ${tex`\binom Lm`} choices of ${tex`Q`}, each representing a product of shape ${tex`3^{L-m}\times4^m`} by ${tex`4^m\times3^{L-m}`}. At an outer level a wanted output picks just one of the nine products; at an inner level it may need all ten. The proof counts the union of the required leaves across outputs. Computing encodings once per input block pays for shared additions; counting multiplications alone would not establish the runtime.</p>
+				</details>
+				<div class="aside note"><b>Intuition to carry elsewhere:</b> add redundant channels to create sharing, then use an invariant to exclude contamination. Here the invariant is the number of inner levels. This is more specific than ordinary sparsity: a small set of outputs can still depend on almost the entire computation.</div>
+			</section>
+
+			<section id="applications">
+				<h2><small>Computing connection</small>A query planner for algebra</h2>
+				<p>The data-structure form (Theorem 3) preprocesses ${tex`X,Y`} in ${tex`O(N^2/D^{0.063})`} time and answers each entry query in ${tex`O(D^{0.437})`}, under ${tex`N\ge D^{18}`}. For ${tex`|W|`} queries, keep both costs in view:</p>
+				<div class="study-eq">${texBlock`T(N,D,W)=O\!\left(N^2D^{-0.063}+|W|D^{0.437}\right).`}</div>
+				<p>At ${tex`|W|=N^2/\sqrt D`} the second term is exactly ${tex`N^2D^{-0.063}`}: the exponents balance because ${tex`0.5-0.437=0.063`}. This explains the output threshold. Saving work on a dot product is not enough; preprocessing and all queries must fit the same budget.</p>
+				<div id="fig-budget"></div>
+				<div class="study-table"><table class="history">
+					<tr><th>Technical lens</th><th>Exact correspondence</th><th>What follows</th></tr>
+					<tr><td>Set intersection</td><td>Rows of ${tex`X`} and columns of ${tex`Y`} are set indicators; ${tex`(XY)_{ij}=|S_i\cap T_j|`}.</td><td>The paper gives a data structure for online intersection counts in the stated thin regime.</td></tr>
+					<tr><td>Database joins</td><td>${tex`X_{ik}Y_{kj}`} enumerates witnesses ${tex`k`} linking two records; ${tex`W`} is a requested list of record pairs.</td><td>A useful interpretation of selective join counting. General joins need their own reduction and cost analysis.</td></tr>
+					<tr><td>Graph analytics</td><td>A nonzero requested entry counts a common middle neighbor in a tripartite graph.</td><td>Exact sparse triangle detection is the route to the theorem’s 3SUM and APSP speedups.</td></tr>
+					<tr><td>Numerical kernels</td><td>Selected dot products also occur in Gram matrices and attention.</td><td>A design analogy. Real floating-point stability, nonlinear softmax and practical constants require separate analysis.</td></tr>
+				</table></div>
+				<p>The cross-connection to <a href="${BASE}deep/eth/#web">SAT reductions</a> is logical: a fast target algorithm transfers to its source only after every encoding and call is charged. A statement that a problem is hard relative to 3SUM does not provide a reduction in the direction needed to speed that problem up.</p>
+				<p class="study-note">Primary locations: <a href="https://arxiv.org/html/2610.06783v1#S2.SS2" target="_blank" rel="noopener">§2.2, Lemma 6</a>; §2.3.3, Lemma 9; Theorems 1 and 3. All asymptotic runtime guarantees here are the paper’s results; the browser evaluates the finite identities and exponent budgets.</p>
 			</section>
 
 			<section id="falls">
@@ -169,6 +205,8 @@ mountFigure('fig-speedup', speedupFigure);
 mountFigure('fig-lopsided', lopsidedFigure);
 mountFigure('fig-identity', identityFigure);
 mountFigure('fig-pruning', pruningFigure);
+mountFigure('fig-schonhage', schonhageFigure);
+mountFigure('fig-budget', budgetFigure);
 
 // Hero: the timeline thumbnail, full size
 heroThumb(app.querySelector<HTMLElement>('.hero-thumb')!, thumb);

@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc",
     "test:navierstokes": "node --test tests/navierstokes.test.cjs",
+    "test:studies": "node --test tests/proofstudies.test.cjs",
     "research:fetch": "python3 scripts/fetch-papers.py",
     "three:dev": "npm --prefix ../three.js run build && npm i ../three.js",
     "three:release": "npm i -E three@latest",
