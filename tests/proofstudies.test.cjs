@@ -8,10 +8,11 @@ const { join, resolve } = require('node:path');
 const buildDir = mkdtempSync(join(tmpdir(), 'proof-studies-'));
 after(() => rmSync(buildDir, { recursive: true, force: true }));
 execFileSync(resolve('node_modules/.bin/tsc'), [
-  '--ignoreConfig', 'src/deep/threesum/math.ts', '--module', 'commonjs',
-  '--target', 'es2022', '--skipLibCheck', '--outDir', buildDir,
+  '--ignoreConfig', 'src/deep/threesum/math.ts', 'src/deep/kls/response.ts', '--module', 'commonjs',
+  '--target', 'es2022', '--skipLibCheck', '--rootDir', 'src/deep', '--outDir', buildDir,
 ]);
-const { schonhage, sparseProductBudget } = require(join(buildDir, 'math.js'));
+const { schonhage, sparseProductBudget } = require(join(buildDir, 'threesum/math.js'));
+const { tiltResponse, observableResponse, ouBudget } = require(join(buildDir, 'kls/response.js'));
 
 function close(a, b, tolerance = 1e-10) {
   assert.ok(Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(b)), `${a} != ${b}`);
@@ -63,4 +64,40 @@ test('query costs balance at the theorem output threshold and reject inadmissibl
   assert.equal(sparseProductBudget(0.12, 1.9).allowed, false);
   assert.equal(sparseProductBudget(0.04, 2).allowed, false);
   assert.equal(sparseProductBudget(0, 1.9).allowed, false);
+});
+
+test('tilted reference laws start isotropic and their derivatives give successive cumulants', () => {
+  for (const law of ['uniform', 'gaussian', 'exponential', 'mixture']) {
+    close(tiltResponse(law, 0).mean, 0);
+    close(tiltResponse(law, 0).variance, 1);
+    for (const z of [-0.6, 0, 0.3, 0.6]) {
+      const h = 1e-5, s = tiltResponse(law, z), lo = tiltResponse(law, z - h), hi = tiltResponse(law, z + h);
+      close((hi.logZ - lo.logZ) / (2 * h), s.mean, 1e-6);
+      close((hi.mean - lo.mean) / (2 * h), s.variance, 1e-6);
+      close((hi.variance - lo.variance) / (2 * h), s.k3, 1e-6);
+      close((hi.k3 - lo.k3) / (2 * h), s.k4, 1e-5);
+    }
+  }
+  assert.throws(() => tiltResponse('exponential', 1), RangeError);
+});
+
+test('normalization and the covariance response identity also hold for a nonlinear observable', () => {
+  for (const law of ['uniform', 'gaussian', 'exponential', 'mixture']) for (const z of [-0.6, 0, 0.6]) {
+    const h = 1e-4, response = observableResponse(law, z, Math.sin);
+    close(response.mass, 1, 1e-7);
+    const derivative = (observableResponse(law, z + h, Math.sin).average - observableResponse(law, z - h, Math.sin).average) / (2 * h);
+    close(derivative, response.covariance, 2e-6);
+  }
+});
+
+test('Gaussian mode relaxation dissipates variance at exactly twice the Dirichlet energy', () => {
+  const c = [1, 0.8, 0.4, 0.2];
+  for (const t of [0, 0.4, 1, 3]) {
+    const h = 1e-5, s = ouBudget(c, t);
+    close((ouBudget(c, t + h).variance - ouBudget(c, t - h).variance) / (2 * h), -2 * s.energy, 1e-7);
+    assert.ok(s.ratio <= 1);
+    assert.ok(s.variance <= ouBudget(c, 0).variance * Math.exp(-2 * t) + 1e-12);
+  }
+  close(ouBudget([0, 1], 0).ratio, 0.5);
+  close(ouBudget([1], 1).ratio, 1);
 });

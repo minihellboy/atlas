@@ -10,6 +10,8 @@ import { iterationFigure } from './figures/iteration';
 import { localizeFigure } from './figures/localize';
 import { spectralFigure } from './figures/spectral';
 import { thinShellFigure } from './figures/thinshell';
+import { responseFigure } from './figures/response';
+import { relaxationFigure } from './figures/relaxation';
 import '../deep.css';
 import './kls.css';
 
@@ -35,6 +37,8 @@ const SECTIONS: Sections = [
 	['shell', 'Thin shells and slices'],
 	['history', 'Thirty-one years of bounds'],
 	['localization', 'Stochastic localization'],
+	['response', 'What a tilt measures'],
+	['relaxation', 'From derivatives to forgetting'],
 	['proof', 'The October proofs'],
 	['found', 'How it was found'],
 	['status', 'Status and consequences'],
@@ -162,6 +166,37 @@ app.innerHTML = `
 				<p>Each improvement in the table above is, roughly, a better way to keep ${At} under control for longer. Up to Klartag's ${tex`\sqrt{\log n}`} the analysis was about second and third moments. The 2026 proofs go to all orders.</p>
 			</section>
 
+			<section id="response">
+				<h2><small>Proof mechanism</small>What a tilt measures</h2>
+				<p class="lead">A covariance is a response coefficient: it tells you how a mean moves when you gently favor one side of a distribution.</p>
+				<p>Write ${tex`\Lambda(z)=\log\int e^{\langle z,x\rangle}\,d\mu(x)`} and ${tex`d\mu_z=e^{\langle z,x\rangle-\Lambda(z)}d\mu`}. Differentiating the normalizing factor is essential. It turns an ordinary moment into a centered correlation:</p>
+				<div class="study-eq">${texBlock`\nabla\Lambda(z)=\mathbb E_{\mu_z}X,\qquad \nabla^2\Lambda(z)=\operatorname{Cov}_{\mu_z}(X),\qquad \partial_{z_i}\mathbb E_{\mu_z}f=\operatorname{Cov}_{\mu_z}(f,X_i).`}</div>
+				<p>The third derivative describes how covariance itself changes. Continuing gives <b>cumulants</b>, the connected parts of higher correlations: in one dimension ${tex`\kappa_4=\mathbb E(X-\mathbb EX)^4-3\operatorname{Var}(X)^2`}. Every Gaussian cumulant above order two is zero. A skew exponential has nonzero cumulants of every order. These are exactly the objects the shorter KLS proof controls.</p>
+				<div id="fig-response"></div>
+				<details class="proof-detail"><summary>Why four cumulants and a line plot are not enough</summary>
+					<p>The needed estimate is for <i>every</i> ${tex`f\in L^2(\mu)`} and <i>every</i> integer ${tex`d\ge1`}, uniformly in the dimension. For ${tex`F_f(z)=\mathbb E_{\mu_z}f`}, the Song–Zhang criterion in Bizeul–Klartag–Lehec’s Theorem 3.1 requires</p>
+					<div class="study-eq">${texBlock`\frac{\|\nabla^dF_f(0)\|_{\mathrm{HS}}}{d!}\le R^d\|f\|_{L^2(\mu)}\quad\Longrightarrow\quad C_P(\mu)\le C R^2.`}</div>
+					<p>The Hilbert–Schmidt norm sums squares over all ${tex`n^d`} tensor entries. Bounding each direction separately with a dimension-dependent loss does not meet this hypothesis. Nor is it enough to control cumulants of ${tex`X`} while forgetting the arbitrary observable ${tex`f`}.</p>
+					<p>The <b>suspension</b> in §7 closes that gap: using independent copies and an added coordinate, it represents the derivatives of a general tilt average as mixed cumulants of a higher-dimensional isotropic log-concave measure. Simply appending ${tex`f(X)`} as a coordinate would generally destroy log-concavity. Preserving the geometric hypothesis is the delicate part of this bridge.</p>
+					<p>The cumulant induction, suspension, and spectral criterion therefore do different jobs. They turn a bound on a basic correlation into a bound for every smooth nonlinear observable. The one-dimensional lab checks the derivative identities; it does not verify those uniform steps.</p>
+				</details>
+				<p>For a technical reader, ${tex`\nabla^2\Lambda`} is also the Fisher information matrix of this exponential family. A natural-gradient step uses its inverse to correct unequal response in different directions. This is a useful connection to preconditioning, while KLS asks a stronger global question: whether any nonlinear observable hides a much slower mode than the linear ones.</p>
+			</section>
+
+			<section id="relaxation">
+				<h2><small>Computing connection</small>From derivatives to forgetting</h2>
+				<p>For a smooth log-concave density ${tex`e^{-V}`}, the reversible Langevin generator is ${tex`L=\Delta-\nabla V\cdot\nabla`}. If ${tex`P_t f`} is the expected future observable starting at ${tex`x`}, integration by parts gives an exact variance budget:</p>
+				<div class="study-eq">${texBlock`\frac{d}{dt}\operatorname{Var}_\mu(P_tf)=-2\int|\nabla P_tf|^2\,d\mu\le-\frac{2}{C_P(\mu)}\operatorname{Var}_\mu(P_tf).`}</div>
+				<p>Integrating this differential inequality gives ${tex`\operatorname{Var}_\mu(P_tf)\le e^{-2t/C_P}\operatorname{Var}_\mu(f)`}. A small gradient with large variance means a slowly changing observable: the process remembers which side of a bottleneck it started on. KLS rules out such hidden slow modes beyond a universal factor of the covariance scale. The Gaussian model below makes every mode explicit.</p>
+				<div id="fig-relaxation"></div>
+				<div class="columns">
+					<div class="panel" style="--c:var(--green)"><h3>Sampling and inference</h3><p>A posterior with convex negative log-density is log-concave. Rounding its covariance removes linear anisotropy; KLS then controls its continuous Poincaré constant uniformly. A numerical Langevin sampler still has a step size, discretization error and initialization cost.</p></div>
+					<div class="panel" style="--c:var(--blue)"><h3>Geometry and algorithms</h3><p>Conductance, spectral gaps and concentration describe the same bottleneck from different viewpoints. The ball-walk application earlier on this page uses a separate discrete conductance argument. Continuous diffusion time cannot simply be read as the number of oracle calls.</p></div>
+				</div>
+				<p>The <a href="${BASE}deep/localsmoothing/#question">wave problem</a> also controls a time-averaged observable, but through oscillation and focusing rather than reversible diffusion. Comparing the conserved or dissipated quantity in each model is a useful way to decide which kind of estimate a numerical visualization should test.</p>
+				<p class="study-note">Primary locations: Bizeul–Klartag–Lehec, §3 (tilt criterion), §§4–6 (cumulants), §7 (suspension). The diffusion calculation is the standard integration-by-parts consequence of the Poincaré inequality, derived above.</p>
+			</section>
+
 			<section id="proof">
 				<h2><small>7</small>The October proofs</h2>
 				<p>Song and Zhang's 140 pages follow a bootstrap. They work with smooth measures ${tex`\nu`} of covariance at most ${tex`I`} whose potential has curvature ${tex`D^2W \succeq aI`}, aim for a Poincaré bound that does not depend on ${tex`a`}, and pass to general measures by approximation at the end. In their own outline:</p>
@@ -244,6 +279,8 @@ mountFigure('fig-thinshell', thinShellFigure);
 mountFigure('fig-history', historyFigure);
 mountFigure('fig-localize', localizeFigure);
 mountFigure('fig-iteration', iterationFigure);
+mountFigure('fig-response', responseFigure);
+mountFigure('fig-relaxation', relaxationFigure);
 
 heroThumb(app.querySelector<HTMLElement>('.hero-thumb')!, thumb);
 trackReading(app, SECTIONS);
