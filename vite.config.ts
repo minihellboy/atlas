@@ -7,14 +7,18 @@ export default defineConfig({
     // three.js alone is ~600 kB minified; raise the limit so the warning stays meaningful
     chunkSizeWarningLimit: 1000,
     // Pages: the overview at /, the timeline at /timeline/, the lab at /lab/,
-    // and one deep dive per folder in deep/ (deep/<name>/index.html)
+    // the deep-dive index at /deep/ and one deep dive per folder in deep/
+    // (deep/<name>/index.html)
     rolldownOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         lab: resolve(import.meta.dirname, 'lab/index.html'),
         timeline: resolve(import.meta.dirname, 'timeline/index.html'),
+        deep: resolve(import.meta.dirname, 'deep/index.html'),
         ...Object.fromEntries(
-          readdirSync(resolve(import.meta.dirname, 'deep')).map((name) => [`deep-${name}`, resolve(import.meta.dirname, 'deep', name, 'index.html')]),
+          readdirSync(resolve(import.meta.dirname, 'deep'), { withFileTypes: true })
+            .filter((d) => d.isDirectory())
+            .map((d) => [`deep-${d.name}`, resolve(import.meta.dirname, 'deep', d.name, 'index.html')]),
         ),
       },
     },

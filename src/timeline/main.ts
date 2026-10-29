@@ -1,23 +1,16 @@
-import { findDemo } from '../demos';
+import { deepFor, deeps, entryDemos, findEntry, results, thumbs } from '../content';
 import { mountNav } from '../nav';
 import { runThumbs, type Running } from '../overview/runner';
-import { fourcolor, kakeya, unitdistance, zeta } from '../overview/thumbs/analysis';
-import { condorcet, percolation, vortex } from '../overview/thumbs/misc';
-import { belt, hopf, slerp, symplectic } from '../overview/thumbs/rotations';
-import type { Thumb } from '../overview/thumbs/svg';
 import { entries, kindLabel, originLabel, type Area, type Entry, type Ladder, type Origin } from './entries';
 import './timeline.css';
 
 const BASE = import.meta.env.BASE_URL;
-const TODAY = '2026-10-28';
+// Statuses were last checked on SNAPSHOT; the ribbon's marker shows the real date
+const SNAPSHOT = '2026-10-29';
+const now = new Date();
+const TODAY = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
-mountNav('timeline', null, 'timeline');
-
-// Timeline thumbnails are discovered by file name (src/timeline/thumbs/<name>.ts
-// exporting `thumb`); the overview's thumbnails can be reused by name too
-const modules = import.meta.glob<{ thumb: Thumb }>('./thumbs/*.ts', { eager: true });
-const thumbs: Record<string, Thumb> = { slerp, hopf, belt, symplectic, zeta, unitdistance, kakeya, fourcolor, percolation, vortex, condorcet };
-for (const path in modules) thumbs[path.slice('./thumbs/'.length, -'.ts'.length)] = modules[path].thumb;
+mountNav('timeline');
 
 const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
 
@@ -41,7 +34,7 @@ const ORIGINS: Origin[] = ['human', 'ai-assisted', 'ai'];
 
 // --- Page --------------------------------------------------------------------
 
-const count = (pred: (e: Entry) => boolean): number => entries.filter(pred).length;
+const count = (pred: (e: Entry) => boolean): number => results.filter(pred).length;
 
 const app = document.getElementById('app')!;
 app.innerHTML = `
@@ -49,8 +42,8 @@ app.innerHTML = `
 		<div class="hero-text">
 			<p class="eyebrow">Timeline · January – October 2026</p>
 			<h1>A year of proofs</h1>
-			<p class="lede">${entries.length} results from 2026, each with where it stands: announced, checked by experts, machine-checked in Lean, or published.
-			${count((e) => !!e.demo)} have an interactive demo in the lab. ${count((e) => e.origin !== 'human')} involved AI.</p>
+			<p class="lede">${results.length} results from 2026, each with where it stands: announced, checked by experts, machine-checked in Lean, or published.
+			${count((e) => !!e.demos?.length)} have an interactive demo in the lab, ${count((e) => !!deepFor(e.id))} a <a href="${BASE}deep/">deep dive</a>. ${count((e) => e.origin !== 'human')} involved AI.</p>
 		</div>
 		<div class="ladder-legend">
 			${RUNGS.map(([, label, help], i) => `<div><span class="rung on r${i}"></span><b>${label}</b><span>${help}</span></div>`).join('')}
@@ -59,7 +52,7 @@ app.innerHTML = `
 	<div class="ribbon">
 		<div class="track">
 			${MONTHS.map((m, i) => `<span class="month" style="left:${(i / 12) * 100}%">${m.slice(0, 3)}</span>`).join('')}
-			<span class="today" style="left:${yearPos(TODAY) * 100}%" title="today, ${TODAY}"></span>
+			${TODAY.startsWith('2026') ? `<span class="today" style="left:${yearPos(TODAY) * 100}%" title="today, ${TODAY}"></span>` : ''}
 			<span class="cursor"></span>
 		</div>
 		<div class="filters">
@@ -67,11 +60,11 @@ app.innerHTML = `
 				.map((a) => `<button data-value="${a}">${a}</button>`)
 				.join('')}</div>
 			<div class="chips" data-group="origin">${ORIGINS.map((o) => `<button data-value="${o}" class="o-${o}">${originLabel[o]}</button>`).join('')}</div>
-			<button class="toggle" data-group="demo">with demo</button>
+			<div class="toggles"><button class="toggle" data-group="demo">with demo</button><button class="toggle" data-group="deep">with deep dive</button></div>
 		</div>
 	</div>
 	<main class="spine"></main>
-	<footer>Statuses are a snapshot of public reporting on ${TODAY}; they are not a verdict on any proof. Demos illustrate the statements, not the proofs.</footer>`;
+	<footer>Statuses are a snapshot of public reporting on ${SNAPSHOT}; they are not a verdict on any proof. Demos illustrate the statements, not the proofs.</footer>`;
 
 const spine = app.querySelector<HTMLElement>('.spine')!;
 const track = app.querySelector<HTMLElement>('.track')!;
@@ -97,7 +90,7 @@ for (const e of sorted) {
 	cards.set(e.id, card);
 
 	const dot = document.createElement('a');
-	dot.className = `dot k-${e.kind} o-${e.origin}`;
+	dot.className = `dot k-${e.kind} o-${e.origin}${e.aside ? ' aside' : ''}`;
 	dot.href = `#${e.id}`;
 	const x = yearPos(e.date);
 	dot.style.left = `${x * 100}%`;
@@ -111,15 +104,13 @@ for (const e of sorted) {
 
 function renderEntry(e: Entry): HTMLElement {
 	const article = document.createElement('article');
-	article.className = `entry k-${e.kind} o-${e.origin}`;
+	const deep = deepFor(e.id);
+	const demos = entryDemos(e);
+	article.className = `entry k-${e.kind} o-${e.origin}${e.aside ? ' aside' : ''}${deep?.thread ? ' in-thread' : ''}`;
 	article.id = e.id;
-	article.dataset.area = e.area;
-	article.dataset.origin = e.origin;
-	article.dataset.demo = e.demo ? '1' : '';
 
-	const demo = e.demo ? findDemo(e.demo) : undefined;
-	// The thumbnail opens the deep dive if there is one, else the lab demo
-	const href = e.deep ? `${BASE}deep/${e.deep}/` : demo ? `${BASE}lab/#${demo.name}` : '';
+	// The thumbnail opens the deep dive if there is one, else the first lab demo
+	const href = deep ? `${BASE}deep/${deep.name}/` : demos.length ? `${BASE}lab/#${demos[0].name}` : '';
 	const thumb = e.thumb ? thumbs[e.thumb] : undefined;
 	const ladder = RUNGS.map(([key, label, help], i) => `<span class="rung r${i} ${e.ladder[key] ? 'on' : ''}" title="${help}">${label}</span>`).join('');
 
@@ -127,7 +118,8 @@ function renderEntry(e: Entry): HTMLElement {
 		<div class="when"><time datetime="${e.date}">${dateLabel(e)}</time><span class="node"></span></div>
 		<div class="body ${thumb ? 'has-thumb' : ''}">
 			<div class="text">
-				<div class="tags"><span class="kind">${kindLabel[e.kind]}</span><span>${e.area}</span><span class="origin">${originLabel[e.origin]}</span></div>
+				${deep?.thread ? threadHtml(e, deep.thread, deep.entries) : ''}
+				<div class="tags"><span class="kind">${e.aside ? 'aside' : kindLabel[e.kind]}</span><span>${e.area}</span><span class="origin">${originLabel[e.origin]}</span></div>
 				<h3>${e.title}</h3>
 				<p class="statement">${e.statement}</p>
 				<p class="story">${e.story}</p>
@@ -135,8 +127,8 @@ function renderEntry(e: Entry): HTMLElement {
 				<div class="ladder">${ladder}</div>
 				${e.caveat ? `<p class="caveat">${e.caveat}</p>` : ''}
 				<div class="links">
-					${e.deep ? `<a class="open" href="${BASE}deep/${e.deep}/">Deep dive →</a>` : ''}
-					${demo ? `<a class="open" href="${BASE}lab/#${demo.name}">Open demo: ${demo.title} →</a>` : ''}
+					${deep ? `<a class="open" href="${BASE}deep/${deep.name}/">Deep dive →</a>` : ''}
+					${demos.map((d) => `<a class="open" href="${BASE}lab/#${d.name}">Open demo: ${d.title} →</a>`).join('')}
 					${e.sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a>`).join('')}
 				</div>
 			</div>
@@ -153,18 +145,40 @@ function renderEntry(e: Entry): HTMLElement {
 	return article;
 }
 
+// "Navier–Stokes saga · 2 of 3", with links to the other parts in date order
+function threadHtml(e: Entry, thread: string, ids: string[]): string {
+	const parts = ids.map((id) => findEntry(id)!).sort((a, b) => a.date.localeCompare(b.date));
+	const i = parts.indexOf(e);
+	return `<p class="thread"><span>${thread} · ${i + 1} of ${parts.length}</span>${parts
+		.map((p, j) => (p === e ? `<b>${j + 1}</b>` : `<a href="#${p.id}" title="${p.title}">${j + 1}</a>`))
+		.join('')}</p>`;
+}
+
 runThumbs(running);
+
+// Thread lines in the ribbon: the dots of one story joined by a thin bar
+for (const d of deeps) {
+	if (!d.thread) continue;
+	const xs = d.entries.map((id) => yearPos(findEntry(id)!.date));
+	const line = document.createElement('span');
+	line.className = 'thread-line';
+	line.style.left = `${Math.min(...xs) * 100}%`;
+	line.style.width = `${(Math.max(...xs) - Math.min(...xs)) * 100}%`;
+	line.title = d.thread;
+	track.prepend(line);
+}
 
 // --- Filters -----------------------------------------------------------------
 
-const active = { area: new Set<string>(), origin: new Set<string>(), demo: false };
+const active = { area: new Set<string>(), origin: new Set<string>(), demo: false, deep: false };
 
 function applyFilters(): void {
 	for (const e of sorted) {
 		const show =
 			(active.area.size === 0 || active.area.has(e.area)) &&
 			(active.origin.size === 0 || active.origin.has(e.origin)) &&
-			(!active.demo || !!e.demo);
+			(!active.demo || !!e.demos?.length) &&
+			(!active.deep || !!deepFor(e.id));
 		cards.get(e.id)!.hidden = !show;
 		track.querySelector<HTMLElement>(`.dot[data-id="${e.id}"]`)!.classList.toggle('off', !show);
 	}
@@ -182,8 +196,8 @@ function applyFilters(): void {
 
 for (const button of app.querySelectorAll<HTMLButtonElement>('.filters button')) {
 	button.addEventListener('click', () => {
-		const group = button.closest<HTMLElement>('[data-group]')!.dataset.group as 'area' | 'origin' | 'demo';
-		if (group === 'demo') active.demo = !active.demo;
+		const group = button.closest<HTMLElement>('[data-group]')!.dataset.group as 'area' | 'origin' | 'demo' | 'deep';
+		if (group === 'demo' || group === 'deep') active[group] = !active[group];
 		else {
 			const set = active[group];
 			const value = button.dataset.value!;

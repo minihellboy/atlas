@@ -1,7 +1,7 @@
 import { mountNav } from '../../nav';
 import { entries } from '../../timeline/entries';
 import { thumb } from '../../timeline/thumbs/threesum';
-import { heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
+import { footHtml, heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
 import { identityFigure, pruningFigure } from './figures/strassen';
 import { lopsidedFigure } from './figures/lopsided';
 import { mapFigure } from './figures/map';
@@ -14,7 +14,7 @@ import '../deep.css';
 
 const BASE = import.meta.env.BASE_URL;
 const entry = entries.find((e) => e.id === 'threesum')!;
-mountNav('deep', null, 'timeline');
+mountNav('deep', 'threesum');
 
 const ARXIV = 'https://arxiv.org/abs/2610.06783';
 const SECTIONS: Sections = [
@@ -160,7 +160,7 @@ app.innerHTML = `
 			</section>
 		</article>
 	</div>
-	<footer class="deep-foot"><a href="${BASE}timeline/#threesum">← Back to the timeline</a></footer>`;
+	${footHtml('threesum')}`;
 
 mountFigure('fig-scan', scanFigure);
 mountFigure('fig-map', mapFigure);

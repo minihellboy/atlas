@@ -1,7 +1,7 @@
 import { mountNav } from '../../nav';
 import { entries } from '../../timeline/entries';
 import { thumb } from '../../timeline/thumbs/blowup';
-import { heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
+import { footHtml, heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
 import { alternativesFigure } from './figures/alternatives';
 import { auditFigure } from './figures/audit';
 import { bkmFigure } from './figures/bkm';
@@ -18,7 +18,7 @@ import './navierstokes.css';
 
 const BASE = import.meta.env.BASE_URL;
 const entry = entries.find((e) => e.id === 'navierstokes')!;
-mountNav('deep', null, 'timeline');
+mountNav('deep', 'navierstokes');
 
 const a = (href: string, label: string): string => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
 const URL = {
@@ -282,7 +282,7 @@ app.innerHTML = `
 			</section>
 		</article>
 	</div>
-	<footer class="deep-foot"><a href="${BASE}timeline/#navierstokes">← Back to the timeline</a></footer>`;
+	${footHtml('navierstokes')}`;
 
 mountFigure('fig-ns2d', ns2dFigure);
 mountFigure('fig-alternatives', alternativesFigure);

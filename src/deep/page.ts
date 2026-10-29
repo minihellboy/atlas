@@ -1,4 +1,5 @@
 import type { Thumb } from '../overview/thumbs/svg';
+import { deepDemos, deeps, findDeep, findEntry } from '../content';
 import type { Entry } from '../timeline/entries';
 import { whenVisible } from './figure';
 
@@ -28,6 +29,27 @@ export function mountFigure(id: string, fn: (host: HTMLElement) => void): void {
 	} catch (error) {
 		console.error(`figure ${id} failed`, error);
 	}
+}
+
+const BASE = import.meta.env.BASE_URL;
+
+// Closing block shared by every deep dive: its timeline cards, its lab demos
+// and the other deep dives
+export function footHtml(name: string): string {
+	const deep = findDeep(name)!;
+	const cards = [...deep.entries].map((id) => findEntry(id)!).sort((a, b) => a.date.localeCompare(b.date));
+	const demos = deepDemos(deep);
+	const others = deeps.filter((d) => d !== deep);
+	const col = (title: string, items: string[]): string => (items.length ? `<div><p>${title}</p>${items.join('')}</div>` : '');
+	return `
+	<footer class="deep-foot">
+		<div class="related">
+			${col(deep.thread ? `Timeline · ${deep.thread}` : 'Timeline', cards.map((e) => `<a href="${BASE}timeline/#${e.id}">${e.title}</a>`))}
+			${col('In the lab', demos.map((d) => `<a href="${BASE}lab/#${d.name}">${d.title}</a>`))}
+			${col('Other deep dives', others.map((d) => `<a href="${BASE}deep/${d.name}/">${d.title}</a>`))}
+		</div>
+		<a class="back" href="${BASE}deep/">← All deep dives</a>
+	</footer>`;
 }
 
 export function heroThumb(host: HTMLElement, thumb: Thumb): void {

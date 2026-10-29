@@ -1,7 +1,7 @@
 import { mountNav } from '../../nav';
 import { entries } from '../../timeline/entries';
 import { thumb } from '../../timeline/thumbs/eth';
-import { heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
+import { footHtml, heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
 import { benchFigure } from './figures/bench';
 import { costsFigure } from './figures/costs';
 import { growthFigure } from './figures/growth';
@@ -22,7 +22,7 @@ import './eth.css';
 
 const BASE = import.meta.env.BASE_URL;
 const entry = entries.find((e) => e.id === 'eth')!;
-mountNav('deep', null, 'timeline');
+mountNav('deep', 'eth');
 
 const URL = {
 	paper: 'https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf',
@@ -305,7 +305,7 @@ app.innerHTML = `
 			</section>
 		</article>
 	</div>
-	<footer class="deep-foot"><a href="${BASE}timeline/#eth">← Back to the timeline</a></footer>`;
+	${footHtml('eth')}`;
 
 mountFigure('fig-bench', benchFigure);
 mountFigure('fig-phase', phaseFigure);

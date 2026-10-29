@@ -1,7 +1,7 @@
 import { mountNav } from '../../nav';
 import { entries } from '../../timeline/entries';
 import { thumb } from '../../timeline/thumbs/yangmills';
-import { heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
+import { footHtml, heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
 import { fourDFigure } from './figures/fourd';
 import { gaugeFigure } from './figures/gauge';
 import { holonomyFigure } from './figures/holonomy';
@@ -18,7 +18,7 @@ import './yangmills.css';
 
 const BASE = import.meta.env.BASE_URL;
 const entry = entries.find((e) => e.id === 'yangmills')!;
-mountNav('deep', null, 'timeline');
+mountNav('deep', 'yangmills');
 
 const OPENAI = 'https://openai.com/index/building-scientific-understanding-with-academic-communities/';
 const KITP = 'https://www.kitp.ucsb.edu/sites/default/files/YM_working_group.pdf';
@@ -230,7 +230,7 @@ app.innerHTML = `
 			</section>
 		</article>
 	</div>
-	<footer class="deep-foot"><a href="${BASE}timeline/#yangmills">← Back to the timeline</a></footer>`;
+	${footHtml('yangmills')}`;
 
 mountFigure('fig-holonomy', holonomyFigure);
 mountFigure('fig-gauge', gaugeFigure);

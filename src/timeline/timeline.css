@@ -66,6 +66,10 @@ a {
   letter-spacing: -0.01em;
 }
 
+.lede a {
+  color: #5fd3a6;
+}
+
 .lede {
   margin: 0;
   color: #a6a6b4;
@@ -140,7 +144,7 @@ a {
 .track .today::after {
   content: 'today';
   position: absolute;
-  left: 4px;
+  right: 4px;
   top: 0;
   color: #f2c14e;
   font: 9px ui-monospace, monospace;
@@ -173,6 +177,22 @@ a {
 .track .dot.current {
   transform: scale(1.6);
   z-index: 2;
+}
+
+.track .dot.aside {
+  width: 6px;
+  height: 6px;
+  bottom: 6.5px;
+  margin-left: calc(-3px + var(--shift, 0px));
+}
+
+/* One story told by several entries: a thin bar under its dots */
+.track .thread-line {
+  position: absolute;
+  bottom: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(240, 122, 110, 0.35);
 }
 
 .track .dot.off {
@@ -213,7 +233,9 @@ a {
   border-color: #d6d6e0;
 }
 
-.filters .toggle {
+.filters .toggles {
+  display: flex;
+  gap: 4px;
   margin-left: auto;
 }
 
@@ -342,6 +364,52 @@ a {
 .o-ai .tags .origin {
   color: #d3b0f5;
   border-color: #4f3a6a;
+}
+
+/* Entries in a thread carry a small part counter linking to the others */
+.thread {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 8px;
+  font: 11px ui-monospace, monospace;
+  color: #f07a6e;
+}
+
+.thread span {
+  margin-right: 6px;
+}
+
+.thread a,
+.thread b {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #6e322c;
+  border-radius: 50%;
+  color: #f07a6e;
+  text-decoration: none;
+}
+
+.thread b {
+  background: #f07a6e;
+  color: #0b0b0f;
+}
+
+.thread a:hover {
+  border-color: #f07a6e;
+}
+
+/* An aside comments on a thread: indented, smaller, no status of its own */
+.entry.aside .body {
+  margin-left: 48px;
+  border-left-style: dotted;
+  background: #0f0f14;
+}
+
+.entry.aside h3 {
+  font-size: 18px;
 }
 
 .entry h3 {

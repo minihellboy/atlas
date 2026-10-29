@@ -468,6 +468,37 @@ footer.deep-foot {
   border-top: 1px solid var(--line);
 }
 
+footer.deep-foot .related {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 260px));
+  gap: 40px;
+  margin-bottom: 28px;
+}
+
+footer.deep-foot .related p {
+  margin: 0 0 8px;
+  color: var(--dim);
+  font: 10px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+footer.deep-foot .related a {
+  display: block;
+  padding: 3px 0;
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+footer.deep-foot .related a:hover {
+  color: var(--blue);
+}
+
+footer.deep-foot .back {
+  color: var(--muted);
+}
+
 /* Below 1300px the contents column goes and figures get the full width */
 @media (max-width: 1300px) {
   .deep-hero {
@@ -485,5 +516,10 @@ footer.deep-foot {
 
   footer.deep-foot {
     padding-left: 40px;
+  }
+
+  footer.deep-foot .related {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 }

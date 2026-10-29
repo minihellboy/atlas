@@ -8,7 +8,7 @@ import './style.css';
 // Each demo lives in its own module and is loaded on demand via the URL hash
 const current = findDemo(location.hash.slice(1)) ?? demos[0];
 
-mountNav('lab', current.name, current.section, `three r${THREE.REVISION}`);
+mountNav('lab', current.name, `three r${THREE.REVISION}`);
 
 // --- Shared renderer, scene, camera ------------------------------------------
 

@@ -2,15 +2,18 @@
 
 Interactive three.js playground for quaternions and some of the mathematics around them.
 
-- `/` – overview: every demo as a live, animated card (4 × 3 matrix on desktop). The SVG
-  thumbnails reuse the demos' own math modules; they animate only while visible and respect
-  `prefers-reduced-motion`.
-- `/lab/#name` – the lab: one shared renderer, switch demos with the one-line nav bar.
-  Old `/#name` links redirect here.
+- `/` – overview, the hub: the deep dives, every lab demo (classical and 2026) as a live, animated
+  card, and a strip of the timeline. The SVG thumbnails reuse the demos' own math modules; they
+  animate only while visible and respect `prefers-reduced-motion`.
+- Nav bar (`src/nav.ts`), the same on every page: Overview · Timeline · Deep dives ▾ · Lab ▾, then a
+  strip for the current context (the section's demos in the lab, the deep dives on a deep page).
+- `/lab/#name` – the lab: one shared renderer. Old `/#name` links redirect here.
 - `/timeline/` – 2026 in proofs: a dated list of recent results, each with a status ladder
-  (announced → checked → Lean → published), human vs AI-assisted, sources, a live thumbnail and,
-  where there is one, a link to its lab demo. Data in `src/timeline/entries.ts`; statuses are a
-  snapshot of public reporting (2026-10-28), not a verdict.
+  (announced → checked → Lean → published), human vs AI-assisted, sources, a live thumbnail and
+  links to its lab demos and deep dive. Several entries telling one story (the Navier–Stokes saga)
+  form a thread; an `aside` comments on a thread and is not counted as a result. Data in
+  `src/timeline/entries.ts`; statuses are a snapshot of public reporting (2026-10-29), not a verdict.
+- `/deep/` – index of the deep dives.
 - `/deep/<name>/` – long-form deep dives on single results, with interactive figures that compute
   what they show:
   - `/deep/threesum/` – Alman–Vassilevska Williams, truly subquadratic 3SUM (Strassen pruning, lopsided triangles)
@@ -26,8 +29,11 @@ Interactive three.js playground for quaternions and some of the mathematics arou
 
   Each is `deep/<name>/index.html` (picked up by `vite.config.ts` automatically) plus
   `src/deep/<name>/`; shared styles, figure helpers (`figure.ts`) and page scaffolding (`page.ts`) are in
-  `src/deep/`. A timeline entry links
-  to it with `deep: '<name>'`.
+  `src/deep/`. Register a new page in `src/deeps.ts` (title, question, its timeline entries,
+  thumbnail); the nav, overview, `/deep/`, timeline links and each page's related footer follow.
+
+`src/content.ts` ties the three views together: thumbnails by name, entry ↔ demo ↔ deep dive
+lookups, and the counts the pages show.
 
 Demos (registry in `src/demos.ts`):
 

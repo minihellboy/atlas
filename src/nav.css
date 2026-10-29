@@ -51,6 +51,88 @@
   background: #2a2a3a;
 }
 
+.topnav .caret {
+  margin-left: 4px;
+  font-size: 9px;
+  color: #6c6c7c;
+}
+
+/* Drop-down menus: open on hover or keyboard focus */
+.topnav .menu {
+  position: relative;
+}
+
+.topnav .menu > a {
+  display: block;
+}
+
+.topnav .drop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: none;
+  flex-direction: column;
+  min-width: 260px;
+  margin-top: 4px;
+  padding: 6px;
+  background: #15151c;
+  border: 1px solid #2c2c38;
+  border-radius: 7px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Bridge the gap so the pointer can travel from the link into the menu */
+.topnav .drop::before {
+  content: '';
+  position: absolute;
+  inset: -8px 0 auto 0;
+  height: 8px;
+}
+
+.topnav .menu:hover .drop,
+.topnav .menu:focus-within .drop {
+  display: flex;
+}
+
+.topnav .drop a {
+  padding: 7px 10px;
+  border-radius: 5px;
+  color: #b4b4c4;
+}
+
+.topnav .drop a:hover,
+.topnav .drop a.active {
+  color: #fff;
+  background: #24242f;
+}
+
+.topnav .drop a.all {
+  margin-top: 4px;
+  border-top: 1px solid #23232d;
+  border-radius: 0 0 5px 5px;
+  color: #5fd3a6;
+}
+
+.topnav .drop.cols {
+  flex-direction: row;
+  gap: 6px;
+  min-width: 0;
+}
+
+.topnav .drop.cols > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+}
+
+.topnav .drop p {
+  margin: 4px 10px 6px;
+  color: #5c5c6c;
+  font: 10px ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .topnav .links {
   display: flex;
   gap: 2px;
