@@ -15,3 +15,11 @@ export function setRange(input: HTMLInputElement, value: number, label: string):
 }
 
 export const reducedMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function labelMath(root: ParentNode, label: string): void {
+	root.querySelectorAll<HTMLElement>('.tex-block').forEach((block, i) => {
+		block.tabIndex = 0;
+		block.setAttribute('role', 'region');
+		block.setAttribute('aria-label', `${label}, formula ${i + 1}; scroll horizontally to read`);
+	});
+}

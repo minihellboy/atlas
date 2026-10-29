@@ -5,6 +5,305 @@
   --muted: #a2a2b3;
 }
 
+/* Layered explanations: a short visual route, then optional derivations. */
+.ns-idea-grid,
+.ns-connections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.ns-idea-grid a,
+.ns-connections > div {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.ns-idea-grid b {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.ns-idea-grid span {
+  color: #c6c6d2;
+  font-size: 14px;
+}
+
+.ns-connections {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+
+.ns-connections h3 {
+  margin: 0 0 10px;
+  color: #e4e4ee;
+  font: 600 20px var(--serif);
+}
+
+.ns-connections p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.ns-source,
+.ns-connections p.ns-source {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ns-scope-table {
+  width: 100%;
+  max-width: 1000px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.ns-scope-table caption {
+  padding: 10px 0;
+  color: #e4e4ee;
+  text-align: left;
+}
+
+.ns-scope-table th,
+.ns-scope-table td {
+  padding: 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.ns-scope-table th {
+  width: 39%;
+  color: #e4e4ee;
+  font-weight: 500;
+}
+
+.ns-scope-table thead {
+  background: var(--card);
+}
+
+.ns-technical {
+  min-width: 0;
+  max-width: 1000px;
+  margin: 18px 0;
+  padding: 0 14px;
+  border: 1px solid #424253;
+  border-radius: 7px;
+  background: #101017;
+}
+
+.ns-technical > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  box-sizing: border-box;
+  color: #cbd8ec;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.ns-technical[open] > summary {
+  color: var(--accent);
+}
+
+.ns-technical p {
+  font-size: 14px;
+}
+
+.ns-technical .tex-block {
+  overflow-x: auto;
+}
+
+.ns-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ns-mode-row button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #4a4a60;
+  border-radius: 7px;
+  background: #15151d;
+  color: #d6d6e0;
+  font: 13px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.ns-mode-row button.on {
+  border-color: var(--accent);
+  background: #332d1c;
+  color: #ffe4a3;
+}
+
+.ns-lesson {
+  min-height: 3em;
+  margin: 10px 0 14px;
+  color: #d6d6e0;
+  font-size: 15px;
+}
+
+.ns-budget {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.ns-budget > div {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #383847;
+  border-radius: 7px;
+  background: #101017;
+}
+
+.ns-budget span {
+  display: block;
+  min-height: 2.7em;
+  color: #aeb5c8;
+  font-size: 12px;
+}
+
+.ns-budget b {
+  display: block;
+  margin-top: 6px;
+  color: #e4e4ee;
+  font: 20px var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.ns-core-budget > div:last-child b,
+.ns-residual-budget[data-mode='smooth'] > div:nth-child(3) b {
+  color: var(--green);
+}
+
+.ns-residual-budget > div:nth-child(3) b {
+  color: var(--accent);
+}
+
+.ns-residual-budget[data-mode='rough'] > div:last-child b {
+  color: var(--red);
+}
+
+.ns-chart-scroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.ns-chart-scroll svg {
+  min-width: 650px;
+}
+
+.ns-mechanism-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.ns-mechanism-map {
+  max-width: 440px;
+  margin: auto;
+}
+
+.ns-diagram-key {
+  margin: 10px 0;
+  color: #aeb5c8;
+  font-size: 12px;
+}
+
+.ns-diagram-key span {
+  display: block;
+}
+
+.ns-stage-info h3 {
+  margin: 12px 0;
+  color: #ececf4;
+  font: 600 23px/1.25 var(--serif);
+}
+
+.ns-stage-info p {
+  font-size: 15px;
+}
+
+.ns-waves-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 18px;
+  align-items: start;
+}
+
+.ns-wave-budget {
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ns-wave-budget p {
+  margin: 8px 0;
+  color: #b4b4c4;
+  font-size: 13px;
+}
+
+.ns-wave-budget .ns-wave-square {
+  color: var(--accent);
+}
+
+.navierstokes-page .fig {
+  scroll-margin-top: 56px;
+}
+
+@media (max-width: 1100px) {
+  .ns-waves-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ns-wave-budget {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ns-wave-budget p {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .ns-idea-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .ns-mechanism-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ns-scope-table th,
+  .ns-scope-table td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .ns-technical {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .navierstokes-page .fig {
+    scroll-margin-top: 104px;
+  }
+}
+
 /* Display equations: a small label above each KaTeX block */
 .eq-lbl {
   margin: 22px 0 -10px;

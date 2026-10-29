@@ -2,7 +2,7 @@
 // a pseudo-spectral 2D Navier–Stokes solver on the torus, the
 // Constantin–Lax–Majda model with its exact solution, the Beale–Kato–Majda
 // integral, norms of a self-similar core, and the lattice sums from the
-// Lean-vs-paper audit.
+// Lean-vs-paper audit, plus exact cancellation and phase-averaging examples.
 
 // --- FFT ----------------------------------------------------------------------
 
@@ -440,6 +440,44 @@ export interface CoreScales {
 }
 
 export const coreScales = (tau: number, h: number): CoreScales => ({ lr: tau ** 0.5, lz: tau ** (0.5 - h), amp: tau ** (-0.5 - h) });
+
+// Relative scales of an illustrative fixed-shape core, normalised at τ = 1.
+// Volume has TWO radial dimensions and one axial dimension. This is a core
+// estimate; it does not say that the whole solution's energy tends to zero.
+export function coreBudget(tau: number, h: number): { volume: number; speedSquared: number; energy: number } {
+	const { lr, lz, amp } = coreScales(tau, h);
+	const volume = lr * lr * lz, speedSquared = amp * amp;
+	return { volume, speedSquared, energy: volume * speedSquared };
+}
+
+// Exact scalar illustrations of residual cancellation, NOT NS solutions.
+// A = τ⁻² + g, B = −cτ⁻², f = (1−c)τ⁻² + g; t = 1−τ.
+// Evaluate f from its simplified formula so cancellation of huge floating-point
+// terms cannot erase the small remainder that the illustration is about.
+export type ResidualMode = 'bare' | 'almost' | 'rough' | 'smooth';
+export function residualBalance(mode: ResidualMode, tau: number): { a: number; b: number; remainder: number; derivative: number } {
+	if (!(tau > 0)) throw new RangeError('Time remaining must be positive');
+	const c = mode === 'bare' ? 0 : mode === 'almost' ? 0.999 : 1;
+	const g = mode === 'rough' ? Math.sqrt(tau) : 1;
+	const dg = mode === 'rough' ? -0.5 / Math.sqrt(tau) : 0;
+	return { a: tau ** -2 + g, b: -c * tau ** -2, remainder: (1 - c) * tau ** -2 + g, derivative: 2 * (1 - c) * tau ** -3 + dg };
+}
+
+// Periodic trapezoidal quadrature of phase waves: zero component means,
+// <w²> = A²/2, and cross-flux <w·w_partner> = (A²/2)cos(offset).
+export function waveMoments(amplitude: number, frequency: number, phase = 0, samples = 1024, offset = 0): { mean: number; secondMoment: number; partnerMean: number; flux: number } {
+	if (!Number.isInteger(frequency) || frequency < 1 || !Number.isInteger(samples) || samples <= 2 * frequency) throw new RangeError('Use a positive integer frequency below the sampling Nyquist limit');
+	let mean = 0, secondMoment = 0, partnerMean = 0, flux = 0;
+	for (let i = 0; i < samples; i++) {
+		const w = amplitude * Math.cos(2 * Math.PI * frequency * i / samples + phase);
+		const partner = amplitude * Math.cos(2 * Math.PI * frequency * i / samples + phase + offset);
+		mean += w;
+		secondMoment += w * w;
+		partnerMean += partner;
+		flux += w * partner;
+	}
+	return { mean: mean / samples, secondMoment: secondMoment / samples, partnerMean: partnerMean / samples, flux: flux / samples };
+}
 
 // Norms of u_θ(r, z) = amp·E(r/ℓ_r, z/ℓ_z), integrated in physical cylindrical
 // coordinates by the midpoint rule on a grid adapted to the core

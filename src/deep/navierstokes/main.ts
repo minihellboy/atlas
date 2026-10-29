@@ -9,6 +9,10 @@ import { clmFigure } from './figures/clm';
 import { ns2dFigure } from './figures/ns2d';
 import { sagaFigure } from './figures/saga';
 import { zoomFigure } from './figures/zoom';
+import { residualFigure } from './figures/residual';
+import { mechanismFigure } from './figures/mechanism';
+import { wavesFigure } from './figures/waves';
+import { labelMath } from './figure-ui';
 import { tex, texBlock } from '../../tex';
 import '../deep.css';
 import './navierstokes.css';
@@ -21,7 +25,7 @@ const BASE = import.meta.env.BASE_URL;
 const entry = entries.find((e) => e.id === 'navierstokes')!;
 mountNav('deep', 'navierstokes');
 document.body.classList.add('navierstokes-page');
-document.body.insertAdjacentHTML('afterbegin', '<a class="ns-skip" href="#equations">Skip to the explanation</a>');
+document.body.insertAdjacentHTML('afterbegin', '<a class="ns-skip" href="#intuition">Skip to the explanation</a>');
 
 const a = (href: string, label: string): string => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
 const URL = {
@@ -44,16 +48,18 @@ const URL = {
 	taoToot: 'https://mathstodon.xyz/@tao/117233527638291447',
 	quanta: 'https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/',
 	sciam: 'https://www.scientificamerican.com/article/openais-blockbuster-navier-stokes-proof-isnt-what-we-thought-it-was/',
-	formal: 'https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millenium/NavierStokes.lean',
+	formal: 'https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Millennium/NavierStokes/',
 	comparator: 'https://github.com/leanprover/comparator',
 };
 
 const SECTIONS: Sections = [
+	['intuition', 'The breakthrough in three ideas'],
 	['equations', 'What the equations say'],
 	['problem', 'The million-dollar question'],
 	['hard', 'Why three dimensions are hard'],
 	['blowup', 'What blowup looks like'],
 	['proof', 'What the proof does'],
+	['connections', 'Connections and practical meaning'],
 	['road', 'The road to 2026'],
 	['week', 'Announcements and follow-ups'],
 	['credit', 'Who did what first'],
@@ -89,13 +95,37 @@ app.innerHTML = `
 	</header>
 	<main>
 	<nav class="reading-guide" aria-label="Reading paths">
-		<a href="#problem"><b>Understand the claim</b><span>Forced flow, unforced flow, and Clay's four alternatives</span></a>
+		<a href="#intuition"><b>Build intuition</b><span>Peak speed, finite energy, and a smooth external force</span></a>
 		<a href="#proof"><b>Follow the construction</b><span>The collapsing core, oscillatory pulses, and smooth force</span></a>
 		<a href="#lean"><b>Check the evidence</b><span>The paper, the Lean certificate, and the independent audit</span></a>
 	</nav>
 	<div class="doc">
 		<nav class="toc" aria-label="On this page"><details ${innerWidth > 1300 ? 'open' : ''}><summary>On this page</summary><ol>${SECTIONS.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ol></details></nav>
 		<article>
+			<section id="intuition">
+				<h2><small>1</small>The breakthrough in three ideas</h2>
+				<p class="lead">Viscosity smooths a flow. The new claim is that a carefully designed, completely smooth force can nevertheless make a three-dimensional flow develop unbounded speed. This uses the ordinary Laplacian viscosity at any fixed positive strength, starts from rest, and keeps total kinetic energy uniformly bounded before the singular time. ${a(URL.nsPaper + '#page=1', 'Theorem 1.1')}</p>
+				<div class="ns-idea-grid">
+					<a href="#fig-zoom"><b>1. A peak can grow while its region shrinks</b><span>Energy adds up speed squared over space. A tiny fast region can contribute less energy than a large slow one. Explore the volume × speed² budget.</span></a>
+					<a href="#fig-residual"><b>2. The force is the leftover of a balance</b><span>Large terms may cancel. The challenge is to keep their sum and every derivative smooth, even when individual terms grow without bound.</span></a>
+					<a href="#fig-waves"><b>3. Back-and-forth motion can have a net effect</b><span>A wave can average to zero while its square does not. Spatially varying momentum flux lets oscillations act on the larger flow.</span></a>
+				</div>
+				<table class="ns-scope-table">
+					<caption>The theorem and the questions it leaves unanswered</caption>
+					<thead><tr><th scope="col">Question</th><th scope="col">Scope of the release</th></tr></thead>
+					<tbody>
+						<tr><th scope="row">Some smooth force causes blowup?</th><td>Claimed for every positive viscosity, on ${tex`\R^3`} and the periodic torus: Clay (C) and (D).</td></tr>
+						<tr><th scope="row">Blowup with no force, from an initially moving fluid?</th><td>Unresolved by this result. Global regularity versus blowup for admissible unforced 3D Navier–Stokes remains open.</td></tr>
+						<tr><th scope="row">Typical flows or small perturbations also blow up?</th><td>Not established by this construction. Existence of a specially designed example is not a genericity or stability theorem.</td></tr>
+					</tbody>
+				</table>
+				<p>Clay asks for a proof of <em>any one</em> of four alternatives. An accepted proof of (C) or (D) can therefore answer its official formulation while leaving the unforced alternatives (A) and (B) unanswered. ${a(URL.fefferman + '#page=2', 'Read the four alternatives')}</p>
+				<details class="ns-technical"><summary>Read the quantifiers: what “for every viscosity” means</summary>
+					${texBlock`\forall\nu>0\quad\exists\,(f_\nu,u_\nu,p_\nu)\quad\text{with the stated breakdown properties}.`}
+					<p>The force and flow may depend on ${tex`\nu`}. This does not assert that one fixed force works for every viscosity, that every force causes blowup, or that setting ${tex`f=0`} preserves the construction.</p>
+				</details>
+			</section>
+
 			<section id="equations">
 				<h2><small>1</small>What the equations say</h2>
 				<p class="lead">A fluid, for a mathematician, is a velocity at every point of space. The Navier–Stokes equations say how that velocity changes: Newton's second law, applied to every small parcel of fluid at once.</p>
@@ -123,6 +153,7 @@ app.innerHTML = `
 				</ul>
 				<p>The two halves are not each other's negations. (A) is about every unforced flow; (C) asks only for one bad force. So (A) and (C) could both be true, and a proof of (C) says nothing about (A). The force in (C) is also a large freedom: any velocity field at all satisfies the equations if you define ${tex`f`} to be whatever is left over. The OpenAI paper says exactly this, and then the catch: "The challenge is to choose a flow that blows up while this residual remains smooth." The leftover force must stay smooth all the way through the blowup time, so the singularity has to come from the fluid's own dynamics, not from an infinite push.</p>
 				<div id="fig-alternatives"></div>
+				<div class="aside note"><b>Why “turn off the force” changes the problem.</b> Starting from rest with no external force gives the stationary solution ${tex`u=0`}. An unforced blowup example would have to start with nonzero smooth motion. In the paper, the force and flow are constructed together; removing one does not leave the other as a solution.</div>
 				<p>For a long time almost everyone attacked (A) or tried to build unforced blowup. Córdoba and Martínez-Zoroa's insight, from 2023 on, was to use the freedom in (C) systematically: build the flow and the force together, and keep the force under control. Buckmaster's statement of 7 September puts it plainly: this route "is not the direction one arrives at in a few days by giving a model the problem statement".</p>
 			</section>
 
@@ -130,9 +161,18 @@ app.innerHTML = `
 				<h2><small>3</small>Why three dimensions are hard</h2>
 				<p class="lead">Stretching can amplify vorticity; viscosity smooths it. Which wins depends on scale, and the basic global energy bound is too weak to decide.</p>
 				<p><b>Stretching.</b> A vortex tube that is stretched gets thinner and, like a skater pulling in her arms, spins faster. The faster spin can stretch it further. Viscosity fights back, but its effect depends on how thin the tube already is.</p>
+				<details class="ns-technical"><summary>Follow the energy: finite work can coexist with an unbounded peak</summary>
+					${texBlock`E(t)=\frac12\int|u|^2\,dx,\qquad \frac{dE}{dt}+\nu\int|\nabla u|^2\,dx=\int f\cdot u\,dx.`}
+					<p>For a smooth divergence-free flow with the stated decay or periodicity, multiply the equation by ${tex`u`} and integrate. Advection redistributes energy; pressure contributes no net work; viscosity dissipates it. The force injects or removes energy through the right-hand side.</p>
+					<p>Here ${tex`|\int f\cdot u|\le\|f\|_2\|u\|_2`} stays bounded before the singular time. The total viscous dissipation over that finite interval is also bounded. These are integral bounds: they do not bound the largest speed at a point. They also explain why a flow starting from rest cannot acquire energy when ${tex`f=0`}.</p>
+				</details>
 				<p><b>Scaling.</b> On ${tex`\R^3`}, if ${tex`u(x,t)`} solves the unforced equations, so does ${tex`u_\lambda(x,t)=\lambda\,u(\lambda x,\lambda^2t)`} for every ${tex`\lambda>0`}, with the correspondingly scaled pressure and initial data. Under this zoom, kinetic energy ${tex`E=\tfrac12\int|u|^2\,dx`} becomes ${tex`E/\lambda`}. Increasing concentration can therefore coexist with a small energy budget; this scaling observation does not itself construct a singularity. Norms unchanged by the zoom, such as ${tex`\|u\|_{L^3}`}, are called <b>critical</b>; the energy bound is <b>supercritical</b>. Escauriaza, Seregin and Šverák proved in 2003 that a bounded ${tex`L^\infty_tL^3_x`} norm prevents breakdown for the unforced whole-space problem. The gap between the available energy bound and a sufficient regularity bound is central to the difficulty.</p>
 				<p>Leray suggested a <b>self-similar</b> solution ${tex`u=(T-t)^{-1/2}\,U\big(x/(T-t)^{1/2}\big)`} that keeps its shape while it shrinks. Nečas, Růžička and Šverák ruled out nontrivial profiles ${tex`U\in L^3`} of this form in 1996. OpenAI's leading core uses different scales in different directions: it shrinks like ${tex`\tau^{1/2}`} sideways and ${tex`\tau^{1/2-h}`} along its axis, with ${tex`0<h<1/100`} and ${tex`\tau=1-t`}. Its characteristic azimuthal and axial speeds scale like ${tex`\tau^{-1/2-h}`}. ${a(URL.nsPaper + '#page=4', 'Paper §2.1, p. 4')}</p>
 				<div id="fig-zoom"></div>
+				<details class="ns-technical"><summary>Why a growing Reynolds number does not remove viscosity from the proof</summary>
+					${texBlock`\mathrm{Re}_\theta\sim\frac{|u_\theta|\ell_r}{\nu}\asymp\tau^{-h},\qquad \mathrm{Re}_r\sim\frac{|u_r|\ell_r}{\nu}=O(1).`}
+					<p>The length and velocity chosen in a Reynolds number matter. Fast swirl makes the angular number grow, but radial inflow and radial diffusion stay in competition. In the paper, ${tex`|u_r|/\ell_r=O(\tau^{-1})`} and ${tex`\nu/\ell_r^2\asymp\tau^{-1}`}; neither disappears from the leading balance. ${a(URL.nsPaper + '#page=4', '§2.1, pp. 4–5')}</p>
+				</details>
 				<p>Two older theorems frame what any singularity must look like. Leray showed in 1934 that finite-energy weak solutions exist for all time, but not that they are smooth or unique. Caffarelli, Kohn and Nirenberg proved in 1982 that the singular set of a suitable weak solution has zero one-dimensional parabolic Hausdorff measure. This strongly limits its size; it does not say the singularities must be isolated. And in 2016 Tao showed that an averaged version of the equations, with the same energy identity, does blow up: any proof of (A) must use finer structure of the nonlinearity than energy estimates alone.</p>
 			</section>
 
@@ -151,6 +191,16 @@ app.innerHTML = `
 			<section id="proof">
 				<h2><small>5</small>What the proof does</h2>
 				<p class="lead">${a(URL.nsPaper + '#page=1', 'OpenAI’s Theorem 1.1')}: for every ${tex`\nu>0`} there are a force ${tex`f\in C_c^\infty(\R^3\times(0,\infty))`} and smooth ${tex`u,p`} on ${tex`\R^3\times[0,1)`}, starting from ${tex`u=0`} and supported in a fixed compact set, with uniformly bounded kinetic energy and ${tex`\limsup_{t\uparrow1}\|u(t)\|_\infty=\infty`}. Smoothness is claimed before the singular time, not at it; the force remains smooth through that time.</p>
+				<p>The proof reverses the usual prediction problem. Instead of taking an arbitrary force and predicting the flow, it builds the flow and pressure, then proves that their momentum residual defines an admissible force:</p>
+				${texBlock`f=\partial_tu+(u\cdot\nabla)u-\nu\Delta u+\nabla p.`}
+				<p>That identity is easy to write down. The difficult part is arranging all the cancellations and derivative bounds. Try the four balances below: even 99.9% cancellation, or a bounded leftover, can fail the smooth-force requirement.</p>
+				<div id="fig-residual"></div>
+				<details class="ns-technical"><summary>Smooth is stronger than bounded, and different from analytic</summary>
+					<p>A smooth function has derivatives of every order. The function ${tex`g(\tau)=e^{-1/\tau^2}`} for ${tex`\tau>0`}, extended by zero for ${tex`\tau\le0`}, has every derivative zero at the join while being positive on one side. This is a standard example of a <b>flat</b> smooth function; it is not the paper’s force formula. An analytic function, in contrast, is locally determined by its convergent Taylor series.</p>
+					<p>The example concerns regularity in time. A separate spatial result makes the distinction relevant to this construction: under specific anisotropic Type II bounds and exact axisymmetry in a collapsing core, ${a('https://arxiv.org/abs/2609.20803', 'Constantin–Ignatova–Vicol')} rule out blowup with forcing that is spatially analytic locally uniformly in time. Their result constrains constructions with those hypotheses; it does not prove regularity for every unforced 3D flow.</p>
+				</details>
+				<div id="fig-mechanism"></div>
+				<div id="fig-waves"></div>
 				<p>The construction has three parts. Compare ${a(URL.nsPaper + '#page=3', '§2, physical mechanism')}, ${a(URL.nsPaper + '#page=6', '§3, proof outline')}, and ${a(URL.nsPaper + '#page=125', 'Corollary 10.6, periodic construction')} in the original paper.</p>
 				<ul>
 					<li><b>A collapsing vortex core.</b> Fluid spirals in towards an axis and flows out along it, in a profile that is self-similar to leading order, with the anisotropic scales of Figure 3. Viscosity is not a nuisance here but part of the balance: the radial Reynolds number stays bounded, so diffusion competes with the inflow at every scale, while the swirl Reynolds number grows like ${tex`\tau^{-h}`}.</li>
@@ -166,6 +216,17 @@ app.innerHTML = `
     InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧
     ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p)</div>
 				<p>If those definitions match Fefferman's statement, the proof has no proof holes or unapproved extra axioms, and the checking pipeline is sound, a successful check establishes the formal version of (C). That guarantee concerns the statement being checked. It does not certify every intermediate claim or argument in the 166-page paper. The repository provides separate ${a(URL.repo + '/tree/main/ComparatorChallenges', 'Comparator checking instructions')}; this page does not rerun that formal verification.</p>
+			</section>
+
+			<section id="connections">
+				<h2><small>6</small>Connections and practical meaning</h2>
+				<p class="lead">The construction connects several familiar ideas in a surprising way. These connections help interpret the mathematics; they do not turn this particular singular flow into an engineering design or a prediction about ordinary turbulence.</p>
+				<div class="ns-connections">
+					<div><h3>Turbulence and Reynolds stress</h3><p>Average a flow and you lose information about its fluctuations. Their correlations remain as an extra stress in the averaged equations. Turbulence models try to estimate this missing information; this proof deliberately constructs oscillations with a useful mean stress. It does not solve the general turbulence-closure problem.</p><p class="ns-source">Connection: ${a('https://ntrs.nasa.gov/api/citations/20210016636/downloads/NASA-TM-20210016636-final%20updated.pdf', 'NASA’s turbulence-modeling account, Appendix A')}.</p></div>
+					<div><h3>CFD and resolving a shrinking region</h3><p>A global energy graph can look well behaved while a local peak gets taller and narrower. A fixed grid can miss that peak. The practical lesson is to track local quantities and assess spatial and temporal convergence. A finite animation cannot resolve arbitrarily small scales or prove a singularity.</p><p class="ns-source">Verification practice: ${a('https://www.grc.nasa.gov/www/wind/valid/tutorial/verassess.html', 'NASA’s CFD verification guidance')}.</p></div>
+					<div><h3>Inverse design and control</h3><p>Forward prediction asks “given the input, what motion follows?” This construction asks “which motion and input can be made consistent?” That is a useful connection to inverse design. A practical actuator, however, has limits on spatial detail, timing and feedback; robustness and implementability are not consequences of this existence theorem.</p><p class="ns-source">Mathematical starting point: ${a(URL.nsPaper + '#page=3', 'paper §2, defining force by the residual')}.</p></div>
+					<div><h3>Smooth breakdown versus weak continuation</h3><p>Loss of a classical smooth solution does not mean that every mathematical notion of fluid motion ceases to exist. Leray’s weak solutions satisfy an integrated version of the equations and an energy inequality. A singularity raises further questions about continuation, uniqueness and physical interpretation.</p><p class="ns-source">Background: ${a(URL.fefferman + '#page=3', 'Fefferman on weak solutions')}. Real fluids also have microscopic scales that the continuum model omits.</p></div>
+				</div>
 			</section>
 
 			<section id="road">
@@ -297,12 +358,14 @@ app.innerHTML = `
 					<li>Follow-ups: S. Cao, Z. Chi, P. Nie, ${a('https://arxiv.org/abs/2609.10262', 'arXiv:2609.10262')}; P. Constantin, M. Ignatova, V. Vicol, ${a('https://arxiv.org/abs/2609.20803', 'arXiv:2609.20803')}; Z. Lei, X. Ren, ${a('https://arxiv.org/abs/2609.35406', 'arXiv:2609.35406')}.</li>
 					<li>Background: J. Leray, Acta Math. 63 (1934); L. Caffarelli, R. Kohn, L. Nirenberg, CPAM 35 (1982); J. T. Beale, T. Kato, A. Majda, CMP 94 (1984); P. Constantin, P. Lax, A. Majda, CPAM 38 (1985); J. Nečas, M. Růžička, V. Šverák, Acta Math. 176 (1996); L. Escauriaza, G. Seregin, V. Šverák, Russian Math. Surveys 58 (2003); T. Tao, ${a('https://arxiv.org/abs/1402.0290', 'arXiv:1402.0290')}; T. Buckmaster, V. Vicol, ${a('https://arxiv.org/abs/1709.10033', 'arXiv:1709.10033')}; T. Elgindi, ${a('https://arxiv.org/abs/1904.04795', 'arXiv:1904.04795')}; D. Albritton, E. Brué, M. Colombo, ${a('https://arxiv.org/abs/2112.03116', 'arXiv:2112.03116')}; J. Chen, T. Hou, ${a('https://arxiv.org/abs/2210.07191', 'arXiv:2210.07191')}, ${a('https://arxiv.org/abs/2305.05660', 'arXiv:2305.05660')}; G. Luo, T. Hou, ${a('https://arxiv.org/abs/1310.0497', 'arXiv:1310.0497')}; D. Córdoba, L. Martínez-Zoroa, ${a('https://arxiv.org/abs/2309.08495', 'arXiv:2309.08495')}, ${a('https://arxiv.org/abs/2410.22920', 'arXiv:2410.22920')}; with F. Zheng, ${a('https://arxiv.org/abs/2308.12197', 'arXiv:2308.12197')}, ${a('https://arxiv.org/abs/2407.06776', 'arXiv:2407.06776')}; Y. Wang et al., ${a('https://arxiv.org/abs/2509.14185', 'arXiv:2509.14185')}.</li>
 				</ol>
-				<p style="color:var(--dim);font-size:13px">Figures compute what they show: the 2D solver is checked against the exact Taylor–Green decay, the CLM solver against the exact formula, the BKM integrals by quadrature against closed forms, the core norms by grid integration against the predicted exponents, and the audit's sums and polynomial directly. Statements about the 2026 papers paraphrase their texts; quotations are verbatim from the cited sources.</p>
+				<p style="color:var(--dim);font-size:13px">The numerical figures check analytic identities, core scaling laws or a resolved model solution. The residual lab is exact scalar algebra; the construction storyboard is a schematic; neither is a simulation or verification of the full blowup solution. The wave averages are computed by quadrature. Applications above are interpretive connections, with engineering references where applicable. Statements about the 2026 papers paraphrase their texts; quotations are verbatim from the cited sources.</p>
 			</section>
 		</article>
 	</div>
 	</main>
 	${footHtml('navierstokes')}`;
+
+SECTIONS.forEach(([id], i) => { app.querySelector(`#${id} h2 small`)!.textContent = String(i + 1); });
 
 mountFigure('fig-ns2d', ns2dFigure);
 mountFigure('fig-alternatives', alternativesFigure);
@@ -311,6 +374,9 @@ mountFigure('fig-clm', clmFigure);
 mountFigure('fig-bkm', bkmFigure);
 mountFigure('fig-saga', sagaFigure);
 mountFigure('fig-audit', auditFigure);
+mountFigure('fig-residual', residualFigure);
+mountFigure('fig-mechanism', mechanismFigure);
+mountFigure('fig-waves', wavesFigure);
 
 // Short instructions stay next to each visual; detailed methods remain in captions.
 const guides: [string, string, string, string[], string[]][] = [
@@ -319,6 +385,9 @@ const guides: [string, string, string, string[], string[]][] = [
 	['zoom', 'Scaling illustration', 'This invented profile uses the paper’s core exponents. Move time remaining toward zero and compare rising speed with falling core energy. Both views use colour relative to their current peak.', ['Relative speed, core energy, L³ norm and Reynolds number as time remaining decreases'], ['The illustrative core in a fixed physical window', 'The same core in coordinates that shrink with it']],
 	['clm', 'Toy model', 'Press Play to compare a numerical solution with the exact formula. The numerical curve stops when the grid no longer resolves the spike.', ['CLM vorticity: numerical solution and exact formula', 'Maximum CLM vorticity against the time remaining before its singularity'], []],
 	['bkm', 'Euler continuation test', 'Choose a growth exponent to see whether its time integral converges. These prescribed rates illustrate a criterion; they do not construct fluid solutions.', ['Prescribed peak vorticity growth rates', 'Time integral of the prescribed vorticity rate, with numerical quadrature and exact formula'], []],
+	['residual', 'Exact cancellation analogy', 'Compare an uncorrected, almost-cancelled, bounded, and smooth leftover as time runs out. The formulas are illustrative scalar balances, not a fluid solution.', ['Magnitudes of a growing positive term, the leftover after cancellation and its time derivative'], []],
+	['mechanism', 'Construction storyboard', 'Select a stage or play through the construction. Open the technical view to connect each step to the momentum equation.', ['Schematic central vortex and annulus, with oscillatory pulse families at the selected construction stage'], []],
+	['waves', 'Exact averaging example', 'Change the correlation between two zero-mean velocities. Their averaged product can be positive, zero or negative; the values are computed by quadrature.', ['Two zero-mean velocity components, their product and their mean momentum flux'], []],
 	['saga', 'Source timeline', 'Use the event list or Previous and Next to read the chronology. Each event links to its sources.', [], []],
 	['audit', 'Audit examples', 'Compare the written and Lean factorisations, then change the derivative count to explore the Fourier sums. These examples concern intermediate arguments.', ['The incorrect written factorisation and the correct Lean factorisation of the audit polynomial', 'Fourier lattice partial sums for different derivative counts'], []],
 ];
@@ -334,7 +403,7 @@ for (const [id, kind, instruction, svgLabels, canvasLabels] of guides) {
 	const tag = document.createElement('strong');
 	tag.textContent = kind;
 	hint.append(tag, ` ${instruction}`);
-	if (svgLabels.length) {
+	if (svgLabels.length && id !== 'mechanism') {
 		const scrollNote = document.createElement('span');
 		scrollNote.className = 'chart-scroll-note';
 		scrollNote.textContent = ' Scroll charts horizontally to read all labels on small screens.';
@@ -345,7 +414,7 @@ for (const [id, kind, instruction, svgLabels, canvasLabels] of guides) {
 	controls.setAttribute('role', 'group');
 	controls.setAttribute('aria-label', `${kind} controls`);
 	controls.setAttribute('aria-describedby', hint.id);
-	root.querySelectorAll<SVGSVGElement>('.fig-body svg:not(.zoom-grid svg)').forEach((svg, i) => {
+	[...root.querySelectorAll<SVGSVGElement>('.fig-body svg')].filter(svg => !svg.closest('.zoom-grid, .katex')).forEach((svg, i) => {
 		if (!svgLabels[i]) return;
 		svg.setAttribute('role', 'img');
 		svg.setAttribute('aria-label', svgLabels[i]);
@@ -359,4 +428,5 @@ for (const [id, kind, instruction, svgLabels, canvasLabels] of guides) {
 }
 
 coreHero(app.querySelector<HTMLElement>('.hero-thumb')!);
+app.querySelectorAll('details.ns-technical').forEach(details => labelMath(details, details.querySelector('summary')!.textContent!));
 trackReading(app, SECTIONS);

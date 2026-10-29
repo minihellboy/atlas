@@ -14,7 +14,7 @@ execFileSync(resolve('node_modules/.bin/tsc'), [
   '--target', 'es2022', '--skipLibCheck', '--outDir', buildDir,
 ]);
 const { fft2, NS2D, initialVorticity, hilbert, clmExact, clmBlowupTime,
-  CLMSolver, bkmExact, bkmNumeric, coreNorms, logSlope } = require(join(buildDir, 'math.js'));
+  CLMSolver, bkmExact, bkmNumeric, coreNorms, coreBudget, residualBalance, waveMoments, logSlope } = require(join(buildDir, 'math.js'));
 
 function close(actual, expected, tolerance = 1e-10) {
   assert.ok(Math.abs(actual - expected) <= tolerance * Math.max(1, Math.abs(expected)),
@@ -124,5 +124,55 @@ test('integrated core norms have the paper’s anisotropic exponents', () => {
     })) close(logSlope(taus, norms.map(n => n[key])), exponent);
     assert.ok(norms.at(-1).linf > norms[0].linf);
     assert.ok(norms.at(-1).energy < norms[0].energy);
+  }
+});
+
+test('core volume times squared speed agrees with independently integrated relative energy', () => {
+  for (const h of [0, 0.009, 0.08]) {
+    const reference = coreNorms(1, h).energy;
+    for (const tau of [1, 0.01, 1e-6]) {
+      const budget = coreBudget(tau, h);
+      close(budget.volume, tau ** (1.5 - h));
+      close(budget.energy, coreNorms(tau, h).energy / reference);
+      close(budget.energy, budget.volume * budget.speedSquared);
+    }
+  }
+});
+
+test('residual workshop sums and time derivatives agree with direct evaluations', () => {
+  const tau = 0.4, dt = 1e-5;
+  for (const mode of ['bare', 'almost', 'rough', 'smooth']) {
+    const v = residualBalance(mode, tau);
+    close(v.remainder, v.a + v.b);
+    const derivative = (residualBalance(mode, tau - dt).remainder - residualBalance(mode, tau + dt).remainder) / (2 * dt);
+    close(v.derivative, derivative, 1e-7);
+  }
+});
+
+test('small residual values do not hide singular derivatives or imperfect cancellation', () => {
+  const tau = 1e-12;
+  const rough = residualBalance('rough', tau);
+  close(rough.remainder, 1e-6);
+  close(rough.derivative, -5e5);
+  close(residualBalance('smooth', tau).remainder, 1);
+  close(residualBalance('smooth', tau).derivative, 0);
+  assert.ok(residualBalance('almost', tau).remainder > 1e20);
+});
+
+test('wave quadrature preserves zero mean and quadratic flux across amplitude, phase and frequency', () => {
+  for (const a of [0, 0.3, 1, 2]) for (const n of [1, 3, 16]) for (const phase of [0, 0.7, Math.PI / 2]) {
+    const m = waveMoments(a, n, phase);
+    close(m.mean, 0);
+    close(m.secondMoment, a * a / 2);
+  }
+  assert.throws(() => waveMoments(1, 32, 0, 64), /Nyquist/);
+});
+
+test('correlated zero-mean components can reverse or cancel the mean momentum flux', () => {
+  for (const delta of [0, Math.PI / 2, Math.PI]) for (const n of [1, 7, 16]) {
+    const m = waveMoments(2, n, 0.37, 1024, delta);
+    close(m.mean, 0);
+    close(m.partnerMean, 0);
+    close(m.flux, 2 * Math.cos(delta));
   }
 });

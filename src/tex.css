@@ -25,3 +25,9 @@
 .tex-glue > .katex {
   white-space: normal;
 }
+
+/* Figure charts use height:auto on SVGs. KaTeX's stretchy glyphs, including
+   square-root signs, must inherit their explicitly sized span's height. */
+.fig-body .katex svg {
+  height: inherit;
+}

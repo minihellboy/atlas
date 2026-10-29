@@ -1,7 +1,7 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
-import { tex } from '../../../tex';
-import { coreNorms, coreScales, logSlope, profile } from '../math';
+import { tex, texBlock } from '../../../tex';
+import { coreBudget, coreNorms, coreScales, logSlope, profile } from '../math';
 import { setPlaying, setRange, setSelected } from '../figure-ui';
 
 const PX = 220; // canvas resolution
@@ -87,6 +87,20 @@ export function zoomFigure(host: HTMLElement): void {
 	info.className = 'zoom-info';
 	info.innerHTML = `<table><tr><th>exponent of τ</th><th>predicted</th><th>fitted</th></tr>${SERIES.map((s) => `<tr><td><i style="background:${s.color}"></i>${s.label}</td><td class="p"></td><td class="f"></td></tr>`).join('')}</table><p class="z1"></p><p class="z2"></p><p>The Navier–Stokes symmetry u ↦ λu(λx, λ²t) maps the energy E to E/λ: zooming in is cheap. Fitted slopes come from grid integrals at 37 values of τ.</p>`;
 	grid.appendChild(info);
+	const budget = document.createElement('div');
+	budget.className = 'ns-budget ns-core-budget';
+	budget.innerHTML = '<div><span>Relative core volume scale</span><b class="ns-volume"></b></div><div><span>Relative speed squared</span><b class="ns-speed-squared"></b></div><div><span>Their product: relative core energy</span><b class="ns-core-energy"></b></div>';
+	grid.after(budget);
+	const derivation = document.createElement('details');
+	derivation.className = 'ns-technical';
+	derivation.innerHTML = `<summary>Derive the energy budget and the critical L³ exponent</summary>
+		<p>The core has two radial dimensions and one axial dimension. For a fixed profile shape, the constants cancel in ratios to ${tex`\tau=1`}:</p>
+		${texBlock`V_{\rm core}\sim\ell_r^2\ell_z\sim\tau^{3/2-h},\qquad U^2\sim\tau^{-1-2h}.`}
+		${texBlock`E_{\rm core}\sim V_{\rm core}U^2\sim\tau^{1/2-3h}\longrightarrow0.`}
+		<p>This concerns the energy in the shrinking core. The theorem bounds the <em>total</em> energy of the whole solution; it does not say total energy tends to zero.</p>
+		${texBlock`\|u\|_{L^q({\rm core})}\sim U V_{\rm core}^{1/q}\sim\tau^{-1/2-h+(3/2-h)/q}.`}
+		<p>At ${tex`q=3`}, the exponent is ${tex`-4h/3`}: the critical norm grows even as energy shrinks. At ${tex`h=0`}, that norm stays constant for this illustrative profile. This is scaling arithmetic, not a construction of an unforced self-similar solution.</p>`;
+	budget.after(derivation);
 	const rows = [...info.querySelectorAll('tr')].slice(1).map((tr) => [tr.querySelector('.p')!, tr.querySelector('.f')!]);
 	const scal = info.querySelector('.z1')!, scal2 = info.querySelector('.z2')!;
 
@@ -137,6 +151,10 @@ export function zoomFigure(host: HTMLElement): void {
 		views[0].p.innerHTML = `${views[0].label}<br>ℓ<sub>r</sub> = <b>${lr.toExponential(1)}</b>, ℓ<sub>z</sub> = <b>${lz.toExponential(1)}</b>, ℓ<sub>z</sub>/ℓ<sub>r</sub> = ${(lz / lr).toFixed(2)}`;
 		views[1].p.innerHTML = `${views[1].label}<br>peak speed <b>${(amp * PEAK).toExponential(2)}</b> · both colour scales relative to the current peak`;
 		const n = coreNorms(tau, h);
+		const b = coreBudget(tau, h);
+		budget.querySelector('.ns-volume')!.textContent = `${b.volume.toExponential(2)}×`;
+		budget.querySelector('.ns-speed-squared')!.textContent = `${b.speedSquared.toExponential(2)}×`;
+		budget.querySelector('.ns-core-energy')!.textContent = `${b.energy.toExponential(2)}×`;
 		SERIES.forEach((s, k) => {
 			dots[k].setAttribute('cx', px(lt).toFixed(1));
 			dots[k].setAttribute('cy', py(Math.log10(n[s.key] / base[s.key])).toFixed(1));

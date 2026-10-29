@@ -23,7 +23,7 @@ function cumulative(p: number, lean: boolean): Float64Array {
 export function auditFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
-		'Figure 7',
+		'Figure 10',
 		'Lean is not the paper: two of the audit\'s examples, recomputed',
 		`First panel: the audit's warm-up (its Example 2.1): the claim ${tex`p(x) = x^3 - x^2 - x + 1 \ge 0`} for ${tex`x \ge -1`} with a wrong proof, "roots ${tex`-1`} (double) and 1, so ${tex`p = (x-1)(x+1)^2`}". That polynomial is not ${tex`p`} (red); the correct factorisation is ${tex`(x-1)^2(x+1)`} (green, on top of ${tex`p`}). Asked to formalise the wrong argument, a model produced a correct Lean proof with the right factorisation: Lean accepted a proof, but not the one written. Second panel: the audit's Example 3.1 from OpenAI's paper: bounding ${tex`N^{-1}F`} through its Fourier series needs ${tex`\sum (1+|k|)^{1-j}`} to converge over ${tex`k\in\Z^2`}, where ${tex`j`} is the number of derivatives spent beyond the output's. The paper spends ${tex`j = 4`} (sum of ${tex`(1+|k|)^{-3}`}); the cited Lean lemma spends ${tex`j = 5`}, with the series ${tex`\sum (1+|k_1|+|k_2|)^{-4}`}. Both are valid; Lean's statement is weaker. Partial sums are computed here over the square ${tex`|k|_\infty \le K`}.`,
 	);

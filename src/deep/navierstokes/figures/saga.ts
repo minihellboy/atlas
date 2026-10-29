@@ -87,7 +87,7 @@ const day = (iso: string): number => Date.parse(iso + 'T00:00:00Z') / 86400000;
 export function sagaFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
-		'Figure 6',
+		'Figure 9',
 		'August–October 2026, in four lanes',
 		'Choose an event from the list, click a dot, or use Previous and Next to read its sources. With a dot focused, use the arrow keys, Home or End. Early September has an expanded date scale. Dates follow the cited accounts; the New York late-night release on 7 September was on 8 September in UTC. The two accounts of the calls on 6 September are presented separately.',
 	);
