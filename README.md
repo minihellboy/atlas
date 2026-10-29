@@ -19,6 +19,10 @@ Interactive three.js playground for quaternions and some of the mathematics arou
     chronology of the priority dispute, the Lean-vs-paper audit); linked from three timeline entries
   - `/deep/yangmills/` – the Yang–Mills existence claim (SU(2) lattice gauge theory with unit-quaternion links:
     heat bath vs the exact 2D result, gauge invariance, Wilson loops, running coupling, a 4⁴ lattice)
+  - `/deep/eth/` – the October 2026 ETH refutation claims (live SAT bench with five solvers in a worker, the 3-SAT
+    threshold, growth calculator for the Lean and paper bounds, the paper's three costs, a toy swap-polynomial
+    construction, disjoint sparsification, Beigel–Tarui parity, the eight-square identity, the reduction web,
+    the Lean statement line by line)
 
   Each is `deep/<name>/index.html` (picked up by `vite.config.ts` automatically) plus
   `src/deep/<name>/`; shared styles, figure helpers (`figure.ts`) and page scaffolding (`page.ts`) are in
