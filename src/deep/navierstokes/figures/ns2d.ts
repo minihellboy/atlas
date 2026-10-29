@@ -1,5 +1,6 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { initialVorticity, NS2D, type Initial } from '../math';
 
 const N = 128;
@@ -23,8 +24,8 @@ export function ns2dFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
 		'Figure 1',
-		'Two-dimensional Navier–Stokes, solved live on a 128 × 128 torus',
-		'Vorticity ω (amber anticlockwise, blue clockwise) under ω<sub>t</sub> + u·∇ω = νΔω on [0, 2π)², computed in your browser by a pseudo-spectral method: FFTs for derivatives and for solving −Δψ = ω, the 2/3 rule against aliasing, and fourth-order Runge–Kutta with the viscous term integrated exactly. The plot: kinetic energy, enstrophy and max |ω|, each relative to its starting value. In two dimensions vorticity is only carried around and smoothed, never stretched, so max |ω| cannot grow (the plot may show overshoots of a few parts in ten thousand from spectral ringing) and enstrophy can only fall: the equations are globally regular. The Taylor–Green state is an exact check: the nonlinear term vanishes identically and the computed decay matches e<sup>−2νk²t</sup> to about twelve digits.',
+		`Two-dimensional Navier–Stokes, solved live on a ${tex`128\times128`} torus`,
+		`Vorticity ${tex`\omega`} (amber anticlockwise, blue clockwise) under ${tex`\omega_t + u\cdot\nabla\omega = \nu\Delta\omega`} on ${tex`[0,2\pi)^2`}, computed in your browser by a pseudo-spectral method: FFTs for derivatives and for solving ${tex`-\Delta\psi = \omega`}, the 2/3 rule against aliasing, and fourth-order Runge–Kutta with the viscous term integrated exactly. The plot: kinetic energy, enstrophy and ${tex`\max|\omega|`}, each relative to its starting value. In two dimensions vorticity is only carried around and smoothed, never stretched, so ${tex`\max|\omega|`} cannot grow (the plot may show overshoots of a few parts in ten thousand from spectral ringing) and enstrophy can only fall: the equations are globally regular. The Taylor–Green state is an exact check: the nonlinear term vanishes identically and the computed decay matches ${tex`e^{-2\nu k^2 t}`} to about twelve digits.`,
 	);
 	const grid = document.createElement('div');
 	grid.className = 'ns-grid';

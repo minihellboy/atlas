@@ -2,6 +2,7 @@ import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { branchFactor, cubicRoots, preimages, quartic } from '../math';
 import { C, label, num, serif, SHEET, stage } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 470;
 const P = { x0: 70, x1: 650, y0: 36, y1: 416 }; // plot box
@@ -44,7 +45,7 @@ export function countFigure(host: HTMLElement): void {
 		host,
 		'Figure 6',
 		'How many real points map to (a, b, c)?',
-		'A slice of target space at fixed c. Green: Q < 0, three real preimages; violet: Q > 0, one. The faint bands are level sets of log|Q|. The white curve is Q = 0, where the count jumps: two preimages escape to infinity there (section 7). The dashed yellow line is 27ac² − 9bc + 8 = 0, where the cubic\'s discriminant also vanishes; crossing it changes nothing, because there two preimages merely share their x-coordinate. The red ring, when it is in view, is the point (4/(27c²), 4/(3c), c): there the cubic degenerates to −2c = 0, so it has no preimage at all, real or complex. Hover to solve the cubic at a point and list its real preimages, coloured by sheet. At c = 0 the slice shows the parabola a = b²/16, and (−1/4, 0, 0) is the white dot.',
+		`A slice of target space at fixed ${tex`c`}. Green: ${tex`Q < 0`}, three real preimages; violet: ${tex`Q > 0`}, one. The faint bands are level sets of ${tex`\log|Q|`}. The white curve is ${tex`Q = 0`}, where the count jumps: two preimages escape to infinity there (section 7). The dashed yellow line is ${tex`27ac^2 - 9bc + 8 = 0`}, where the cubic's discriminant also vanishes; crossing it changes nothing, because there two preimages merely share their ${tex`x`}-coordinate. The red ring, when it is in view, is the point ${tex`(4/(27c^2), 4/(3c), c)`}: there the cubic degenerates to ${tex`-2c = 0`}, so it has no preimage at all, real or complex. Hover to solve the cubic at a point and list its real preimages, coloured by sheet. At ${tex`c = 0`} the slice shows the parabola ${tex`a = b^2/16`}, and ${tex`(-1/4, 0, 0)`} is the white dot.`,
 	);
 	const { svg, canvas } = stage(fig.body, W, H);
 	const cv = canvas(P.x0, P.y0, P.x1 - P.x0, P.y1 - P.y0, (P.x1 - P.x0) * RES);

@@ -1,6 +1,7 @@
 import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { big, C, label, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 430;
 const L = { cx: 200, cy: 215, s: 25, n: 7 }; // lattice panel: a, b ∈ [−7, 7]
@@ -15,7 +16,7 @@ export function gaussianFigure(host: HTMLElement): void {
 		host,
 		'Figure 2',
 		'Dividing by the conjugate puts a number on the unit circle',
-		'Left: the Gaussian integers ℤ[i]. Pick α = a + bi (click a point); its conjugate ᾱ = a − bi is its mirror image. Right: u = α/ᾱ = α²/(a² + b²). Its angle is twice the angle of α and its length is exactly 1, because |α| = |ᾱ|. Writing it out gives a Pythagorean triple: (a² − b²)² + (2ab)² = (a² + b²)². The faint dots are every u with a² + b² up to the slider value; they fill the circle densely, yet only the eight-pointed star of ±1, ±i is made of algebraic integers. Unit-modulus numbers need denominators, and the denominators are where the counting will happen.',
+		`Left: the Gaussian integers ${tex`\Z[i]`}. Pick ${tex`\alpha = a + bi`} (click a point); its conjugate ${tex`\bar\alpha = a - bi`} is its mirror image. Right: ${tex`u = \alpha/\bar\alpha = \alpha^2/(a^2 + b^2)`}. Its angle is twice the angle of ${tex`\alpha`} and its length is exactly 1, because ${tex`|\alpha| = |\bar\alpha|`}. Writing it out gives a Pythagorean triple: ${tex`(a^2 - b^2)^2 + (2ab)^2 = (a^2 + b^2)^2`}. The faint dots are every ${tex`u`} with ${tex`a^2 + b^2`} up to the slider value; they fill the circle densely, yet only the eight-pointed star of ${tex`\pm 1, \pm i`} is made of algebraic integers. Unit-modulus numbers need denominators, and the denominators are where the counting will happen.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 

@@ -1,6 +1,7 @@
 import { el, pathD } from '../../../overview/thumbs/svg';
 import { figure } from '../../figure';
 import { axes, C, label, serif } from './common';
+import { tex } from '../../../tex';
 
 // Best known worst-case bounds c^n (up to polynomial factors) for 3-SAT and #3-SAT.
 // src: where the value is stated (OpenAI = the October paper's §1.1, Anthropic = its §1.2)
@@ -39,7 +40,7 @@ export function historyFigure(host: HTMLElement): void {
 		host,
 		'Figure 3',
 		'Forty years of exponents for 3-SAT',
-		'Each point is a worst-case bound cⁿ, polynomial factors dropped; the line for each track steps down to the best value known at the time. Before 2026 every improvement changed the base c by a little, and all of them were exponential: c &gt; 1. The October 2026 claims are deterministic, count solutions, and run in 2<sup>o(n)</sup>, which on this scale is c = 1 for every fixed base (and is not polynomial; see Figure 4). Sources: the related-work sections of the two papers, except where the right column says otherwise. Hover a row.',
+		`Each point is a worst-case bound ${tex`c^n`}, polynomial factors dropped; the line for each track steps down to the best value known at the time. Before 2026 every improvement changed the base ${tex`c`} by a little, and all of them were exponential: ${tex`c > 1`}. The October 2026 claims are deterministic, count solutions, and run in ${tex`2^{o(n)}`}, which on this scale is ${tex`c = 1`} for every fixed base (and is not polynomial; see Figure 4). Sources: the related-work sections of the two papers, except where the right column says otherwise. Hover a row.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const px = (y: number): number => G.x0 + ((y - 1982) / (2028 - 1982)) * (G.x1 - G.x0);

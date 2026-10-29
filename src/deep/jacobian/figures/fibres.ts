@@ -3,6 +3,7 @@ import { button, figure, readout, slider, spacer, whenVisible } from '../../figu
 import { cubicRoots, F, jac, preimages, quartic, type V3 } from '../math';
 import { num, SHEET } from './common';
 import { frame, glass, isosurface, onceNear, quarticSurface, titles, twin, type Box } from './scene3';
+import { tex } from '../../../tex';
 
 const HEIGHT = 540;
 const SRC: Box = { min: [-4, -4, -2], max: [4, 4, 14] };
@@ -70,7 +71,7 @@ export function fibresFigure(host: HTMLElement): void {
 		host,
 		'Figure 7',
 		'Following a fibre: preimages that leave through infinity',
-		'Right: target space with the quartic surface Q = 0 (violet glass) and the curve (4/(27c²), 4/(3c), c), drawn in red, of points that F misses entirely. Left: source space, where every real preimage of the white target point is shown, recomputed each frame from the cubic, with its recent trail; each keeps its colour while it exists. When the target crosses Q = 0 from the green side (Q < 0) to the violet side (Q > 0), two preimages accelerate away and leave through infinity; going back, they return from infinity. They never meet, because F has no folds. Preimages outside the box are marked on its wall with their distance from the origin. The faint surface on the left, Q(F(x, y, z)) = 0, is where the surviving preimage is at the moment its partners escape. <b>Along the a-axis</b> everything is explicit; <b>Through a missing point</b> passes (4/27, 4/3, 1), where even the last preimage leaves. In <b>Free</b> mode the sliders move the target. Drag to turn both views.',
+		`Right: target space with the quartic surface ${tex`Q = 0`} (violet glass) and the curve ${tex`(4/(27c^2), 4/(3c), c)`}, drawn in red, of points that ${tex`F`} misses entirely. Left: source space, where every real preimage of the white target point is shown, recomputed each frame from the cubic, with its recent trail; each keeps its colour while it exists. When the target crosses ${tex`Q = 0`} from the green side (${tex`Q < 0`}) to the violet side (${tex`Q > 0`}), two preimages accelerate away and leave through infinity; going back, they return from infinity. They never meet, because ${tex`F`} has no folds. Preimages outside the box are marked on its wall with their distance from the origin. The faint surface on the left, ${tex`Q(F(x, y, z)) = 0`}, is where the surviving preimage is at the moment its partners escape. <b>Along the a-axis</b> everything is explicit; <b>Through a missing point</b> passes ${tex`(4/27, 4/3, 1)`}, where even the last preimage leaves. In <b>Free</b> mode the sliders move the target. Drag to turn both views.`,
 	);
 	const tw = twin(fig.body, HEIGHT, {
 		left: [new THREE.Vector3(0, 0, 5.5), 30],

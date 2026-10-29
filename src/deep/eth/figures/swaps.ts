@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer } from '../../figure';
 import { swapMatrix, swapPoly } from '../algebra';
 import { C, label, num, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 520;
 const HB = { x0: 60, x1: 400, y0: 60, y1: 250 }; // histogram of levels
@@ -22,7 +23,7 @@ export function swapsFigure(host: HTMLElement): void {
 		host,
 		'Figure 6',
 		'Toy version of the replacement-form construction: a low-degree polynomial in swaps',
-		'A faithful small-scale run of §2.7, Step 2 of the OpenAI paper. Coordinates are sequences of Q pairs (a, d) ∈ [r] × [r], D = r^{2Q} of them; Π_s swaps the pair at position s. M₀ = V₀ f(W₀) with V₀ the product of all swaps, W₀ = ½Σ(I − Π_s), and f the degree-(R − 1) interpolant of (−1)^j on R consecutive levels near Qp. Left: the share of basis vectors at each level j, a Binomial(Q, p) law, p = (r−1)/2r; M₀ fixes the green ones, the red ones become measurements. Middle: f against (−1)^j. Right: M₀ = Σ c_S·Π_{[Q]∖S}, and c_S = 0 whenever more than R − 1 swaps are undone, which is what keeps every replacement form of degree &lt; R. Bottom: for D ≤ 1024 the D × D matrix is built and all three properties are checked entry by entry.',
+		`A faithful small-scale run of §2.7, Step 2 of the OpenAI paper. Coordinates are sequences of ${tex`Q`} pairs ${tex`(a, d) \in [r] \times [r]`}, ${tex`D = r^{2Q}`} of them; ${tex`\Pi_s`} swaps the pair at position ${tex`s`}. ${tex`M_0 = V_0 f(W_0)`} with ${tex`V_0`} the product of all swaps, ${tex`W_0 = \tfrac12\sum(I - \Pi_s)`}, and ${tex`f`} the degree-${tex`(R - 1)`} interpolant of ${tex`(-1)^j`} on ${tex`R`} consecutive levels near ${tex`Qp`}. Left: the share of basis vectors at each level ${tex`j`}, a ${tex`\mathrm{Binomial}(Q, p)`} law, ${tex`p = (r-1)/2r`}; ${tex`M_0`} fixes the green ones, the red ones become measurements. Middle: ${tex`f`} against ${tex`(-1)^j`}. Right: ${tex`M_0 = \sum c_S\cdot\Pi_{[Q]\setminus S}`}, and ${tex`c_S = 0`} whenever more than ${tex`R - 1`} swaps are undone, which is what keeps every replacement form of degree ${tex`< R`}. Bottom: for ${tex`D \leq 1024`} the ${tex`D \times D`} matrix is built and all three properties are checked entry by entry.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const g = el('g', {}, svg);

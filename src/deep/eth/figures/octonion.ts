@@ -2,6 +2,7 @@ import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, spacer, whenVisible } from '../../figure';
 import { checkEightSquare, eightSquare, sigma } from '../algebra';
 import { C, label, reducedMotion, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 430;
 const bits = (x: number): string => x.toString(2).padStart(3, '0');
@@ -28,7 +29,7 @@ export function octonionFigure(host: HTMLElement): void {
 		host,
 		'Figure 9',
 		'The Anthropic route: two crossing equality tests = a row term + a column term',
-		'The eight-square identity of Degen (1818) and Graves (1843), in the form used by the Anthropic paper (§2.4): for 3-bit strings x, y, u, v, 2[x = v][y = u] = [x xor y xor u xor v = 0]·(σ(x, y)σ(v, u) + σ(x, u)σ(v, y)), with the explicit sign function σ printed on the right. Left: the four strings sit at the corners of a grid rectangle, and the two diagonals are equality tests that cross. The first term on the right splits by rows, the second by columns; the parity factor joins all four corners. Middle: the three 64 × 64 tables, rows (x, y) and columns (u, v); green +1, red −1, gold 2. The page checks the identity at all 2¹² settings.',
+		`The eight-square identity of Degen (1818) and Graves (1843), in the form used by the Anthropic paper (§2.4): for 3-bit strings ${tex`x, y, u, v`}, ${tex`2[x = v][y = u] = [x \oplus y \oplus u \oplus v = 0]\cdot\big(\sigma(x, y)\sigma(v, u) + \sigma(x, u)\sigma(v, y)\big)`}, with the explicit sign function ${tex`\sigma`} printed on the right. Left: the four strings sit at the corners of a grid rectangle, and the two diagonals are equality tests that cross. The first term on the right splits by rows, the second by columns; the parity factor joins all four corners. Middle: the three ${tex`64 \times 64`} tables, rows ${tex`(x, y)`} and columns ${tex`(u, v)`}; green +1, red −1, gold 2. The page checks the identity at all ${tex`2^{12}`} settings.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const ok = checkEightSquare();

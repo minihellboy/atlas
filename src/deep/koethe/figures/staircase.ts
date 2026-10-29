@@ -1,5 +1,6 @@
 import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer } from '../../figure';
+import { tex } from '../../../tex';
 import { bigStr, degree, pn, polyMul, polyStr, slot, TARGETS, v, wordEntry, type Poly } from '../math';
 import { C, end, label, LETTER, mid, serif, valueFill } from './common';
 
@@ -19,7 +20,7 @@ export function staircaseFigure(host: HTMLElement): void {
 		host,
 		'Figure 4',
 		'Weighted shifts: words are paths up a staircase',
-		'Left: the top-left 14 × 14 corner of an infinite upper triangular matrix. The generators a₀, a₁, a₂ live only on the first superdiagonal: (a<sub>i</sub>)<sub>n,n+1</sub> = v<sub>n</sub>(i), where v<sub>n</sub> ∈ ℚ³ is the vector of step n (table on the right, an exact toy choice explained in the next figure). Build a word with the buttons: its matrix lives on the k-th superdiagonal, and the entry at (n, n+k) is the product of the k weights met climbing from step n. Click a lit cell to follow its path. a₀a₀ = 0: in this toy every odd step has v<sub>n</sub>(0) = 0, so a₀² = 0. Second mode: the geometric series of f = a₀ + t a₁ + t² a₂ with t a variable. Its entry at (n, n+k) is the product of the polynomials p<sub>r</sub>(t) = v<sub>r</sub>(0) + v<sub>r</sub>(1)t + v<sub>r</sub>(2)t², each nonzero because v<sub>r</sub> ≠ 0, so no entry above the diagonal vanishes: the inverse of 1 − f would have infinitely many nonzero diagonals (Lemma 2.3 of the paper).',
+		`Left: the top-left ${tex`14 \times 14`} corner of an infinite upper triangular matrix. The generators ${tex`a_0, a_1, a_2`} live only on the first superdiagonal: ${tex`(a_i)_{n,n+1} = v_n(i)`}, where ${tex`v_n \in \Q^3`} is the vector of step ${tex`n`} (table on the right, an exact toy choice explained in the next figure). Build a word with the buttons: its matrix lives on the ${tex`k`}-th superdiagonal, and the entry at ${tex`(n, n+k)`} is the product of the ${tex`k`} weights met climbing from step ${tex`n`}. Click a lit cell to follow its path. ${tex`a_0 a_0 = 0`}: in this toy every odd step has ${tex`v_n(0) = 0`}, so ${tex`a_0^2 = 0`}. Second mode: the geometric series of ${tex`f = a_0 + t\,a_1 + t^2 a_2`} with ${tex`t`} a variable. Its entry at ${tex`(n, n+k)`} is the product of the polynomials ${tex`p_r(t) = v_r(0) + v_r(1)\,t + v_r(2)\,t^2`}, each nonzero because ${tex`v_r \ne 0`}, so no entry above the diagonal vanishes: the inverse of ${tex`1 - f`} would have infinitely many nonzero diagonals (Lemma 2.3 of the paper).`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const gridG = el('g', {}, svg), pathG = el('g', {}, svg), tableG = el('g', {}, svg), textG = el('g', {}, svg);

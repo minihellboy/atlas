@@ -1,5 +1,6 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { splitSvg } from './split';
 import { clmBlowupTime, clmExact, CLMSolver, hilbert } from '../math';
 
@@ -72,7 +73,7 @@ export function clmFigure(host: HTMLElement): void {
 		host,
 		'Figure 4',
 		'A one-line model that does blow up: Constantin–Lax–Majda',
-		'The CLM equation ω<sub>t</sub> = ω·Hω keeps one feature of 3D vorticity, stretching by a nonlocal operator of order zero (H is the Hilbert transform, the 1D analogue of how vorticity determines strain), and drops transport. Its exact solution is ω = 4ω₀ / ((2 − tHω₀)² + t²ω₀²), which blows up at T* = 2 / max Hω₀ over the zeros of ω₀. The blue curve is not the formula: it is a pseudo-spectral RK4 solution on 2048 points, computed as you watch, and it agrees with the dashed formula to about six digits until the spike gets too thin for the grid (marked). Second panel: ‖ω‖<sub>∞</sub> against the time left, on log axes; for ω₀ = cos x it is exactly 4/(4 − t²) ≈ 1/(T* − t), the borderline rate in Figure 5.',
+		`The CLM equation ${tex`\omega_t = \omega\, H\omega`} keeps one feature of 3D vorticity, stretching by a nonlocal operator of order zero (${tex`H`} is the Hilbert transform, the 1D analogue of how vorticity determines strain), and drops transport. Its exact solution is ${tex`\omega = 4\omega_0 / \big((2 - tH\omega_0)^2 + t^2\omega_0^2\big)`}, which blows up at ${tex`T^* = 2/\max H\omega_0`} over the zeros of ${tex`\omega_0`}. The blue curve is not the formula: it is a pseudo-spectral RK4 solution on 2048 points, computed as you watch, and it agrees with the dashed formula to about six digits until the spike gets too thin for the grid (marked). Second panel: ${tex`\|\omega\|_\infty`} against the time left, on log axes; for ${tex`\omega_0 = \cos x`} it is exactly ${tex`4/(4-t^2) \approx 1/(T^*-t)`}, the borderline rate in Figure 5.`,
 	);
 	const [svgL, svgR] = splitSvg(fig.body, H, [[0, 600], [610, 490]]);
 	const L = { x0: 50, x1: 560, y0: 30, y1: 300 };

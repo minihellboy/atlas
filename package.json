@@ -13,6 +13,7 @@
     "serve": "vite preview --host 127.0.0.1 --port 43822 --strictPort"
   },
   "dependencies": {
+    "katex": "^0.16.47",
     "lil-gui": "0.21.0",
     "three": "file:../three.js"
   },

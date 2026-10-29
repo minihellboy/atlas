@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { figure, readout, slider, spacer } from '../../figure';
 import { costs, paperParams, type Params } from '../algebra';
 import { axes, C, label, num, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 430;
 const G = { x0: 70, x1: 600, y0: 50, y1: 360 };
@@ -20,7 +21,7 @@ export function costsFigure(host: HTMLElement): void {
 		host,
 		'Figure 5',
 		'The three costs, with the paper\'s own parameters',
-		'For a 3-CNF in which every variable occurs at most three times, the OpenAI algorithm costs C_q · (2D+1)^{2τn} · 2^{2n/r} up to polynomial factors (§2.6, (2.11)). The chart plots each factor\'s exponent per variable for the parameter choice (2.19): r = ⌊√λ/ν²⌋, Q = ⌊λ/(128ν)⌋, R = 4⌈√λ⌉, τ = 1/(rλ), D = r^{2Q}, with λ = ⌈log₂ n⌉ and ν = ⌈log₂ λ⌉. Dashed stretches are where the paper\'s side conditions (r ≥ 2, R ≥ 32, 6R ≤ Q, D ≤ (2n)^{1/128}, the binomial tail) do not yet hold, so the bound does not apply. The multipliers scale R and r away from the paper\'s choice to show the balance between the terms.',
+		`For a 3-CNF in which every variable occurs at most three times, the OpenAI algorithm costs ${tex`C_q \cdot {(2D+1)^{2\tau n}} \cdot 2^{2n/r}`} up to polynomial factors (§2.6, (2.11)). The chart plots each factor's exponent per variable for the parameter choice (2.19): ${tex`r = \lfloor\sqrt{\lambda}/\nu^2\rfloor`}, ${tex`Q = \lfloor\lambda/(128\nu)\rfloor`}, ${tex`R = 4\lceil\sqrt{\lambda}\rceil`}, ${tex`\tau = 1/(r\lambda)`}, ${tex`D = r^{2Q}`}, with ${tex`\lambda = \lceil\log_2 n\rceil`} and ${tex`\nu = \lceil\log_2 \lambda\rceil`}. Dashed stretches are where the paper's side conditions (${tex`r \geq 2`}, ${tex`R \geq 32`}, ${tex`6R \leq Q`}, ${tex`D \leq (2n)^{1/128}`}, the binomial tail) do not yet hold, so the bound does not apply. The multipliers scale ${tex`R`} and ${tex`r`} away from the paper's choice to show the balance between the terms.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const px = (lx: number): number => G.x0 + ((lx - LX[0]) / (LX[1] - LX[0])) * (G.x1 - G.x0);

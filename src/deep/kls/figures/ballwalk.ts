@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { dumbbell, rng, stadium, type Inside } from '../math';
 import { axes, C, label, serif, stage } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 420;
 const RAD = 0.5, CEN = 0.78; // discs of radius RAD at (±CEN, 0)
@@ -23,7 +24,7 @@ export function ballWalkFigure(host: HTMLElement): void {
 		host,
 		'Figure 3',
 		'A random walk feels bottlenecks',
-		'Two thousand independent ball walks start at the centre of the left disc. Each step proposes a uniformly random point within distance δ and moves there only if it is inside the shape; at equilibrium the walkers are uniform, half of them on the right. The top shape is the convex hull of the bottom one. In the dumbbell, mixing waits for walkers to find the neck, and the time grows without bound as the neck narrows. In a convex body that cannot happen: KLS bounds how thin any bottleneck can be, measured against the body\'s spread, in every dimension.',
+		`Two thousand independent ball walks start at the centre of the left disc. Each step proposes a uniformly random point within distance ${tex`\delta`} and moves there only if it is inside the shape; at equilibrium the walkers are uniform, half of them on the right. The top shape is the convex hull of the bottom one. In the dumbbell, mixing waits for walkers to find the neck, and the time grows without bound as the neck narrows. In a convex body that cannot happen: KLS bounds how thin any bottleneck can be, measured against the body's spread, in every dimension.`,
 	);
 	const { svg, canvas } = stage(fig.body, W, H);
 	const cvs = PANEL.map((p) => canvas(p.x, p.y, p.w, p.h, 860));

@@ -1,4 +1,5 @@
 import { el, text } from '../../../overview/thumbs/svg';
+import { tex } from '../../../tex';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { lopsided, triangles, type Lopsided } from '../math';
 
@@ -9,7 +10,7 @@ export function lopsidedFigure(host: HTMLElement): void {
 		host,
 		'Figure 4',
 		'Lopsided sparse triangles = a few wanted entries of a thin matrix product',
-		'Left: a tripartite graph with two big parts A and B and a small middle part C. Right: X records the A–C edges, Y the C–B edges, so (XY)[a, b] counts the triangles through the pair a, b. Only the entries at A–B edges are wanted (framed cells); the rest of the n² grid is never needed. Hover an edge or a cell.',
+		`Left: a tripartite graph with two big parts ${tex`A`} and ${tex`B`} and a small middle part ${tex`C`}. Right: ${tex`X`} records the ${tex`A`}–${tex`C`} edges, ${tex`Y`} the ${tex`C`}–${tex`B`} edges, so ${tex`(XY)[a,b]`} counts the triangles through the pair ${tex`a, b`}. Only the entries at ${tex`A`}–${tex`B`} edges are wanted (framed cells); the rest of the ${tex`n^2`} grid is never needed. Hover an edge or a cell.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const graphG = el('g', {}, svg);

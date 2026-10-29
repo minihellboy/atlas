@@ -1,4 +1,5 @@
 import { el, text } from '../../../overview/thumbs/svg';
+import { tex } from '../../../tex';
 import { figure, readout, slider, spacer } from '../../figure';
 import { crossover, speed } from '../math';
 
@@ -10,8 +11,8 @@ export function speedupFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
 		'Figure 2',
-		'How big must n be before n<sup>0.0008</sup> beats the old log factors?',
-		'Speedup over n² (3SUM) and n³ (APSP), as log₂ of the factor, ignoring every constant. The polynomial savings win only once n has over ten thousand digits (3SUM) or over a million (APSP), far beyond any computer, and the new algorithms hide large constants too. The point is not speed: an exponent below 2 or 3 means the hypotheses are false.',
+		`How big must ${tex`n`} be before ${tex`n^{0.0008}`} beats the old log factors?`,
+		`Speedup over ${tex`n^2`} (3SUM) and ${tex`n^3`} (APSP), as ${tex`\log_2`} of the factor, ignoring every constant. The polynomial savings win only once ${tex`n`} has over ten thousand digits (3SUM) or over a million (APSP), far beyond any computer, and the new algorithms hide large constants too. The point is not speed: an exponent below 2 or 3 means the hypotheses are false.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const panels = [

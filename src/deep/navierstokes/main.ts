@@ -9,6 +9,7 @@ import { clmFigure } from './figures/clm';
 import { ns2dFigure } from './figures/ns2d';
 import { sagaFigure } from './figures/saga';
 import { zoomFigure } from './figures/zoom';
+import { tex, texBlock } from '../../tex';
 import '../deep.css';
 import './navierstokes.css';
 
@@ -68,7 +69,7 @@ app.innerHTML = `
 			<h1>Finite-time blowup for <span style="white-space:nowrap">Navier–Stokes</span></h1>
 			<p class="dek">Within twelve hours, two AI-assisted teams posted proofs that fluids pushed by a perfectly smooth force can break down in finite time. One of them, OpenAI's, claims half of a Millennium Prize problem. The proofs are checked in Lean but not yet by referees, the credit is disputed, and the question most people mean by "Navier–Stokes", the one without a force, is still open.</p>
 			<dl class="facts">
-				<dt>Claim</dt><dd>Clay alternatives <b>(C)</b> on ℝ³ and <b>(D)</b> on the torus: for every viscosity ν &gt; 0, a fluid at rest pushed by a smooth, compactly supported force develops unbounded velocity at a finite time, with bounded energy</dd>
+				<dt>Claim</dt><dd>Clay alternatives <b>(C)</b> on ${tex`\R^3`} and <b>(D)</b> on the torus: for every viscosity ${tex`\nu > 0`}, a fluid at rest pushed by a smooth, compactly supported force develops unbounded velocity at a finite time, with bounded energy</dd>
 				<dt>Papers</dt><dd>OpenAI: ${a(URL.nsPaper, 'Finite time blowup for Navier–Stokes')} (166 pp) and ${a(URL.eulerPaper, '… for the Euler equation')} (57 pp, no force) · Buckmaster–Alpöge: forced ${a(URL.baEuler, 'Euler')} (112 pp), ${a(URL.baBous, 'Boussinesq')} (76 pp), ${a(URL.baIpm, 'IPM')} (57 pp, with Coiculescu)</dd>
 				<dt>Made by</dt><dd>An internal OpenAI model, ~10,000 agents for ~88 hours · Tristan Buckmaster (NYU) and Levent Alpöge (Anthropic, in a personal capacity) with Claude, Codex and other models</dd>
 				<dt>Builds on</dt><dd>Diego Córdoba and Luis Martínez-Zoroa's forced-blowup program (2023–)</dd>
@@ -83,27 +84,29 @@ app.innerHTML = `
 			<section id="equations">
 				<h2><small>1</small>What the equations say</h2>
 				<p class="lead">A fluid, for a mathematician, is a velocity at every point of space. The Navier–Stokes equations say how that velocity changes: Newton's second law, applied to every small parcel of fluid at once.</p>
-				<div class="eq"><span class="lbl">momentum</span>∂<i>u</i>/∂<i>t</i> + (<i>u</i>·∇)<i>u</i> = <i>ν</i>Δ<i>u</i> − ∇<i>p</i> + <i>f</i><br><span class="lbl">incompressibility</span>∇·<i>u</i> = 0</div>
-				<p>On the left is the acceleration of a parcel: the change of velocity at a fixed point, plus the change from the parcel moving to where the flow is different. That second term, (u·∇)u, is the fluid carrying its own momentum around, and it is the only nonlinear term. On the right are the forces: viscous friction νΔu, which smooths velocity differences out at a rate set by the viscosity ν; the pressure gradient; and an external force f, such as gravity or a stirring paddle. The pressure is not a separate unknown in any real sense: it is whatever it has to be to keep the flow incompressible, and it depends on the velocity everywhere at once. Set ν = 0 and you get the <b>Euler equations</b> of an ideal, frictionless fluid.</p>
+				<p class="eq-lbl">momentum · incompressibility</p>
+				${texBlock`\begin{aligned} \frac{\partial u}{\partial t} + (u\cdot\nabla)u &= \nu\Delta u - \nabla p + f \\ \nabla\cdot u &= 0 \end{aligned}`}
+				<p>On the left is the acceleration of a parcel: the change of velocity at a fixed point, plus the change from the parcel moving to where the flow is different. That second term, ${tex`(u\cdot\nabla)u`}, is the fluid carrying its own momentum around, and it is the only nonlinear term. On the right are the forces: viscous friction ${tex`\nu\Delta u`}, which smooths velocity differences out at a rate set by the viscosity ${tex`\nu`}; the pressure gradient; and an external force ${tex`f`}, such as gravity or a stirring paddle. The pressure is not a separate unknown in any real sense: it is whatever it has to be to keep the flow incompressible, and it depends on the velocity everywhere at once. Set ${tex`\nu = 0`} and you get the <b>Euler equations</b> of an ideal, frictionless fluid.</p>
 				<p>The equations hold up for weather, aircraft and blood flow, but they treat the fluid as a continuum. If a solution started smooth and then developed infinite speed in a finite time, a <b>singularity</b> or <b>blowup</b>, the model itself would have broken down there. Whether that can happen is the question.</p>
-				<p>The quantity that tells the story is the <b>vorticity</b> ω = ∇ × u, the local spin of the fluid. Taking the curl of the momentum equation removes the pressure:</p>
-				<div class="eq"><span class="lbl">vorticity</span>∂<i>ω</i>/∂<i>t</i> + (<i>u</i>·∇)<i>ω</i> = (<i>ω</i>·∇)<i>u</i> + <i>ν</i>Δ<i>ω</i> + ∇ × <i>f</i></div>
-				<p>Vorticity is carried along with the flow, diffused by viscosity, and, through (ω·∇)u, <b>stretched</b>. In a plane flow the spin axis is perpendicular to the plane and the velocity does not change along it, so the stretching term is identically zero. The figure solves the two-dimensional equations in your browser.</p>
+				<p>The quantity that tells the story is the <b>vorticity</b> ${tex`\omega = \nabla\times u`}, the local spin of the fluid. Taking the curl of the momentum equation removes the pressure:</p>
+				<p class="eq-lbl">vorticity</p>
+				${texBlock`\frac{\partial \omega}{\partial t} + (u\cdot\nabla)\omega = (\omega\cdot\nabla)u + \nu\Delta\omega + \nabla\times f`}
+				<p>Vorticity is carried along with the flow, diffused by viscosity, and, through ${tex`(\omega\cdot\nabla)u`}, <b>stretched</b>. In a plane flow the spin axis is perpendicular to the plane and the velocity does not change along it, so the stretching term is identically zero. The figure solves the two-dimensional equations in your browser.</p>
 				<div id="fig-ns2d"></div>
 				<p>Whatever you start with, the picture only gets simpler: vortices merge, shear layers roll up, and the largest vorticity never grows. In two dimensions this was settled long ago. All the difficulty lives in the stretching term, and the stretching term needs three dimensions.</p>
 			</section>
 
 			<section id="problem">
 				<h2><small>2</small>The million-dollar question</h2>
-				<p>In 2000 the Clay Mathematics Institute named the problem one of its seven Millennium Prize Problems, with US$1 million for a solution. The official description, by Charles Fefferman, is precise about what counts. The initial velocity must be smooth and divergence-free, and on ℝ³ it and the force must decay faster than any power of |x| (and the force also in time). A solution is "physically reasonable" if velocity and pressure are smooth for all t ≥ 0 and, on ℝ³, the energy ∫|u|² dx stays bounded. On the torus ℝ³/ℤ³ everything is periodic instead.</p>
+				<p>In 2000 the Clay Mathematics Institute named the problem one of its seven Millennium Prize Problems, with US$1 million for a solution. The official description, by Charles Fefferman, is precise about what counts. The initial velocity must be smooth and divergence-free, and on ${tex`\R^3`} it and the force must decay faster than any power of ${tex`|x|`} (and the force also in time). A solution is "physically reasonable" if velocity and pressure are smooth for all ${tex`t \ge 0`} and, on ${tex`\R^3`}, the energy ${tex`\int |u|^2\,dx`} stays bounded. On the torus ${tex`\R^3/\Z^3`} everything is periodic instead.</p>
 				<blockquote class="q">To give reasonable leeway to solvers while retaining the heart of the problem, we ask for a proof of one of the following four statements.<cite>C. L. Fefferman, ${a(URL.fefferman, 'Existence and smoothness of the Navier–Stokes equation')}, Clay Mathematics Institute</cite></blockquote>
 				<ul>
-					<li><b>(A)</b> Existence and smoothness on ℝ³: with <b>no force</b>, every admissible initial velocity has a smooth solution for all time with bounded energy.</li>
-					<li><b>(B)</b> The same on the torus ℝ³/ℤ³.</li>
-					<li><b>(C)</b> Breakdown on ℝ³: there exist an admissible initial velocity <b>and a smooth, decaying force</b> for which no such solution exists.</li>
+					<li><b>(A)</b> Existence and smoothness on ${tex`\R^3`}: with <b>no force</b>, every admissible initial velocity has a smooth solution for all time with bounded energy.</li>
+					<li><b>(B)</b> The same on the torus ${tex`\R^3/\Z^3`}.</li>
+					<li><b>(C)</b> Breakdown on ${tex`\R^3`}: there exist an admissible initial velocity <b>and a smooth, decaying force</b> for which no such solution exists.</li>
 					<li><b>(D)</b> The same on the torus, with a smooth periodic force.</li>
 				</ul>
-				<p>The two halves are not each other's negations. (A) is about every unforced flow; (C) asks only for one bad force. So (A) and (C) could both be true, and a proof of (C) says nothing about (A). The force in (C) is also a large freedom: any velocity field at all satisfies the equations if you define f to be whatever is left over. The OpenAI paper says exactly this, and then the catch: "The challenge is to choose a flow that blows up while this residual remains smooth." The leftover force must stay smooth all the way through the blowup time, so the singularity has to come from the fluid's own dynamics, not from an infinite push.</p>
+				<p>The two halves are not each other's negations. (A) is about every unforced flow; (C) asks only for one bad force. So (A) and (C) could both be true, and a proof of (C) says nothing about (A). The force in (C) is also a large freedom: any velocity field at all satisfies the equations if you define ${tex`f`} to be whatever is left over. The OpenAI paper says exactly this, and then the catch: "The challenge is to choose a flow that blows up while this residual remains smooth." The leftover force must stay smooth all the way through the blowup time, so the singularity has to come from the fluid's own dynamics, not from an infinite push.</p>
 				<div id="fig-alternatives"></div>
 				<p>For a long time almost everyone attacked (A) or tried to build unforced blowup. Córdoba and Martínez-Zoroa's insight, from 2023 on, was to use the freedom in (C) systematically: build the flow and the force together, and keep the force under control. Buckmaster's statement of 7 September puts it plainly: this route "is not the direction one arrives at in a few days by giving a model the problem statement".</p>
 			</section>
@@ -112,19 +115,20 @@ app.innerHTML = `
 				<h2><small>3</small>Why three dimensions are hard</h2>
 				<p class="lead">Stretching makes vorticity grow; viscosity smooths it. Which wins depends on scale, and at small scales the only quantity known to be controlled is too weak to decide.</p>
 				<p><b>Stretching.</b> A vortex tube that is stretched gets thinner and, like a skater pulling in her arms, spins faster. The faster spin can stretch it further. Viscosity fights back, but its effect depends on how thin the tube already is.</p>
-				<p><b>Scaling.</b> If u(x, t) solves the unforced equations, so does <span class="m">u<sub>λ</sub>(x, t) = λ u(λx, λ²t)</span> for every λ &gt; 0: the same flow, zoomed in by λ and sped up. Under this zoom the kinetic energy <span class="m">E = ½∫|u|² dx</span> becomes E/λ. A singularity is a zoom with λ → ∞, so it costs less and less energy, and energy, the one quantity Leray could control for all time in 1934, gives no obstruction to it. The norms that do not change under the zoom, such as ‖u‖ in L³, are called <b>critical</b>; energy is <b>supercritical</b>. Escauriaza, Seregin and Šverák proved in 2003 that an unforced solution whose L³ norm stays bounded cannot blow up. The distance between what is controlled and what would be needed is the heart of the difficulty.</p>
-				<p>Leray himself suggested the simplest scenario, a <b>self-similar</b> solution <span class="m">u = (T − t)<sup>−1/2</sup> U(x / (T − t)<sup>1/2</sup>)</span> that keeps its shape while it shrinks. Nečas, Růžička and Šverák showed in 1996 that no such solution has a profile U in L³, so the shape must change, or be stretched unevenly. The OpenAI construction does the latter: its core shrinks like τ<sup>1/2</sup> sideways but only like τ<sup>1/2−h</sup> along its axis, for a small h &lt; 1/100, where τ = T − t is the time left.</p>
+				<p><b>Scaling.</b> If ${tex`u(x,t)`} solves the unforced equations, so does ${tex`u_\lambda(x,t) = \lambda\, u(\lambda x, \lambda^2 t)`} for every ${tex`\lambda > 0`}: the same flow, zoomed in by ${tex`\lambda`} and sped up. Under this zoom the kinetic energy ${tex`E = \tfrac12\int |u|^2\,dx`} becomes ${tex`E/\lambda`}. A singularity is a zoom with ${tex`\lambda\to\infty`}, so it costs less and less energy, and energy, the one quantity Leray could control for all time in 1934, gives no obstruction to it. The norms that do not change under the zoom, such as ${tex`\|u\|_{L^3}`}, are called <b>critical</b>; energy is <b>supercritical</b>. Escauriaza, Seregin and Šverák proved in 2003 that an unforced solution whose ${tex`L^3`} norm stays bounded cannot blow up. The distance between what is controlled and what would be needed is the heart of the difficulty.</p>
+				<p>Leray himself suggested the simplest scenario, a <b>self-similar</b> solution ${tex`u = (T-t)^{-1/2}\, U\big(x/(T-t)^{1/2}\big)`} that keeps its shape while it shrinks. Nečas, Růžička and Šverák showed in 1996 that no such solution has a profile ${tex`U`} in ${tex`L^3`}, so the shape must change, or be stretched unevenly. The OpenAI construction does the latter: its core shrinks like ${tex`\tau^{1/2}`} sideways but only like ${tex`\tau^{1/2-h}`} along its axis, for a small ${tex`h < 1/100`}, where ${tex`\tau = T - t`} is the time left.</p>
 				<div id="fig-zoom"></div>
-				<p>Two older theorems frame what any singularity must look like. Leray showed in 1934 that weak solutions exist for all time, but not that they are smooth or unique. Caffarelli, Kohn and Nirenberg proved in 1982 that the singular set of a suitable weak solution has zero one-dimensional parabolic Hausdorff measure: in Fefferman's words, the singular set "cannot contain a spacetime curve" of the form x = φ(t). Singularities, if any, are rare points. And in 2016 Tao showed that a cleverly averaged version of the equations, with the same energy identity, does blow up: any proof of (A) must use finer structure of the nonlinearity than energy and harmonic analysis alone.</p>
+				<p>Two older theorems frame what any singularity must look like. Leray showed in 1934 that weak solutions exist for all time, but not that they are smooth or unique. Caffarelli, Kohn and Nirenberg proved in 1982 that the singular set of a suitable weak solution has zero one-dimensional parabolic Hausdorff measure: in Fefferman's words, the singular set "cannot contain a spacetime curve" of the form ${tex`x = \varphi(t)`}. Singularities, if any, are rare points. And in 2016 Tao showed that a cleverly averaged version of the equations, with the same energy identity, does blow up: any proof of (A) must use finer structure of the nonlinearity than energy and harmonic analysis alone.</p>
 			</section>
 
 			<section id="blowup">
 				<h2><small>4</small>What blowup looks like</h2>
-				<p>Smooth data always give a smooth solution for a while. If it stops at a finite time T, the velocity must become unbounded; Leray already showed it must grow at least like <span class="m">(ν/(T − t))<sup>1/2</sup></span>. The sharper test for Euler is the Beale–Kato–Majda criterion of 1984, quoted in Fefferman's statement: a smooth Euler solution breaks down at T only if</p>
-				<div class="eq"><span class="lbl">BKM</span>∫<sub>0</sub><sup><i>T</i></sup> sup<sub><i>x</i></sub> |<i>ω</i>(<i>x</i>, <i>t</i>)| d<i>t</i> = ∞</div>
+				<p>Smooth data always give a smooth solution for a while. If it stops at a finite time ${tex`T`}, the velocity must become unbounded; Leray already showed it must grow at least like ${tex`\big(\nu/(T-t)\big)^{1/2}`}. The sharper test for Euler is the Beale–Kato–Majda criterion of 1984, quoted in Fefferman's statement: a smooth Euler solution breaks down at ${tex`T`} only if</p>
+				<p class="eq-lbl">Beale–Kato–Majda</p>
+				${texBlock`\int_0^T \sup_x |\omega(x,t)|\,dt = \infty`}
 				<p>so blowup is a statement about vorticity, and both 2026 Euler papers prove exactly this divergence. To see a quantity race to infinity, it helps to have an equation simple enough to solve exactly. In 1985 Constantin, Lax and Majda wrote down a one-dimensional model that keeps vorticity stretching through a nonlocal operator and throws away everything else.</p>
 				<div id="fig-clm"></div>
-				<p>For ω<sub>0</sub> = cos x the exact solution gives ‖ω(t)‖<sub>∞</sub> = 4 / (4 − t²), which the page checks against the numerical solution. Near T* = 2 that is about 1/(T* − t): exactly the borderline rate at which the BKM integral diverges, slowly.</p>
+				<p>For ${tex`\omega_0 = \cos x`} the exact solution gives ${tex`\|\omega(t)\|_\infty = 4/(4-t^2)`}, which the page checks against the numerical solution. Near ${tex`T^* = 2`} that is about ${tex`1/(T^* - t)`}: exactly the borderline rate at which the BKM integral diverges, slowly.</p>
 				<div id="fig-bkm"></div>
 				<div class="aside">The model is an analogy, not evidence. Putting transport back into such models can change the outcome, and the real 3D question has many more ways to escape. What the models do show is the shape of the task: blowup is a race between amplification and everything that would stop it, run over infinitely many scales.</div>
 			</section>
@@ -136,16 +140,16 @@ app.innerHTML = `
 					<tr><th>Year</th><th>Result</th><th>Setting</th></tr>
 					<tr><td>1933–34</td><td>Wolibner, Hölder: 2D Euler is globally regular. Leray: weak solutions of 3D Navier–Stokes exist for all time; he proposes self-similar blowup</td><td class="bound">regularity · weak</td></tr>
 					<tr><td>1982</td><td>Caffarelli–Kohn–Nirenberg: singular set has zero 1D parabolic measure</td><td class="bound">partial regularity</td></tr>
-					<tr><td>1984</td><td>Beale–Kato–Majda: Euler blows up iff ∫‖ω‖<sub>∞</sub> dt = ∞</td><td class="bound">criterion</td></tr>
-					<tr><td>1996</td><td>Nečas–Růžička–Šverák: no Leray self-similar blowup with profile in L³</td><td class="bound">scenario excluded</td></tr>
-					<tr><td>2003</td><td>Escauriaza–Seregin–Šverák: bounded L³ norm prevents blowup</td><td class="bound">critical criterion</td></tr>
+					<tr><td>1984</td><td>Beale–Kato–Majda: Euler blows up iff ${tex`\int \|\omega\|_\infty\,dt = \infty`}</td><td class="bound">criterion</td></tr>
+					<tr><td>1996</td><td>Nečas–Růžička–Šverák: no Leray self-similar blowup with profile in ${tex`L^3`}</td><td class="bound">scenario excluded</td></tr>
+					<tr><td>2003</td><td>Escauriaza–Seregin–Šverák: bounded ${tex`L^3`} norm prevents blowup</td><td class="bound">critical criterion</td></tr>
 					<tr><td>2013</td><td>Luo–Hou: numerical evidence of Euler blowup at the wall of a cylinder</td><td class="bound">numerics, boundary</td></tr>
 					<tr><td>2014–16</td><td>Tao: blowup for an averaged Navier–Stokes equation</td><td class="bound">model</td></tr>
 					<tr><td>2017–19</td><td>Buckmaster–Vicol: weak solutions of Navier–Stokes are not unique (convex integration)</td><td class="bound">weak</td></tr>
-					<tr><td>2019–21</td><td>Elgindi: Euler blowup on ℝ³ from C<sup>1,α</sup> data</td><td class="bound">Euler, rough data</td></tr>
-					<tr><td>2021–22</td><td>Albritton–Brué–Colombo: non-unique Leray solutions with a force in L¹L², singular at t = 0</td><td class="bound">NS, rough force</td></tr>
+					<tr><td>2019–21</td><td>Elgindi: Euler blowup on ${tex`\R^3`} from ${tex`C^{1,\alpha}`} data</td><td class="bound">Euler, rough data</td></tr>
+					<tr><td>2021–22</td><td>Albritton–Brué–Colombo: non-unique Leray solutions with a force in ${tex`L^1L^2`}, singular at ${tex`t = 0`}</td><td class="bound">NS, rough force</td></tr>
 					<tr><td>2022–23</td><td>Chen–Hou: computer-assisted proof of Euler and Boussinesq blowup with a boundary, smooth data</td><td class="bound">Euler, boundary</td></tr>
-					<tr><td>2023</td><td>Córdoba–Martínez-Zoroa: forced Euler blowup, force in C<sup>1,1/2−ε</sup> ∩ L². With Zheng: unforced Euler blowup, data smooth away from one point</td><td class="bound">Euler, forced</td></tr>
+					<tr><td>2023</td><td>Córdoba–Martínez-Zoroa: forced Euler blowup, force in ${tex`C^{1,1/2-\eps}\cap L^2`}. With Zheng: unforced Euler blowup, data smooth away from one point</td><td class="bound">Euler, forced</td></tr>
 					<tr><td>2024</td><td>Córdoba–Martínez-Zoroa(–Zheng): hypodissipative Navier–Stokes with a rough force; IPM with a smooth source</td><td class="bound">forced</td></tr>
 					<tr><td>2025</td><td>Wang et al. (Google DeepMind with Buckmaster, Gómez-Serrano, Lai and others): families of <i>unstable</i> self-similar singularities found numerically to near machine precision</td><td class="bound">numerics</td></tr>
 					<tr class="now"><td>2026</td><td>Buckmaster–Alpöge: Euler, Boussinesq and IPM with smooth force. OpenAI: Navier–Stokes with smooth force, (C) and (D); unforced Euler from smooth data</td><td class="bound">claims, Lean-checked</td></tr>
@@ -205,18 +209,18 @@ app.innerHTML = `
 
 			<section id="proof">
 				<h2><small>8</small>What the proof does</h2>
-				<p class="lead">OpenAI's Theorem 1.1: for every ν &gt; 0 there are a force f ∈ C<sub>c</sub><sup>∞</sup>(ℝ³ × (0, ∞)) and smooth u, p on ℝ³ × [0, 1), starting from u = 0 and supported in a fixed compact set, with bounded kinetic energy and lim sup<sub>t↑1</sub> ‖u(t)‖<sub>∞</sub> = ∞.</p>
+				<p class="lead">OpenAI's Theorem 1.1: for every ${tex`\nu > 0`} there are a force ${tex`f \in C_c^\infty(\R^3\times(0,\infty))`} and smooth ${tex`u, p`} on ${tex`\R^3\times[0,1)`}, starting from ${tex`u = 0`} and supported in a fixed compact set, with bounded kinetic energy and ${tex`\limsup_{t\uparrow 1} \|u(t)\|_\infty = \infty`}.</p>
 				<p>The construction, as the paper's physical description lays it out, has three parts.</p>
 				<ul>
-					<li><b>A collapsing vortex core.</b> Fluid spirals in towards an axis and flows out along it, in a profile that is self-similar to leading order, with the anisotropic scales of Figure 3. Viscosity is not a nuisance here but part of the balance: the radial Reynolds number stays bounded, so diffusion competes with the inflow at every scale, while the swirl Reynolds number grows like τ<sup>−h</sup>.</li>
-					<li><b>Pulses that supply the missing force.</b> Joining the core to the outside flow leaves a momentum imbalance in a surrounding annulus that becomes unbounded as t ↑ 1, so it cannot be paid for by a smooth force. Instead the flow carries ring-shaped oscillatory pulses, each seeded by an exponentially small force and amplified by the background shear, whose averaged quadratic momentum fluxes cancel the singular part of the imbalance. Their wavelength is sheared shorter until viscosity damps them; successive families sit at ever finer scales. Corrections to every order remove what is left.</li>
+					<li><b>A collapsing vortex core.</b> Fluid spirals in towards an axis and flows out along it, in a profile that is self-similar to leading order, with the anisotropic scales of Figure 3. Viscosity is not a nuisance here but part of the balance: the radial Reynolds number stays bounded, so diffusion competes with the inflow at every scale, while the swirl Reynolds number grows like ${tex`\tau^{-h}`}.</li>
+					<li><b>Pulses that supply the missing force.</b> Joining the core to the outside flow leaves a momentum imbalance in a surrounding annulus that becomes unbounded as ${tex`t\uparrow 1`}, so it cannot be paid for by a smooth force. Instead the flow carries ring-shaped oscillatory pulses, each seeded by an exponentially small force and amplified by the background shear, whose averaged quadratic momentum fluxes cancel the singular part of the imbalance. Their wavelength is sheared shorter until viscosity damps them; successive families sit at ever finer scales. Corrections to every order remove what is left.</li>
 					<li><b>A smooth outside and a cutoff.</b> Beyond the annulus the flow is a purely rotating "heat exterior" that solves the equations exactly, with smooth limits at fixed radius, so the whole flow can be cut off smoothly in space. Compact support then gives the torus case (D) for free.</li>
 				</ul>
 				<p>Córdoba and Martínez-Zoroa's program, which Buckmaster and Alpöge extended, also stacks amplified high-frequency layers, but as Tao summarised it, "the low frequency components are used to exponentially amplify the high frequency components, allowing them to take over the dynamics at just the right time before blowup for the next iteration to proceed." In OpenAI's construction the amplified pulses instead feed a mean force back onto a single collapsing vortex. Scientific American's summary, after talking to experts reading the paper: "OpenAI's proof builds its unnatural force in a totally distinct way."</p>
-				<p>The <b>Euler companion</b> paper goes further in one respect: it uses no force at all. From smooth, compactly supported initial data on ℝ³ it constructs a solution with lim sup ‖∇u‖<sub>∞</sub> = ∞ and a divergent BKM integral at a finite time. It is not a prize problem, but unforced blowup from smooth data in the whole space had been open; OpenAI says this was the "easier" problem its agents solved first, with nearly 100 agents in about 50 hours.</p>
+				<p>The <b>Euler companion</b> paper goes further in one respect: it uses no force at all. From smooth, compactly supported initial data on ${tex`\R^3`} it constructs a solution with ${tex`\limsup \|\nabla u\|_\infty = \infty`} and a divergent BKM integral at a finite time. It is not a prize problem, but unforced blowup from smooth data in the whole space had been open; OpenAI says this was the "easier" problem its agents solved first, with nearly 100 agents in about 50 hours.</p>
 				<h3 style="font:600 20px var(--serif);color:#ececf4;margin:26px 0 8px">What the Lean certificate covers</h3>
 				<p>The ${a(URL.repo, 'repository')} formalises both papers in Lean 4 with Mathlib, in roughly 2,650 files. Its top-level targets are "Comparator challenges": reference statements of alternatives (C) and (D) adapted from Google DeepMind's ${a(URL.formal, 'Formal Conjectures')} formalisation of Fefferman's text, which the ${a(URL.comparator, 'Comparator')} tool checks the proof against. The (C) target reads:</p>
-				<div class="eq" style="font:13px/1.55 var(--mono);color:#d8d8e2;white-space:pre;max-width:860px">theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu > 0) :
+				<div class="lean-code">theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu > 0) :
     ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),
     InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧
     ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p)</div>
@@ -231,7 +235,7 @@ app.innerHTML = `
 				<div id="fig-audit"></div>
 				<ul>
 					<li><b>One more derivative in Lean.</b> In Lemma 8.6 the paper bounds the inverse of a transport operator on a 2D torus using four extra derivatives; the cited Lean results consistently use five. "The Lean code produced by OpenAI often has stronger conditions on bounds on the derivatives of various functions than the corresponding results in the NL paper."</li>
-					<li><b>A different bound by a different argument.</b> In the uniqueness lemma 10.5, the paper's pressure-flux estimate (10.19) and the closest Lean declaration differ in form, in the inequalities used and in whether they hold for almost every t or every t.</li>
+					<li><b>A different bound by a different argument.</b> In the uniqueness lemma 10.5, the paper's pressure-flux estimate (10.19) and the closest Lean declaration differ in form, in the inequalities used and in whether they hold for almost every ${tex`t`} or every ${tex`t`}.</li>
 					<li><b>Possibly more.</b> They stress the two examples are not claimed to be the only ones, and for the Euler companion they predict that "the likelihood of substantial mistranslations is very high", without having checked it in the same detail.</li>
 				</ul>
 				<p>Just as important is what the audit does not say. Its disclaimer: "We do not make claims about the correctness of OpenAI's NL proof, we only make statements about mistranslations into Lean." Nothing in it questions the formal top-level theorem; its point is that the green check mark belongs to the Lean proof, and that "the NL proof by OpenAI and other autoformalised Lean proofs should not prima facie be trusted without the same peer review process and scrutiny that other proofs are subjected to." The authors go further, arguing via Hilbert's tenth problem that deciding whether an ambiguous text can be faithfully formalised is, in general, harder than the halting problem.</p>
@@ -245,8 +249,8 @@ app.innerHTML = `
 					<div class="panel" style="--c: var(--accent)">
 						<h3>Claimed, machine-checked, not yet refereed</h3>
 						<ul>
-							<li>Navier–Stokes breakdown with a smooth force, alternatives (C) and (D), every ν &gt; 0 (OpenAI)</li>
-							<li>Unforced Euler blowup on ℝ³ from smooth, compactly supported data (OpenAI)</li>
+							<li>Navier–Stokes breakdown with a smooth force, alternatives (C) and (D), every ${tex`\nu > 0`} (OpenAI)</li>
+							<li>Unforced Euler blowup on ${tex`\R^3`} from smooth, compactly supported data (OpenAI)</li>
 							<li>Euler, 2D Boussinesq and IPM blowup with smooth forcing (Buckmaster, Alpöge; IPM with Coiculescu)</li>
 						</ul>
 					</div>

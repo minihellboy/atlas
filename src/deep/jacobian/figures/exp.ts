@@ -1,6 +1,7 @@
 import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { C, label, num, paintWarp, serif, stage, type Grid } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 440;
 const X0 = -1.2, X1 = 0.8; // the strip's width in x
@@ -25,7 +26,7 @@ export function expFigure(host: HTMLElement): void {
 		host,
 		'Figure 1',
 		'Locally invertible everywhere, globally not: the exponential map',
-		'Left: a strip of the plane, cut into cells; right: its image under (x, y) ↦ (eˣ cos y, eˣ sin y), the complex exponential z ↦ e<sup>z</sup>. The Jacobian determinant is e<sup>2x</sup>, never zero, so every small enough cell is mapped one-to-one: the inverse function theorem holds at every point. But as soon as the strip is taller than 2π its image wraps around the origin and overlaps itself (cells from the second turn are drawn in amber), and the two white points, a height 2π apart, land on the same spot. The exponential is not a polynomial. The Jacobian conjecture asked whether polynomials can do this.',
+		`Left: a strip of the plane, cut into cells; right: its image under ${tex`(x, y) \mapsto (e^x \cos y, e^x \sin y)`}, the complex exponential ${tex`z \mapsto e^z`}. The Jacobian determinant is ${tex`e^{2x}`}, never zero, so every small enough cell is mapped one-to-one: the inverse function theorem holds at every point. But as soon as the strip is taller than ${tex`2\pi`} its image wraps around the origin and overlaps itself (cells from the second turn are drawn in amber), and the two white points, a height ${tex`2\pi`} apart, land on the same spot. The exponential is not a polynomial. The Jacobian conjecture asked whether polynomials can do this.`,
 	);
 	const { svg, canvas } = stage(fig.body, W, H);
 	const dom = canvas(DOM.x, DOM.y, (X1 - X0) * S, DOM.h, Math.round((X1 - X0) * S * 2));

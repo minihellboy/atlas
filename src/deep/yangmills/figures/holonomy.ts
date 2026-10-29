@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { axisAngle, nearIdentity, qconj, qmul, qslerp, rng, type Q } from '../math';
 
 const HEIGHT = 440;
@@ -42,7 +43,7 @@ export function holonomyFigure(host: HTMLElement): void {
 		host,
 		'Figure 1',
 		'A gauge field is a rule for carrying a frame: curvature is what fails to close',
-		'Four links around one square of the lattice, each a unit quaternion. Walking along a link rotates the internal frame (red, green, blue: the directions i, j, k) by that link\'s quaternion; walking a link backwards applies its inverse. Back at the start, the frame is rotated by the plaquette U<sub>p</sub> = U₁U₂U₃⁻¹U₄⁻¹ relative to the ghost it started as. That leftover rotation is the holonomy, the lattice\'s version of curvature, and the Wilson action charges 1 − Re U<sub>p</sub> for it. A gauge transformation at the start corner rotates the answer (U<sub>p</sub> → gU<sub>p</sub>g⁻¹), keeping its angle; one at any other corner cancels out entirely. Drag to turn the view.',
+		`Four links around one square of the lattice, each a unit quaternion. Walking along a link rotates the internal frame (red, green, blue: the directions ${tex`\mathbf{i}, \mathbf{j}, \mathbf{k}`}) by that link's quaternion; walking a link backwards applies its inverse. Back at the start, the frame is rotated by the plaquette ${tex`U_p = U_1 U_2 U_3^{-1} U_4^{-1}`} relative to the ghost it started as. That leftover rotation is the holonomy, the lattice's version of curvature, and the Wilson action charges ${tex`1 - \operatorname{Re} U_p`} for it. A gauge transformation at the start corner rotates the answer (${tex`U_p \to g U_p g^{-1}`}), keeping its angle; one at any other corner cancels out entirely. Drag to turn the view.`,
 	);
 	const body = fig.body;
 	body.classList.add('ym-3d');

@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer } from '../../figure';
 import { PAPER } from '../math';
 import { axes, C, label, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 470;
 const A = { x0: 62, x1: 500, y0: 50, y1: 360 }; // log₁₀(pairs/n) against log₁₀ n
@@ -17,8 +18,8 @@ export function exponentFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
 		'Figure 6',
-		'How small is ε? Where the new construction overtakes the grid',
-		'Left: unit pairs per point, log₁₀(pairs / n), for point sets of size n up to 10<sup>60</sup>. The ceiling is the Spencer–Szemerédi–Trotter bound n<sup>4/3</sup> (constants set to 1). Erdős\'s grid gives n<sup>1 + c/ln ln n</sup>; the constant c is not tracked here and is set to 1 for illustration (slider). The new construction gives n<sup>1+ε</sup>; with the paper\'s ε = 6.24·10⁻³⁸ its curve is indistinguishable from 0 on any drawable scale, so the toggle swaps in an exaggerated ε = 0.05, clearly labelled. Right: the excess exponent itself, on log scales against log₁₀ ln ln n. The grid\'s c/ln ln n becomes a line of slope −1 that falls below every constant ε eventually. For the paper\'s ε the crossing is at ln ln n ≈ 1.6·10³⁷, that is n ≈ 10^(10^(7·10³⁶)). Sawin\'s reported improvement to about 1.014 (secondary sources) would move it to ln ln n ≈ 71.',
+		`How small is ${tex`\eps`}? Where the new construction overtakes the grid`,
+		`Left: unit pairs per point, ${tex`\log_{10}(\text{pairs}/n)`}, for point sets of size ${tex`n`} up to ${tex`10^{60}`}. The ceiling is the Spencer–Szemerédi–Trotter bound ${tex`n^{4/3}`} (constants set to 1). Erdős's grid gives ${tex`n^{1 + c/\ln\ln n}`}; the constant ${tex`c`} is not tracked here and is set to 1 for illustration (slider). The new construction gives ${tex`n^{1+\eps}`}; with the paper's ${tex`\eps = 6.24\cdot 10^{-38}`} its curve is indistinguishable from 0 on any drawable scale, so the toggle swaps in an exaggerated ${tex`\eps = 0.05`}, clearly labelled. Right: the excess exponent itself, on log scales against ${tex`\log_{10}\ln\ln n`}. The grid's ${tex`c/\ln\ln n`} becomes a line of slope ${tex`-1`} that falls below every constant ${tex`\eps`} eventually. For the paper's ${tex`\eps`} the crossing is at ${tex`\ln\ln n \approx 1.6\cdot 10^{37}`}, that is ${tex`n \approx 10^{10^{7\cdot 10^{36}}}`}. Sawin's reported improvement to about 1.014 (secondary sources) would move it to ${tex`\ln\ln n \approx 71`}.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	let c = 1, exaggerate = false, xb = 37.2;

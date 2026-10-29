@@ -1,6 +1,6 @@
 /* Page-specific styles for the ETH deep dive */
 
-/* Display equations */
+/* Framed display equations: KaTeX blocks and one-line statements */
 .eq {
   max-width: 740px;
   margin: 16px 0;
@@ -9,8 +9,10 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   color: #ecdcb2;
-  font: 15px/1.75 var(--mono);
-  overflow-x: auto;
+}
+
+.eq .tex-block {
+  margin: 4px 0;
 }
 
 .eq small {
@@ -19,6 +21,20 @@
   font: 11px var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.eq small .katex {
+  text-transform: none;
+}
+
+.eq small:not(:first-child) {
+  margin-top: 10px;
+}
+
+.eq .eq-line {
+  margin: 4px 0;
+  color: #d8d8e2;
+  font: 16px/1.6 var(--serif);
 }
 
 blockquote.q {
@@ -126,4 +142,25 @@ ol.lean-notes li > span:first-child {
 /* Figures without controls: no empty bar */
 .fig .controls:empty {
   display: none;
+}
+
+/* Narrow screens: let the bounds wrap at their top-level operators */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 760px) {
+  .history td.bound {
+    white-space: normal;
+  }
+
+  .history td.bound .katex {
+    font-size: 1em;
+  }
+
+  .table-scroll .history td,
+  .table-scroll .history th {
+    padding: 8px 8px;
+  }
 }

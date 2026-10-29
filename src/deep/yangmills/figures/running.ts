@@ -1,5 +1,6 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { figure, readout, slider, spacer } from '../../figure';
+import { tex } from '../../../tex';
 import { alphaOneLoop, b0, b1, latticeSpacing } from '../math';
 import { curvePath, legend, plotFrame } from './draw';
 
@@ -20,7 +21,7 @@ export function runningFigure(host: HTMLElement): void {
 		host,
 		'Figure 5',
 		'Asymptotic freedom, and what it does to the lattice',
-		`Left: one-loop running, μ dα/dμ = −(β₀/2π) α² with β₀ = (11N − 2n<sub>f</sub>)/3, for SU(N) with n<sub>f</sub> quark flavours. Every curve is pinned at α = 0.118 at μ = 91.19 GeV, the measured strong coupling at the Z mass, so that shapes can be compared; only N = 3 is the real strong force, and real quark thresholds and higher loops are ignored. Gluons (the 11N) screen the coupling into weakness at high energy, quarks (the −2n<sub>f</sub>) push the other way, and above n<sub>f</sub> = 11N/2 freedom is lost. Right: the same mechanism on the lattice. To hold physics fixed while the spacing a shrinks, the bare coupling must fall as asymptotic freedom dictates, so β = 4/g² → ∞ in the continuum limit: two-loop asymptotic scaling for pure SU(2), aΛ = (b₀g²)<sup>−b₁/2b₀²</sup> e<sup>−1/(2b₀g²)</sup>.`,
+		`Left: one-loop running, ${tex`\mu\, d\alpha/d\mu = -(\beta_0/2\pi)\, \alpha^2`} with ${tex`\beta_0 = (11N - 2n_f)/3`}, for ${tex`\mathrm{SU}(N)`} with ${tex`n_f`} quark flavours. Every curve is pinned at ${tex`\alpha = 0.118`} at ${tex`\mu = 91.19`} GeV, the measured strong coupling at the Z mass, so that shapes can be compared; only ${tex`N = 3`} is the real strong force, and real quark thresholds and higher loops are ignored. Gluons (the ${tex`11N`}) screen the coupling into weakness at high energy, quarks (the ${tex`-2n_f`}) push the other way, and above ${tex`n_f = 11N/2`} freedom is lost. Right: the same mechanism on the lattice. To hold physics fixed while the spacing ${tex`a`} shrinks, the bare coupling must fall as asymptotic freedom dictates, so ${tex`\beta = 4/g^2 \to \infty`} in the continuum limit: two-loop asymptotic scaling for pure ${tex`\mathrm{SU}(2)`}, ${tex`a\Lambda = (b_0 g^2)^{-b_1/2b_0^2}\, e^{-1/(2 b_0 g^2)}`}.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 

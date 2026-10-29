@@ -1,6 +1,7 @@
 import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { C, label, num, paintWarp, serif, shoelace, stage, warpCell, type Grid } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 440;
 const DOM = { x: 24, y: 58, s: 330 }; // domain [−1, 1]²
@@ -56,7 +57,7 @@ export function kellerFigure(host: HTMLElement): void {
 		host,
 		'Figure 2',
 		'A Keller map of the plane: every cell keeps its area',
-		'The square [−1, 1]² cut into 144 cells (left) and its image (right) under K = R<sub>θ</sub> ∘ S₂ ∘ S₁, two polynomial shears followed by a rotation. The grid is badly distorted, yet the Jacobian determinant is 1 at every point, so every cell keeps its area: the outlined one is measured by the shoelace formula on 256 boundary points. This K is invertible, and its inverse is again a polynomial map: undo the factors in reverse order. Move the pointer over either panel to see a point and its partner. In the plane, maps built like this are the only polynomial automorphisms there are (Jung, van der Kulk); whether every polynomial map of the plane with constant non-zero Jacobian determinant is invertible is still unknown.',
+		`The square ${tex`[-1, 1]^2`} cut into 144 cells (left) and its image (right) under ${tex`K = R_\theta \circ S_2 \circ S_1`}, two polynomial shears followed by a rotation. The grid is badly distorted, yet the Jacobian determinant is 1 at every point, so every cell keeps its area: the outlined one is measured by the shoelace formula on 256 boundary points. This ${tex`K`} is invertible, and its inverse is again a polynomial map: undo the factors in reverse order. Move the pointer over either panel to see a point and its partner. In the plane, maps built like this are the only polynomial automorphisms there are (Jung, van der Kulk); whether every polynomial map of the plane with constant non-zero Jacobian determinant is invertible is still unknown.`,
 	);
 	const { svg, canvas } = stage(fig.body, W, H);
 	const dctx = canvas(DOM.x, DOM.y, DOM.s, DOM.s, DOM.s * 2).getContext('2d')!;

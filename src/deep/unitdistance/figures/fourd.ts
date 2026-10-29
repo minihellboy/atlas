@@ -4,6 +4,7 @@ import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { embed, expi, qmul, windowPoints, zmul, type Z4 } from '../math';
 import { C, choice } from './common';
+import { tex } from '../../../tex';
 
 const HEIGHT = 470;
 const RHO = Math.SQRT2; // the Clifford torus |z₁| = |z₂| = 1 lies on the 3-sphere of radius √2
@@ -53,8 +54,8 @@ export function fourDFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
 		'Figure 3',
-		'One number, two embeddings, one rotation of ℝ⁴',
-		'K = ℚ(ζ₈) has two complex embeddings σ₁, σ₂, so it sits in ℂ² = ℝ⁴, which we read as the quaternions ℍ via (z₁, z₂) ↦ z₁ + z₂j. A number u with |σ₁(u)| = |σ₂(u)| = 1 multiplies the first coordinate by e<sup>iθ₁</sup> and the second by e<sup>iθ₂</sup>: a double rotation. As a quaternion map it is v ↦ q<sub>L</sub> v q<sub>R</sub> with q<sub>L</sub> = e<sup>i(θ₁+θ₂)/2</sup>, q<sub>R</sub> = e<sup>i(θ₁−θ₂)/2</sup>. <b>Torus view</b>: the points σ(u) of unit-modulus numbers all lie on the Clifford torus |z₁| = |z₂| = 1, shown by stereographic projection; the white bead runs through the powers u, u², u³, ... (a dot at each). <b>Lattice view</b>: the points of O<sub>K</sub> = ℤ[ζ₈] in a window, in 4D perspective (colour = the fourth coordinate), turned by u<sup>t</sup> for t from 0 to 1. Each point keeps both |z₁| and |z₂|. Only a root of unity maps the lattice to itself; for the others the readout counts, exactly, which points land on lattice points. Drag to turn.',
+		`One number, two embeddings, one rotation of ${tex`\R^4`}`,
+		`${tex`K = \Q(\zeta_8)`} has two complex embeddings ${tex`\sigma_1, \sigma_2`}, so it sits in ${tex`\C^2 = \R^4`}, which we read as the quaternions ${tex`\H`} via ${tex`(z_1, z_2) \mapsto z_1 + z_2 j`}. A number ${tex`u`} with ${tex`|\sigma_1(u)| = |\sigma_2(u)| = 1`} multiplies the first coordinate by ${tex`e^{i\theta_1}`} and the second by ${tex`e^{i\theta_2}`}: a double rotation. As a quaternion map it is ${tex`v \mapsto q_L\, v\, q_R`} with ${tex`q_L = e^{i(\theta_1+\theta_2)/2}`}, ${tex`q_R = e^{i(\theta_1-\theta_2)/2}`}. <b>Torus view</b>: the points ${tex`\sigma(u)`} of unit-modulus numbers all lie on the Clifford torus ${tex`|z_1| = |z_2| = 1`}, shown by stereographic projection; the white bead runs through the powers ${tex`u, u^2, u^3, \dots`} (a dot at each). <b>Lattice view</b>: the points of ${tex`\mathcal{O}_K = \Z[\zeta_8]`} in a window, in 4D perspective (colour = the fourth coordinate), turned by ${tex`u^t`} for ${tex`t`} from 0 to 1. Each point keeps both ${tex`|z_1|`} and ${tex`|z_2|`}. Only a root of unity maps the lattice to itself; for the others the readout counts, exactly, which points land on lattice points. Drag to turn.`,
 	);
 	const body = fig.body;
 	body.classList.add('ud-3d');

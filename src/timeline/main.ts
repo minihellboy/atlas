@@ -2,6 +2,7 @@ import { deepFor, deeps, entryDemos, findEntry, results, thumbs } from '../conte
 import { mountNav } from '../nav';
 import { runThumbs, type Running } from '../overview/runner';
 import { entries, kindLabel, originLabel, type Area, type Entry, type Ladder, type Origin } from './entries';
+import { gluePunctuation, texify } from '../tex';
 import './timeline.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -121,11 +122,11 @@ function renderEntry(e: Entry): HTMLElement {
 				${deep?.thread ? threadHtml(e, deep.thread, deep.entries) : ''}
 				<div class="tags"><span class="kind">${e.aside ? 'aside' : kindLabel[e.kind]}</span><span>${e.area}</span><span class="origin">${originLabel[e.origin]}</span></div>
 				<h3>${e.title}</h3>
-				<p class="statement">${e.statement}</p>
-				<p class="story">${e.story}</p>
+				<p class="statement">${texify(e.statement)}</p>
+				<p class="story">${texify(e.story)}</p>
 				<p class="who">${e.who}</p>
 				<div class="ladder">${ladder}</div>
-				${e.caveat ? `<p class="caveat">${e.caveat}</p>` : ''}
+				${e.caveat ? `<p class="caveat">${texify(e.caveat)}</p>` : ''}
 				<div class="links">
 					${deep ? `<a class="open" href="${BASE}deep/${deep.name}/">Deep dive →</a>` : ''}
 					${demos.map((d) => `<a class="open" href="${BASE}lab/#${d.name}">Open demo: ${d.title} →</a>`).join('')}
@@ -142,6 +143,7 @@ function renderEntry(e: Entry): HTMLElement {
 			console.error(`thumbnail ${e.thumb} failed`, error);
 		}
 	}
+	gluePunctuation(article);
 	return article;
 }
 

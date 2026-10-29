@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { figure, readout, slider, spacer } from '../../figure';
 import { iterLog } from '../math';
 import { axes, C, label, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 400;
 const A = { x0: 70, x1: 520, y0: 50, y1: 300 };
@@ -19,7 +20,7 @@ export function iterationFigure(host: HTMLElement): void {
 		host,
 		'Figure 7',
 		'The bookkeeping that turns "slowly growing" into "constant"',
-		'The shape of the Song–Zhang argument, with every universal constant set to 1 (the paper does not compute them). Left: a measure with curvature at least a gets Poincaré bound Γ<sub>r</sub>²·ℓ<sub>r</sub>(1/a)² after r refinements, where ℓ<sub>0</sub>(x) = x, ℓ<sub>r+1</sub>(x) = log(e + ℓ<sub>r</sub>(x)) and the cost of depth is Γ<sub>r</sub>² ≈ (r+1)<sup>1/3</sup>. The logarithms quickly reach the fixed point ϱ ≈ 1.42 of ϱ = log(e + ϱ), so the best depth is about log*(1/a) and the bound grows only like (log*)<sup>1/3</sup>. Right: repeating the whole refinement multiplies the constant by a fixed C* each round, which would grow without bound; giving round i the loss budget α<sub>i</sub> = 2<sup>−i</sup>/16 makes the total product converge.',
+		`The shape of the Song–Zhang argument, with every universal constant set to 1 (the paper does not compute them). Left: a measure with curvature at least ${tex`a`} gets Poincaré bound ${tex`\Gamma_r^2\cdot\ell_r(1/a)^2`} after ${tex`r`} refinements, where ${tex`\ell_0(x) = x`}, ${tex`\ell_{r+1}(x) = \log(e + \ell_r(x))`} and the cost of depth is ${tex`\Gamma_r^2 \approx (r+1)^{1/3}`}. The logarithms quickly reach the fixed point ${tex`\varrho \approx 1.42`} of ${tex`\varrho = \log(e + \varrho)`}, so the best depth is about ${tex`\log^*(1/a)`} and the bound grows only like ${tex`(\log^*)^{1/3}`}. Right: repeating the whole refinement multiplies the constant by a fixed ${tex`C^*`} each round, which would grow without bound; giving round ${tex`i`} the loss budget ${tex`\alpha_i = 2^{-i}/16`} makes the total product converge.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const ga = el('g', {}, svg), gb = el('g', {}, svg);

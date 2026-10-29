@@ -1,5 +1,6 @@
 import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { dot, TARGETS, v, type V3 } from '../math';
 import { C, end, label, mid } from './common';
 
@@ -31,7 +32,7 @@ export function scheduleFigure(host: HTMLElement): void {
 		host,
 		'Figure 5',
 		'Every listed element dies; the curve through them does not',
-		'A toy, for linear elements only. A combination x = c₀a₀ + c₁a₁ + c₂a₂ is again a weighted shift, with weight ⟨c, v<sub>n</sub>⟩ at step n, so x<sup>k</sup> = 0 exactly when every k consecutive weights include a zero (Figure 4). Here the elements are put in a list, and step n is given to list entry s, where 2<sup>s</sup> is the largest power of 2 dividing n: v<sub>n</sub> is chosen orthogonal to that entry. Entry s then gets a zero every 2<sup>s+1</sup> steps and is nilpotent of index at most 2<sup>s+1</sup>; entry 0 is a₀, so a₀² = 0. Over a countable field all of F³ can be put in such a list. But f = a₀ + t a₁ + t² a₂ with t a variable has weight p<sub>n</sub>(t), a nonzero polynomial at every step (bottom row): f is not nilpotent, although each value f(t) with t in F is somewhere in the list. Dark cells are exact zeros, computed in integers. The real construction must also kill every product of a₀, a₁, a₂ and every sum of them; that is the hard part of the paper (its Sections 3–5).',
+		`A toy, for linear elements only. A combination ${tex`x = c_0 a_0 + c_1 a_1 + c_2 a_2`} is again a weighted shift, with weight ${tex`\langle c, v_n\rangle`} at step ${tex`n`}, so ${tex`x^k = 0`} exactly when every ${tex`k`} consecutive weights include a zero (Figure 4). Here the elements are put in a list, and step ${tex`n`} is given to list entry ${tex`s`}, where ${tex`2^s`} is the largest power of 2 dividing ${tex`n`}: ${tex`v_n`} is chosen orthogonal to that entry. Entry ${tex`s`} then gets a zero every ${tex`2^{s+1}`} steps and is nilpotent of index at most ${tex`2^{s+1}`}; entry 0 is ${tex`a_0`}, so ${tex`a_0^2 = 0`}. Over a countable field all of ${tex`F^3`} can be put in such a list. But ${tex`f = a_0 + t\,a_1 + t^2 a_2`} with ${tex`t`} a variable has weight ${tex`p_n(t)`}, a nonzero polynomial at every step (bottom row): ${tex`f`} is not nilpotent, although each value ${tex`f(t)`} with ${tex`t`} in ${tex`F`} is somewhere in the list. Dark cells are exact zeros, computed in integers. The real construction must also kill every product of ${tex`a_0, a_1, a_2`} and every sum of them; that is the hard part of the paper (its Sections 3–5).`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const stat = el('g', {}, svg), dyn = el('g', {}, svg);

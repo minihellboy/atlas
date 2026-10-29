@@ -35,7 +35,9 @@ Interactive three.js playground for quaternions and some of the mathematics arou
 
   Each is `deep/<name>/index.html` (picked up by `vite.config.ts` automatically) plus
   `src/deep/<name>/`; shared styles, figure helpers (`figure.ts`) and page scaffolding (`page.ts`) are in
-  `src/deep/`. Register a new page in `src/deeps.ts` (title, question, its timeline entries,
+  `src/deep/`. Math is typeset with KaTeX through `src/tex.ts`: `tex`…`` inline and `texBlock`…`` display in
+  page templates (raw source, no backslash escaping), `texify()` for `$…$` in timeline entry strings.
+  Register a new page in `src/deeps.ts` (title, question, its timeline entries,
   thumbnail); the nav, overview, `/deep/`, timeline links and each page's related footer follow.
 
 `src/content.ts` ties the three views together: thumbnails by name, entry ↔ demo ↔ deep dive

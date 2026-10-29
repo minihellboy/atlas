@@ -1,4 +1,5 @@
 import { el, text } from '../../../overview/thumbs/svg';
+import { tex } from '../../../tex';
 import { figure, whenVisible } from '../../figure';
 
 const W = 1100, H = 520;
@@ -54,7 +55,7 @@ export function mapFigure(host: HTMLElement): void {
 		host,
 		'Figure 3',
 		'Where the speedup flows',
-		'An arrow u → v means u reduces to v: a fast algorithm for v gives one for u. Light travels against the arrows, from the new algorithm outwards. Grey arrows point the other way: those problems inherit no speedup, only lose their hardness evidence. Hover a box for details.',
+		`An arrow ${tex`u \to v`} means ${tex`u`} reduces to ${tex`v`}: a fast algorithm for ${tex`v`} gives one for ${tex`u`}. Light travels against the arrows, from the new algorithm outwards. Grey arrows point the other way: those problems inherit no speedup, only lose their hardness evidence. Hover a box for details.`,
 	);
 	fig.controls.remove();
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);

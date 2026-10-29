@@ -1,5 +1,6 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { Lattice, plaq4DStrong, plaq4DWeak, Series } from '../math';
 import { curvePath, errPoint, legend, plaqColor, plotFrame } from './draw';
 
@@ -22,7 +23,7 @@ export function fourDFigure(host: HTMLElement): void {
 		host,
 		'Figure 6',
 		'Four dimensions: from strong to weak coupling',
-		`A periodic L<sup>4</sup> lattice (4 × 4 × 4 × 4 = 1,024 links, or 6<sup>4</sup> = 5,184), one heat-bath and two overrelaxation sweeps per step, ${THERM} steps to equilibrate and ${MEAS} to measure at each β. Left: the 16 (or 36) xy-slices of the lattice, coloured by Re U<sub>p</sub> in the xy-plane. Right: the measured plaquette, the strong-coupling asymptote β/4 and the weak-coupling asymptote 1 − 3/(4β), which counts nine transverse gluon modes per site sharing six plaquettes (equipartition). The bend between them near β ≈ 2.2 is a smooth crossover, not a phase transition: SU(2) with the Wilson action has none at zero temperature. Run the sweep up from a random start and down from an ordered one: the two agree, there is no hysteresis. Below, the slope d⟨P⟩/dβ from finite differences peaks at the crossover.`,
+		`A periodic ${tex`L^4`} lattice (${tex`4 \times 4 \times 4 \times 4`} = 1,024 links, or ${tex`6^4`} = 5,184), one heat-bath and two overrelaxation sweeps per step, ${THERM} steps to equilibrate and ${MEAS} to measure at each ${tex`\beta`}. Left: the 16 (or 36) ${tex`xy`}-slices of the lattice, coloured by ${tex`\operatorname{Re} U_p`} in the ${tex`xy`}-plane. Right: the measured plaquette, the strong-coupling asymptote ${tex`\beta/4`} and the weak-coupling asymptote ${tex`1 - 3/(4\beta)`}, which counts nine transverse gluon modes per site sharing six plaquettes (equipartition). The bend between them near ${tex`\beta \approx 2.2`} is a smooth crossover, not a phase transition: ${tex`\mathrm{SU}(2)`} with the Wilson action has none at zero temperature. Run the sweep up from a random start and down from an ordered one: the two agree, there is no hysteresis. Below, the slope ${tex`d\langle P\rangle/d\beta`} from finite differences peaks at the crossover.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 

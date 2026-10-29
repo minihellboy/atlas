@@ -1,5 +1,6 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer } from '../../figure';
+import { tex } from '../../../tex';
 import { splitSvg } from './split';
 import { bkmExact, bkmNumeric } from '../math';
 
@@ -9,8 +10,8 @@ export function bkmFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
 		'Figure 5',
-		'Beale–Kato–Majda: blowup happens exactly when ∫‖ω‖<sub>∞</sub> dt diverges',
-		'Suppose the peak vorticity grows like ‖ω(t)‖<sub>∞</sub> = (T − t)<sup>−α</sup>. First panel: that growth, on log axes. Second panel: the running integral ∫<sub>0</sub><sup>t</sup>‖ω‖<sub>∞</sub> ds, computed by Simpson\'s rule in the variable −log(T − s) (dots, one per decade) and by the closed form (line). For α &lt; 1 the integral converges even though ‖ω‖<sub>∞</sub> → ∞, so by the theorem this rate cannot occur at a real singularity. At α = 1 the integral grows like log(1/(T − t)), and at the 10⁻¹² mark it is only about 28: the divergence that defines blowup can be slow. The presets mark rates from this page.',
+		`Beale–Kato–Majda: blowup happens exactly when ${tex`\int \|\omega\|_\infty\,dt`} diverges`,
+		`Suppose the peak vorticity grows like ${tex`\|\omega(t)\|_\infty = (T-t)^{-\alpha}`}. First panel: that growth, on log axes. Second panel: the running integral ${tex`\int_0^t \|\omega\|_\infty\,ds`}, computed by Simpson's rule in the variable ${tex`-\log(T-s)`} (dots, one per decade) and by the closed form (line). For ${tex`\alpha < 1`} the integral converges even though ${tex`\|\omega\|_\infty\to\infty`}, so by the theorem this rate cannot occur at a real singularity. At ${tex`\alpha = 1`} the integral grows like ${tex`\log\big(1/(T-t)\big)`}, and at the ${tex`10^{-12}`} mark it is only about 28: the divergence that defines blowup can be slow. The presets mark rates from this page.`,
 	);
 	const S = splitSvg(fig.body, H, [[0, 565], [575, 525]]);
 	const P = [

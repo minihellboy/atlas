@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { eig2, insideConvex, localizeStep, regularPolygon, rng, tilt, type Localizer } from '../math';
 import { axes, C, label, serif, stage } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 450;
 const N = 96, R = 1;
@@ -22,7 +23,7 @@ export function localizeFigure(host: HTMLElement): void {
 		host,
 		'Figure 6',
 		'Stochastic localization: tilting a measure until it collapses to a point',
-		'Eldan\'s process, simulated on a 96 × 96 grid. At time t the density is p(x)·exp(⟨c<sub>t</sub>, x⟩ − t|x|²/2), normalised, where c<sub>t</sub> moves by Brownian increments plus the current barycentre a<sub>t</sub>. The ellipse is twice the standard deviation of the current measure and the white trail is a<sub>t</sub>. Top right: the largest eigenvalue of its covariance A<sub>t</sub>; after a while it follows 1/t (dashed), the Gaussian scale. Bottom right: the mass μ<sub>t</sub>(E) of the half E left of the dashed line. It is a martingale: its average over runs stays μ(E) = ½ (thin grey lines are earlier runs). Proofs about KLS control how fast A<sub>t</sub> can grow before the factor e<sup>−t|x|²/2</sup> makes the measure uniformly log-concave.',
+		`Eldan's process, simulated on a 96 × 96 grid. At time ${tex`t`} the density is ${tex`p(x)\cdot\exp(\langle c_t, x\rangle - t|x|^2/2)`}, normalised, where ${tex`c_t`} moves by Brownian increments plus the current barycentre ${tex`a_t`}. The ellipse is twice the standard deviation of the current measure and the white trail is ${tex`a_t`}. Top right: the largest eigenvalue of its covariance ${tex`A_t`}; after a while it follows ${tex`1/t`} (dashed), the Gaussian scale. Bottom right: the mass ${tex`\mu_t(E)`} of the half ${tex`E`} left of the dashed line. It is a martingale: its average over runs stays ${tex`\mu(E) = \tfrac12`} (thin grey lines are earlier runs). Proofs about KLS control how fast ${tex`A_t`} can grow before the factor ${tex`e^{-t|x|^2/2}`} makes the measure uniformly log-concave.`,
 	);
 	const { svg, canvas } = stage(fig.body, W, H);
 	const cv = canvas(PX.x, PX.y, PX.s, PX.s, N, N);

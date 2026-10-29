@@ -1,5 +1,6 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { Lattice, plaq2D, Series, sigma2D } from '../math';
 import { curvePath, errPoint, legend, plaqColor, plotFrame } from './draw';
 
@@ -68,7 +69,7 @@ export function wilsonFigure(host: HTMLElement): void {
 		host,
 		'Figure 4',
 		'Wilson loops obey an area law',
-		`A ${L} × ${L} lattice, heat bath plus overrelaxation. After each sweep every R × T rectangle with R, T ≤ ${RMAX} is measured at all ${L * L} positions in both orientations (½ Tr of the product of 2(R + T) links). Middle: −ln W against the enclosed area RT. Loops of the same area but different shapes (2 × 6 and 3 × 4) land on the same point: −ln W depends on area, not perimeter. The yellow line is the exact two-dimensional result W = u<sup>RT</sup> with u = I₂(β)/I₁(β). Large loops drop below the statistical noise (hollow points, W within 2σ of zero) long before they could deviate. Right: the Creutz ratio χ(R, R) cancels perimeter and corner terms and measures the string tension σ directly. Click a point to show its loop on the lattice.`,
+		`A ${tex`${L} \times ${L}`} lattice, heat bath plus overrelaxation. After each sweep every ${tex`R \times T`} rectangle with ${tex`R, T \le ${RMAX}`} is measured at all ${L * L} positions in both orientations (${tex`\tfrac12 \operatorname{Tr}`} of the product of ${tex`2(R + T)`} links). Middle: ${tex`-\ln W`} against the enclosed area ${tex`RT`}. Loops of the same area but different shapes (${tex`2 \times 6`} and ${tex`3 \times 4`}) land on the same point: ${tex`-\ln W`} depends on area, not perimeter. The yellow line is the exact two-dimensional result ${tex`W = u^{RT}`} with ${tex`u = I_2(\beta)/I_1(\beta)`}. Large loops drop below the statistical noise (hollow points, ${tex`W`} within ${tex`2\sigma`} of zero) long before they could deviate. Right: the Creutz ratio ${tex`\chi(R, R)`} cancels perimeter and corner terms and measures the string tension ${tex`\sigma`} directly. Click a point to show its loop on the lattice.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const lat = new Lattice(2, L, (Math.random() * 2 ** 31) | 0);

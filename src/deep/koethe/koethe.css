@@ -1,5 +1,6 @@
 /* Page styles for the Köthe deep dive (on top of ../deep.css) */
 
+/* Statement and identity cards: prose with inline KaTeX, or labelled display blocks */
 .koe-eq {
   max-width: 740px;
   margin: 14px 0;
@@ -8,8 +9,8 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   color: #e8dcb8;
-  font: 14px/1.75 var(--mono);
-  overflow-x: auto;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .koe-eq small {
@@ -18,6 +19,19 @@
   font: 11px var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.koe-eq small .katex {
+  font-size: 1.15em;
+  text-transform: none;
+}
+
+.koe-eq .tex-block {
+  margin: 6px 0 12px;
+}
+
+.koe-eq .tex-block:last-child {
+  margin-bottom: 4px;
 }
 
 .koe-steps {
@@ -126,5 +140,22 @@
     position: static;
     width: auto;
     margin-top: 8px;
+  }
+}
+
+/* KaTeX display blocks: keep the hidden MathML inside the scroll box, and a
+   slightly smaller size on phones so most formulas fit without scrolling */
+article .tex-block {
+  position: relative;
+}
+
+@media (max-width: 760px) {
+  article .tex-block .katex {
+    font-size: 1em;
+  }
+
+  .koe-eq {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }

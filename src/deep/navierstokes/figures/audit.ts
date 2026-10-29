@@ -1,5 +1,6 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer } from '../../figure';
+import { tex } from '../../../tex';
 import { splitSvg } from './split';
 import { auditPoly } from '../math';
 
@@ -23,7 +24,7 @@ export function auditFigure(host: HTMLElement): void {
 		host,
 		'Figure 7',
 		'Lean is not the paper: two of the audit\'s examples, recomputed',
-		'First panel: the audit\'s warm-up (its Example 2.1): the claim p(x) = x³ − x² − x + 1 ≥ 0 for x ≥ −1 with a wrong proof, "roots −1 (double) and 1, so p = (x − 1)(x + 1)²". That polynomial is not p (red); the correct factorisation is (x − 1)²(x + 1) (green, on top of p). Asked to formalise the wrong argument, a model produced a correct Lean proof with the right factorisation: Lean accepted a proof, but not the one written. Second panel: the audit\'s Example 3.1 from OpenAI\'s paper: bounding N<sup>−1</sup>F through its Fourier series needs ∑(1 + |k|)<sup>1−j</sup> to converge over k ∈ ℤ², where j is the number of derivatives spent beyond the output\'s. The paper spends j = 4 (sum of (1 + |k|)<sup>−3</sup>); the cited Lean lemma spends j = 5, with the series ∑(1 + |k₁| + |k₂|)<sup>−4</sup>. Both are valid; Lean\'s statement is weaker. Partial sums are computed here over the square |k|<sub>∞</sub> ≤ K.',
+		`First panel: the audit's warm-up (its Example 2.1): the claim ${tex`p(x) = x^3 - x^2 - x + 1 \ge 0`} for ${tex`x \ge -1`} with a wrong proof, "roots ${tex`-1`} (double) and 1, so ${tex`p = (x-1)(x+1)^2`}". That polynomial is not ${tex`p`} (red); the correct factorisation is ${tex`(x-1)^2(x+1)`} (green, on top of ${tex`p`}). Asked to formalise the wrong argument, a model produced a correct Lean proof with the right factorisation: Lean accepted a proof, but not the one written. Second panel: the audit's Example 3.1 from OpenAI's paper: bounding ${tex`N^{-1}F`} through its Fourier series needs ${tex`\sum (1+|k|)^{1-j}`} to converge over ${tex`k\in\Z^2`}, where ${tex`j`} is the number of derivatives spent beyond the output's. The paper spends ${tex`j = 4`} (sum of ${tex`(1+|k|)^{-3}`}); the cited Lean lemma spends ${tex`j = 5`}, with the series ${tex`\sum (1+|k_1|+|k_2|)^{-4}`}. Both are valid; Lean's statement is weaker. Partial sums are computed here over the square ${tex`|k|_\infty \le K`}.`,
 	);
 	const [svgA, svgB] = splitSvg(fig.body, H, [[0, 600], [575, 525]]);
 	// --- Panel A: the polynomial
@@ -146,12 +147,12 @@ export function auditFigure(host: HTMLElement): void {
 	cmp.className = 'audit-cmp';
 	cmp.innerHTML = `
 		<div style="--c: var(--accent)"><h5>Example 3.1 · Lemma 8.6, eq. (8.19)</h5>
-			Paper: <span class="m">‖N<sup>−1</sup>F‖<sub>C<sup>m</sup></sub> ≤ C<sub>m</sub> ‖F‖<sub>C<sup>m+4</sup></sub></span>
-			Lean, <code>norm_derivativeWord_inverse_le</code> (NavierStokes/SmoothFamilyTorusInverse.lean, commit f9e8bc5), read as the audit reads it: <span class="m">‖N<sup>−1</sup>F‖<sub>C<sup>m</sup></sub> ≤ K<sub>m</sub> ‖F‖<sub>C<sup>m+5</sup></sub></span>
-			The audit finds the same m + 5 pattern in other declarations: the Lean results are weaker than the paper's.</div>
+			Paper: <span class="f">${tex`\|N^{-1}F\|_{C^m} \le C_m \|F\|_{C^{m+4}}`}</span>
+			Lean, <code>norm_derivativeWord_inverse_le</code> (NavierStokes/SmoothFamilyTorusInverse.lean, commit f9e8bc5), read as the audit reads it: <span class="f">${tex`\|N^{-1}F\|_{C^m} \le K_m \|F\|_{C^{m+5}}`}</span>
+			The audit finds the same ${tex`m+5`} pattern in other declarations: the Lean results are weaker than the paper's.</div>
 		<div style="--c: var(--blue)"><h5>Example 3.3 · pressure-flux bound (10.19), in Lemma 10.5</h5>
-			Paper (for a.e. t): <span class="m">|∫ π w·∇χ<sub>R</sub>| ≤ (C<sub>T</sub>/R)[(B<sub>R</sub> + 1)B<sub>R</sub><sup>1/2</sup> + R<sup>−3/4</sup>B<sub>R</sub><sup>3/4</sup>]</span>
-			Lean, <code>exists_uniform_actual_pressure_flux_bound</code> (NavierStokes/R3/PressureFlux.lean), for every t: <span class="m">|∫ π w·∇χ<sub>R</sub>| ≤ C<sub>T</sub>[(B<sub>R</sub><sup>1/2</sup> + 1)(A<sub>R</sub>/R + 1/R²) + R<sup>−7/4</sup>B<sub>R</sub><sup>3/4</sup>]</span>
-			Here A<sub>R</sub> is a localised L² norm of ∇w and B<sub>R</sub> a localised L⁶ norm of w. A different bound by a different route: Sobolev embedding and L² bounds for the Riesz transforms instead of L<sup>3/2</sup>, other Hölder exponents.</div>`;
+			Paper (for a.e. ${tex`t`}): <span class="f">${tex`\displaystyle \Big|\int \pi\, w\cdot\nabla\chi_R\Big| \le \frac{C_T}{R}\Big[(B_R+1)B_R^{1/2} + R^{-3/4}B_R^{3/4}\Big]`}</span>
+			Lean, <code>exists_uniform_actual_pressure_flux_bound</code> (NavierStokes/R3/PressureFlux.lean), for every ${tex`t`}: <span class="f">${tex`\displaystyle \Big|\int \pi\, w\cdot\nabla\chi_R\Big| \le C_T\Big[(B_R^{1/2}+1)\Big(\frac{A_R}{R} + \frac{1}{R^2}\Big) + R^{-7/4}B_R^{3/4}\Big]`}</span>
+			Here ${tex`A_R`} is a localised ${tex`L^2`} norm of ${tex`\nabla w`} and ${tex`B_R`} a localised ${tex`L^6`} norm of ${tex`w`}. A different bound by a different route: Sobolev embedding and ${tex`L^2`} bounds for the Riesz transforms instead of ${tex`L^{3/2}`}, other Hölder exponents.</div>`;
 	fig.body.appendChild(cmp);
 }

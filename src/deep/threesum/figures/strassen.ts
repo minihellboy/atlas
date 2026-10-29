@@ -1,4 +1,5 @@
 import { el, text } from '../../../overview/thumbs/svg';
+import { tex } from '../../../tex';
 import { button, figure, readout, spacer } from '../../figure';
 import { blockPath, naiveProduct, neededLeaves, prunedStrassen, rng, STRASSEN_A, STRASSEN_B, STRASSEN_C, STRASSEN_TEXT, USES, type Matrix } from '../math';
 
@@ -10,7 +11,7 @@ export function identityFigure(host: HTMLElement): void {
 		host,
 		'Figure 5',
 		'Seven multiplications instead of eight',
-		'Strassen (1969): the 2×2 product needs only seven multiplications if you are willing to add first. The entries can themselves be matrix blocks, so recursing on N × N matrices costs 7^L = N^log₂7 ≈ N^2.807 multiplications instead of N³. Every value is computed live and checked against the schoolbook product.',
+		`Strassen (1969): the ${tex`2\times2`} product needs only seven multiplications if you are willing to add first. The entries can themselves be matrix blocks, so recursing on ${tex`N \times N`} matrices costs ${tex`7^L = N^{\log_2 7} \approx N^{2.807}`} multiplications instead of ${tex`N^3`}. Every value is computed live and checked against the schoolbook product.`,
 	);
 	const box = document.createElement('div');
 	box.style.cssText = 'display:grid;grid-template-columns:auto auto auto;justify-content:space-around;gap:28px;align-items:center;font:14px var(--mono);color:#d6d6e0;padding:6px 0';
@@ -55,7 +56,7 @@ export function pruningFigure(host: HTMLElement): void {
 		host,
 		'Figure 6',
 		'Computing only the entries you want',
-		'Paint output entries of an 8 × 8 product (click or drag). Strassen\'s depth-3 recursion has 7³ = 343 leaves, one multiplication each; a leaf is needed if some wanted entry depends on it. Because Strassen\'s products are shared by several outputs, a scattered 20% of the entries already needs most leaves, and a single entry never needs fewer multiplications than its schoolbook dot product (8). The paper\'s fix uses a sparser identity (Schönhage\'s), in which each outer output depends on just one product, inside a rectangular recursion.',
+		`Paint output entries of an ${tex`8 \times 8`} product (click or drag). Strassen's depth-3 recursion has ${tex`7^3 = 343`} leaves, one multiplication each; a leaf is needed if some wanted entry depends on it. Because Strassen's products are shared by several outputs, a scattered 20% of the entries already needs most leaves, and a single entry never needs fewer multiplications than its schoolbook dot product (8). The paper's fix uses a sparser identity (Schönhage's), in which each outer output depends on just one product, inside a rectangular recursion.`,
 	);
 	const svg = el('svg', { viewBox: '0 0 1100 420' }, fig.body);
 	const L = 3, N = 8, CS = 40, GX = 30, GY = 40;

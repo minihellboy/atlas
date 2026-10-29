@@ -2,6 +2,7 @@ import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer } from '../../figure';
 import { bruteForce, leaves, maxOccurrence, randomCNF, satisfies, sparsify, type SparseNode } from '../sat';
 import { C, label, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 470;
 const T = { x0: 30, x1: 1070, y0: 46, y1: 330 };
@@ -14,7 +15,7 @@ export function sparsifyFigure(host: HTMLElement): void {
 		host,
 		'Figure 7',
 		'Disjoint sparsification, run on a real formula',
-		'The branching rule of the OpenAI paper\'s Appendix A (after Calabro–Impagliazzo–Paturi, made count-preserving as in Dell et al.). While some literal set H sits inside at least M^j clauses of width c, where j = c − |H| literals are left over, split the formula in two: either some literal of H is true (replace those clauses by the clause H), or all of H is false (keep the leftovers P_a and add the unit clauses ¬ℓ). Every satisfying assignment survives in exactly one leaf, so the leaf counts add up to the count, and in every leaf each variable occurs a bounded number of times. Smaller M means sparser leaves and more of them: in the paper M grows with n, giving 2^{σn} leaves with σ → 0. Hover a node.',
+		`The branching rule of the OpenAI paper's Appendix A (after Calabro–Impagliazzo–Paturi, made count-preserving as in Dell et al.). While some literal set ${tex`H`} sits inside at least ${tex`M^j`} clauses of width ${tex`c`}, where ${tex`j = c - |H|`} literals are left over, split the formula in two: either some literal of ${tex`H`} is true (replace those clauses by the clause ${tex`H`}), or all of ${tex`H`} is false (keep the leftovers ${tex`P_a`} and add the unit clauses ${tex`\lnot\ell`}). Every satisfying assignment survives in exactly one leaf, so the leaf counts add up to the count, and in every leaf each variable occurs a bounded number of times. Smaller ${tex`M`} means sparser leaves and more of them: in the paper ${tex`M`} grows with ${tex`n`}, giving ${tex`2^{\sigma n}`} leaves with ${tex`\sigma \to 0`}. Hover a node.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const g = el('g', {}, svg);

@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { clipHalf, convexHull, eig2, halvingCut, moments, regularPolygon, rng, type FlatCut, type Pt } from '../math';
 import { axes, C, label, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 430;
 const BODY = { cx: 215, cy: 215, s: 150 }; // world [-1.3, 1.3] -> about 390 px
@@ -26,7 +27,7 @@ export function cutsFigure(host: HTMLElement): void {
 		host,
 		'Figure 1',
 		'Halving a convex body with straight cuts',
-		'For each direction θ the yellow line splits the area exactly in half (found by bisection on its offset). Its cost is the Cheeger ratio h = (cut length / area) / ½. The blue curve is h·σ<sub>θ</sub>, where σ<sub>θ</sub> is the spread of the body across the cut; for every convex body in every dimension it stays inside the green band [1/√3, √2], because the one-dimensional shadow of a convex body is log-concave. The yellow curve is h·σ<sub>max</sub>, the cost measured against the body\'s largest spread: it is smallest when the cut runs across the long axis. Drag the corners.',
+		`For each direction ${tex`\theta`} the yellow line splits the area exactly in half (found by bisection on its offset). Its cost is the Cheeger ratio ${tex`h = (\text{cut length} / \text{area}) / \tfrac12`}. The blue curve is ${tex`h\cdot\sigma_\theta`}, where ${tex`\sigma_\theta`} is the spread of the body across the cut; for every convex body in every dimension it stays inside the green band ${tex`[1/\sqrt{3}, \sqrt{2}]`}, because the one-dimensional shadow of a convex body is log-concave. The yellow curve is ${tex`h\cdot\sigma_{\max}`}, the cost measured against the body's largest spread: it is smallest when the cut runs across the long axis. Drag the corners.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const X = (x: number): number => BODY.cx + x * BODY.s;

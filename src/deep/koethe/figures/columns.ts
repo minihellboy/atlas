@@ -1,5 +1,6 @@
 import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { fib, tilings } from '../math';
 import { C, label, mid, serif } from './common';
 
@@ -22,7 +23,7 @@ export function columnsFigure(host: HTMLElement): void {
 		host,
 		'Figure 7',
 		'Two nil left ideals whose sum is not nil',
-		'Matrices over R = F·1 + N. Left: L₀, the matrices whose second column is zero; multiplying on the left by anything in M₂(R) keeps the second column zero and the entries in N, so L₀ is a left ideal. Its powers are single words, [[x, 0], [y, 0]]<sup>k</sup> = [[x<sup>k</sup>, 0], [yx<sup>k−1</sup>, 0]], so once x<sup>m</sup> = 0 (N is nil) the power is 0 by k = m + 1. Middle: L₁, first column zero, the mirror image. Right: their sum is all of M₂(N), and it contains W = [[b² + c, bc], [b, c]] = [[b² + c, 0], [b, 0]] + [[0, bc], [0, c]], an element of L₀ plus an element of L₁. The entries of W<sup>k</sup> are sums of F<sub>2k+1</sub>, F<sub>2k</sub>, F<sub>2k</sub>, F<sub>2k−1</sub> words. The slider imposes only x<sup>m</sup> = y<sup>m</sup> = 0 (left, middle) or b<sup>m</sup> = c<sup>m</sup> = 0 (right) on free letters: the monomials die, while words like bcbc… survive. That W<sup>k</sup> ≠ 0 in the actual nil algebra N is the theorem, not this count.',
+		`Matrices over ${tex`R = F \cdot 1 + N`}. Left: ${tex`L_0`}, the matrices whose second column is zero; multiplying on the left by anything in ${tex`M_2(R)`} keeps the second column zero and the entries in ${tex`N`}, so ${tex`L_0`} is a left ideal. Its powers are single words, ${tex`\left(\begin{smallmatrix} x & 0 \\ y & 0 \end{smallmatrix}\right)^k = \left(\begin{smallmatrix} x^k & 0 \\ y x^{k-1} & 0 \end{smallmatrix}\right)`}, so once ${tex`x^m = 0`} (${tex`N`} is nil) the power is 0 by ${tex`k = m + 1`}. Middle: ${tex`L_1`}, first column zero, the mirror image. Right: their sum is all of ${tex`M_2(N)`}, and it contains ${tex`W = \left(\begin{smallmatrix} b^2 + c & bc \\ b & c \end{smallmatrix}\right) = \left(\begin{smallmatrix} b^2 + c & 0 \\ b & 0 \end{smallmatrix}\right) + \left(\begin{smallmatrix} 0 & bc \\ 0 & c \end{smallmatrix}\right)`}, an element of ${tex`L_0`} plus an element of ${tex`L_1`}. The entries of ${tex`W^k`} are sums of ${tex`F_{2k+1}, F_{2k}, F_{2k}, F_{2k-1}`} words. The slider imposes only ${tex`x^m = y^m = 0`} (left, middle) or ${tex`b^m = c^m = 0`} (right) on free letters: the monomials die, while words like ${tex`bcbc\ldots`} survive. That ${tex`W^k \ne 0`} in the actual nil algebra ${tex`N`} is the theorem, not this count.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	let k = 1, m = 3, clock = 0, playing = true;

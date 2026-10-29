@@ -1,0 +1,27 @@
+/* KaTeX on the dark pages: inherit the text colour, a size that sits with
+   the 17px serif body, and display blocks that scroll instead of overflowing */
+.katex {
+  font-size: 1.08em;
+  color: inherit;
+}
+
+.tex-block {
+  position: relative; /* contains KaTeX's visually hidden MathML, which can widen the page */
+  margin: 18px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.tex-block .katex-display {
+  margin: 0;
+}
+
+.tex-glue {
+  white-space: nowrap;
+}
+
+/* …but long formulas may still break inside, at KaTeX's own break points */
+.tex-glue > .katex {
+  white-space: normal;
+}

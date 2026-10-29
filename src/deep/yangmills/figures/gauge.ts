@@ -1,5 +1,6 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { Lattice, qconj, qmul, qslerp, randomSU2, rng, type Q } from '../math';
 import { makeGlyph, plaqColor, setGlyph, zColor, type Glyph } from './draw';
 
@@ -22,7 +23,7 @@ export function gaugeFigure(host: HTMLElement): void {
 		host,
 		'Figure 2',
 		'Gauge transformations change every link and no physics',
-		`Click a site to apply a random g ∈ SU(2) there: the links leaving it become g U, the links entering it U g⁻¹. The four links move, the numbers in the squares (Re U<sub>p</sub>, recomputed from the drawn links every frame) do not. The plaquette quaternion itself rotates, U<sub>p</sub> → g U<sub>p</sub> g⁻¹, but only for the square whose base corner (lower left, where its loop starts) you clicked: its arrow turns, its real part stays. "Axial gauge" chooses g at every site to set ${L * L - 1} links on a spanning tree to exactly 1, showing how much of the field is pure bookkeeping. The lattice is periodic (hollow sites are copies).`,
+		`Click a site to apply a random ${tex`g \in \mathrm{SU}(2)`} there: the links leaving it become ${tex`gU`}, the links entering it ${tex`Ug^{-1}`}. The four links move, the numbers in the squares (${tex`\operatorname{Re} U_p`}, recomputed from the drawn links every frame) do not. The plaquette quaternion itself rotates, ${tex`U_p \to g U_p g^{-1}`}, but only for the square whose base corner (lower left, where its loop starts) you clicked: its arrow turns, its real part stays. "Axial gauge" chooses ${tex`g`} at every site to set ${L * L - 1} links on a spanning tree to exactly 1, showing how much of the field is pure bookkeeping. The lattice is periodic (hollow sites are copies).`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const C = 84, OX = 40, OY = 30;

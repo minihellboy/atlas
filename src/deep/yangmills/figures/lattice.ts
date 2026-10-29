@@ -1,5 +1,6 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { Lattice, plaq2D, plaqDensity2D, Series } from '../math';
 import { curvePath, errPoint, legend, makeGlyph, plaqColor, plaqLegend, plotFrame, setGlyph, type Glyph } from './draw';
 
@@ -16,7 +17,7 @@ export function latticeFigure(host: HTMLElement): void {
 		host,
 		'Figure 3',
 		'SU(2) lattice gauge theory, one quaternion per link',
-		`A ${L} × ${L} periodic lattice: ${2 * L * L} links, each a unit quaternion U = w + xi + yj + zk. Each link line is bright when w ≈ 1 and dark when w ≈ −1; the arrow at its midpoint is the (x, y) part of U, coloured by z. Squares are coloured by Re U<sub>p</sub>, the real part of the product of the four links around them. Every sweep redraws every link from its exact conditional distribution (heat bath; Creutz's method for small βk, Kennedy–Pendleton's for large). Top right: the measured mean plaquette at each β you visit, against the exact infinite-volume result I₂(β)/I₁(β). Bottom right: the measured distribution of Re U<sub>p</sub> against the exact density ∝ √(1 − a²) e<sup>βa</sup>. In two dimensions the plaquettes are independent, which is why this is solvable; nothing in the simulation uses that.`,
+		`A ${tex`${L} \times ${L}`} periodic lattice: ${2 * L * L} links, each a unit quaternion ${tex`U = w + x\mathbf{i} + y\mathbf{j} + z\mathbf{k}`}. Each link line is bright when ${tex`w \approx 1`} and dark when ${tex`w \approx -1`}; the arrow at its midpoint is the ${tex`(x, y)`} part of ${tex`U`}, coloured by ${tex`z`}. Squares are coloured by ${tex`\operatorname{Re} U_p`}, the real part of the product of the four links around them. Every sweep redraws every link from its exact conditional distribution (heat bath; Creutz's method for small ${tex`\beta k`}, Kennedy–Pendleton's for large). Top right: the measured mean plaquette at each ${tex`\beta`} you visit, against the exact infinite-volume result ${tex`I_2(\beta)/I_1(\beta)`}. Bottom right: the measured distribution of ${tex`\operatorname{Re} U_p`} against the exact density ${tex`\propto \sqrt{1 - a^2}\, e^{\beta a}`}. In two dimensions the plaquettes are independent, which is why this is solvable; nothing in the simulation uses that.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 

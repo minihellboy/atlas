@@ -1,6 +1,7 @@
 import type { Thumb } from '../overview/thumbs/svg';
 import { deepDemos, deeps, findDeep, findEntry } from '../content';
 import type { Entry } from '../timeline/entries';
+import { gluePunctuation } from '../tex';
 import { whenVisible } from './figure';
 
 // Page scaffolding shared by the deep dives: the status ladder from the
@@ -57,8 +58,10 @@ export function heroThumb(host: HTMLElement, thumb: Thumb): void {
 	whenVisible(host, (t) => update(t));
 }
 
-// Expects a .progress bar and a .toc built by tocHtml inside app
+// Expects a .progress bar and a .toc built by tocHtml inside app; called last,
+// once the figures are mounted, so it also tidies line breaks around formulas
 export function trackReading(app: HTMLElement, sections: Sections): void {
+	gluePunctuation(app);
 	const progress = app.querySelector<HTMLElement>('.progress')!;
 	const tocLinks = new Map([...app.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [a.hash.slice(1), a]));
 	const onScroll = (): void => {

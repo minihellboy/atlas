@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { figure, readout, slider, spacer } from '../../figure';
 import { crossover, GROWTH, largestN, log2T, type Growth } from '../algebra';
 import { axes, bigN, C, label, serif, wallClock } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 610;
 const P = { x0: 70, x1: 520, y0: 50, y1: 300 }; // practical: log₁₀ n vs log₁₀ seconds
@@ -24,7 +25,7 @@ export function growthFigure(host: HTMLElement): void {
 		host,
 		'Figure 4',
 		'What "subexponential" buys: a growth calculator',
-		'Left: wall-clock time at 10⁹ operations per second, polynomial factors and hidden constants dropped (the claimed bounds then use the constant c in their exponent). Right: the exponent per variable, log₂T / n, for astronomically large n; brute force is 1, and a bound is subexponential exactly when this tends to 0. Neither paper states its constant. With c = 1 the sparse bound beats 1.307ⁿ from n ≈ 800; with the constants the proofs actually give, the crossovers move to the vertical lines on the right: n around 10^(10⁸) or 10^(10¹⁰), according to the Anthropic paper\'s own estimates and the paper parameters computed in Figure 5.',
+		`Left: wall-clock time at ${tex`10^9`} operations per second, polynomial factors and hidden constants dropped (the claimed bounds then use the constant ${tex`c`} in their exponent). Right: the exponent per variable, ${tex`\log_2 T / n`}, for astronomically large ${tex`n`}; brute force is 1, and a bound is subexponential exactly when this tends to 0. Neither paper states its constant. With ${tex`c = 1`} the sparse bound beats ${tex`1.307^n`} from ${tex`n \approx 800`}; with the constants the proofs actually give, the crossovers move to the vertical lines on the right: ${tex`n`} around ${tex`10^{10^8}`} or ${tex`10^{10^{10}}`}, according to the Anthropic paper's own estimates and the paper parameters computed in Figure 5.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	let n = 100, c = 1;

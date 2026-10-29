@@ -3,6 +3,7 @@ import {
 	counterexample, padd, pcompose, pdet3, pdiff, peval, pmul, pscale, pstr, psub, pconst, pvar,
 	rat, radd, rdiv, rmul, rstr, rsub, req, type Poly, type Rat,
 } from '../math';
+import { tex } from '../../../tex';
 
 // Figure 3: the counterexample checked in exact arithmetic, in the browser.
 // Rationals and polynomials are BigInt throughout; nothing is rounded.
@@ -11,7 +12,7 @@ export function exactFigure(host: HTMLElement): void {
 		host,
 		'Figure 3',
 		'Checking the counterexample in exact arithmetic',
-		'Everything here is computed by this page with exact integers (JavaScript BigInt): rational numbers for points, integer polynomials for the map. <b>Three points</b> evaluates F at the announced points. <b>det J, symbolically</b> differentiates the three components and expands the 3 × 3 determinant as a polynomial: all terms but the constant cancel, which is a proof of det J ≡ −2, not a sample. <b>Random rational points</b> evaluates det J exactly at random points, which is evidence only. <b>The family</b> checks the one-parameter family of triples from section 4; <b>Fibre cubic</b> substitutes F into the cubic of section 6 and gets the zero polynomial, then shows a point where the cubic has no roots at all. The same identities are machine-checked in Isabelle/HOL (Archive of Formal Proofs) and Lean 4.',
+		`Everything here is computed by this page with exact integers (JavaScript BigInt): rational numbers for points, integer polynomials for the map. <b>Three points</b> evaluates ${tex`F`} at the announced points. <b>det J, symbolically</b> differentiates the three components and expands the ${tex`3 \times 3`} determinant as a polynomial: all terms but the constant cancel, which is a proof of ${tex`\det J \equiv -2`}, not a sample. <b>Random rational points</b> evaluates ${tex`\det J`} exactly at random points, which is evidence only. <b>The family</b> checks the one-parameter family of triples from section 4; <b>Fibre cubic</b> substitutes ${tex`F`} into the cubic of section 6 and gets the zero polynomial, then shows a point where the cubic has no roots at all. The same identities are machine-checked in Isabelle/HOL (Archive of Formal Proofs) and Lean 4.`,
 	);
 	const wrap = document.createElement('div');
 	wrap.className = 'jac-exact';

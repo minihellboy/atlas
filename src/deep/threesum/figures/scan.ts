@@ -1,4 +1,5 @@
 import { el, text } from '../../../overview/thumbs/svg';
+import { tex } from '../../../tex';
 import { threeSumScan, type ScanStep } from '../../../timeline/illustrations/threesum';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { rng } from '../math';
@@ -24,8 +25,8 @@ export function scanFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
 		'Figure 1',
-		'The textbook O(n²) algorithm',
-		'Sort the numbers, fix the smallest unused one (red), and walk two pointers inwards over the rest: if the sum is too small, move the yellow pointer right; too large, move the blue one left. Each red choice costs at most n steps, so n choices cost at most n². Every arc is a triple that sums to zero. Brute force would look at all n³/6 triples.',
+		`The textbook ${tex`O(n^2)`} algorithm`,
+		`Sort the numbers, fix the smallest unused one (red), and walk two pointers inwards over the rest: if the sum is too small, move the yellow pointer right; too large, move the blue one left. Each red choice costs at most ${tex`n`} steps, so ${tex`n`} choices cost at most ${tex`n^2`}. Every arc is a triple that sums to zero. Brute force would look at all ${tex`n^3/6`} triples.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const LY = 150, X0 = 40, X1 = W - 40;

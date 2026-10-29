@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { button, figure, readout, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 
 type M3 = number[]; // row-major 3 × 3
 
@@ -34,7 +35,7 @@ export function shearFigure(host: HTMLElement): void {
 		host,
 		'Figure 1',
 		'A nilpotent matrix flattens space one dimension at a time',
-		'The cube [−1, 1]³ and a 5 × 5 × 5 grid of points in it, coloured by height, under the shift N(x, y, z) = (y, z, 0), the 3 × 3 matrix with ones just above the diagonal. Each mode slides from the identity to the chosen matrix and back. N squashes the cube onto a square in the horizontal plane z = 0 (rank 2), N² onto a segment of the x-axis (rank 1), N³ onto the origin: N³ = 0 although N ≠ 0. The 125 points collapse to 25, then 5, then 1. The last mode is the flow exp(tN) = I + tN + t²N²/2, a unipotent shear: it keeps the volume (determinant 1) and differs from the identity only by a nilpotent. Drag to turn the view.',
+		`The cube ${tex`[-1, 1]^3`} and a ${tex`5 \times 5 \times 5`} grid of points in it, coloured by height, under the shift ${tex`N(x, y, z) = (y, z, 0)`}, the ${tex`3 \times 3`} matrix with ones just above the diagonal. Each mode slides from the identity to the chosen matrix and back. ${tex`N`} squashes the cube onto a square in the horizontal plane ${tex`z = 0`} (rank 2), ${tex`N^2`} onto a segment of the ${tex`x`}-axis (rank 1), ${tex`N^3`} onto the origin: ${tex`N^3 = 0`} although ${tex`N \ne 0`}. The 125 points collapse to 25, then 5, then 1. The last mode is the flow ${tex`\exp(tN) = I + tN + t^2 N^2/2`}, a unipotent shear: it keeps the volume (determinant 1) and differs from the identity only by a nilpotent. Drag to turn the view.`,
 	);
 	const body = fig.body;
 	body.classList.add('koe-3d');

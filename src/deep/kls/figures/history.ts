@@ -2,6 +2,7 @@ import { el, hsl, pathD } from '../../../overview/thumbs/svg';
 import { figure, readout, slider, spacer } from '../../figure';
 import { BOUNDS } from '../math';
 import { axes, C, label, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 430;
 const G = { x0: 64, x1: 560, y0: 48, y1: 360 };
@@ -16,8 +17,8 @@ export function historyFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
 		'Figure 5',
-		'Thirty-one years of upper bounds on ψ<sub>n</sub>',
-		'Each published bound is ψ<sub>n</sub> ≤ C·g(n) for some universal constant C that is usually not computed. Here every C is set to 1, so only the shape of g is compared, on log scales. The asymptotic order of the curves is meaningful; where they cross is not. With C = 1, the log* bound of Song–Zhang v1 (1 October) sits above Letwin\'s log<sup>1/4</sup> n for every n below about e<sup>4·10⁹</sup>, yet grows more slowly. The last line is the 4 October result: a constant.',
+		`Thirty-one years of upper bounds on ${tex`\psi_n`}`,
+		`Each published bound is ${tex`\psi_n \le C\cdot g(n)`} for some universal constant ${tex`C`} that is usually not computed. Here every ${tex`C`} is set to 1, so only the shape of ${tex`g`} is compared, on log scales. The asymptotic order of the curves is meaningful; where they cross is not. With ${tex`C = 1`}, the ${tex`\log^*`} bound of Song–Zhang v1 (1 October) sits above Letwin's ${tex`\log^{1/4} n`} for every ${tex`n`} below about ${tex`e^{4\cdot 10^9}`}, yet grows more slowly. The last line is the 4 October result: a constant.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const px = (lx: number): number => G.x0 + ((lx - LX[0]) / (LX[1] - LX[0])) * (G.x1 - G.x0);

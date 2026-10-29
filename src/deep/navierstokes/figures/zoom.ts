@@ -1,5 +1,6 @@
 import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { coreNorms, coreScales, logSlope, profile } from '../math';
 
 const PX = 220; // canvas resolution
@@ -27,7 +28,7 @@ export function zoomFigure(host: HTMLElement): void {
 		host,
 		'Figure 3',
 		'A collapsing core: what the anisotropic self-similar scalings do to size, speed and energy',
-		'The azimuthal velocity u<sub>θ</sub> in a vertical slice through the axis (amber out of the page, blue into it) of a model core with the scalings of the OpenAI paper: radius ℓ<sub>r</sub> = τ<sup>1/2</sup>, height ℓ<sub>z</sub> = τ<sup>1/2−h</sup>, speed τ<sup>−1/2−h</sup>, where τ = T − t is the time left. The profile shape is ours (the paper\'s is far more intricate); only the exponents are the paper\'s. Left, a fixed window: the core shrinks to a needle, faster in width than in height. Right, the same field in similarity variables ξ = r/ℓ<sub>r</sub>, η = z/ℓ<sub>z</sub>, scaled by its peak: it does not change. Below, the norms are integrated numerically on a grid at each τ, and the fitted exponents match the predicted ones. The energy goes to zero while the speed goes to infinity, and the scale-invariant L³ norm is constant at h = 0 but creeps up like τ<sup>−4h/3</sup> otherwise.',
+		`The azimuthal velocity ${tex`u_\theta`} in a vertical slice through the axis (amber out of the page, blue into it) of a model core with the scalings of the OpenAI paper: radius ${tex`\ell_r = \tau^{1/2}`}, height ${tex`\ell_z = \tau^{1/2-h}`}, speed ${tex`\tau^{-1/2-h}`}, where ${tex`\tau = T - t`} is the time left. The profile shape is ours (the paper's is far more intricate); only the exponents are the paper's. Left, a fixed window: the core shrinks to a needle, faster in width than in height. Right, the same field in similarity variables ${tex`\xi = r/\ell_r`}, ${tex`\eta = z/\ell_z`}, scaled by its peak: it does not change. Below, the norms are integrated numerically on a grid at each ${tex`\tau`}, and the fitted exponents match the predicted ones. The energy goes to zero while the speed goes to infinity, and the scale-invariant ${tex`L^3`} norm is constant at ${tex`h = 0`} but creeps up like ${tex`\tau^{-4h/3}`} otherwise.`,
 	);
 	const grid = document.createElement('div');
 	grid.className = 'zoom-grid';

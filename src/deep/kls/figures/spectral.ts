@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer } from '../../figure';
 import { cellXY, dumbbell, eig2, fiedler, gridMoments, insideConvex, levelSegments, makeGrid, regularPolygon, sweep, type Grid, type Inside, type Sweep } from '../math';
 import { axes, C, fmt, label, serif, stage } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 460;
 const N = 96, R = 1.05;
@@ -54,7 +55,7 @@ export function spectralFigure(host: HTMLElement): void {
 		host,
 		'Figure 2',
 		'The best cut of any shape, found by the Laplacian',
-		'Left: the shape on a 96 × 96 grid, coloured by the Fiedler vector, the lowest non-constant vibration mode of the Neumann Laplacian, computed by inverse iteration with conjugate gradients. Its eigenvalue λ gives the Poincaré constant C<sub>P</sub> = 1/λ. Sweeping its level sets gives good curved cuts (green); the best straight cut over 36 directions and all offsets is dashed yellow. Right: the cost h·σ<sub>max</sub> of each cut against the fraction of mass it cuts off. For log-concave measures C<sub>P</sub> ≤ 4ψ² and ψ² ≤ π·C<sub>P</sub>, which brackets the cost of the optimal cut of any shape; the Payne–Weinberger ratio diam²/(π²‖Cov‖) shows how loose the diameter bound is. For convex shapes no cut costs much less than 1/σ<sub>max</sub>, the best straight cut is as good as the sweep, and C<sub>P</sub>/‖Cov‖ stays near 1. Narrow the dumbbell\'s neck: its cheapest cut (here straight, through the neck) falls far below 1/σ<sub>max</sub> and C<sub>P</sub>/‖Cov‖ grows without bound.',
+		`Left: the shape on a 96 × 96 grid, coloured by the Fiedler vector, the lowest non-constant vibration mode of the Neumann Laplacian, computed by inverse iteration with conjugate gradients. Its eigenvalue ${tex`\lambda`} gives the Poincaré constant ${tex`C_P = 1/\lambda`}. Sweeping its level sets gives good curved cuts (green); the best straight cut over 36 directions and all offsets is dashed yellow. Right: the cost ${tex`h\cdot\sigma_{\max}`} of each cut against the fraction of mass it cuts off. For log-concave measures ${tex`C_P \le 4\psi^2`} and ${tex`\psi^2 \le \pi\cdot C_P`}, which brackets the cost of the optimal cut of any shape; the Payne–Weinberger ratio ${tex`\operatorname{diam}^2/(\pi^2\|\mathrm{Cov}\|)`} shows how loose the diameter bound is. For convex shapes no cut costs much less than ${tex`1/\sigma_{\max}`}, the best straight cut is as good as the sweep, and ${tex`C_P/\|\mathrm{Cov}\|`} stays near 1. Narrow the dumbbell's neck: its cheapest cut (here straight, through the neck) falls far below ${tex`1/\sigma_{\max}`} and ${tex`C_P/\|\mathrm{Cov}\|`} grows without bound.`,
 	);
 	const { svg, canvas } = stage(fig.body, W, H);
 	const cv = canvas(PX.x, PX.y, PX.s, PX.s, N, N);

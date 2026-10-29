@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer } from '../../figure';
 import { DISTS, quadForm, rng, sample, type Dist, type Quad } from '../math';
 import { axes, C, label, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 420;
 const A = { x0: 60, x1: 520, y0: 52, y1: 330 };
@@ -15,7 +16,7 @@ export function thinShellFigure(host: HTMLElement): void {
 		host,
 		'Figure 4',
 		'Thin shells: where the mass of a high-dimensional convex body lives',
-		'Each distribution is put in isotropic position (mean 0, covariance I) and sampled exactly, 3000 points each. Left: the histogram of |X|/√n. As n grows every one of them piles up near 1, a shell of width O(1) around the sphere of radius √n. Right: the variance of a quadratic form XᵀMX divided by 8·tr(M²). With M = I this is the thin-shell ratio Var|X|²/8n; the sharp bound Var|X|² ≤ 8n (Chen–Klartag) is attained by independent exponential coordinates. For general M it is Letwin\'s July 2026 inequality Var(XᵀMX) ≤ 8 tr(M²), the starting point of the proof. Bars show ±2 standard errors.',
+		`Each distribution is put in isotropic position (mean 0, covariance ${tex`I`}) and sampled exactly, 3000 points each. Left: the histogram of ${tex`|X|/\sqrt{n}`}. As ${tex`n`} grows every one of them piles up near 1, a shell of width ${tex`O(1)`} around the sphere of radius ${tex`\sqrt{n}`}. Right: the variance of a quadratic form ${tex`X^{\mathsf T}MX`} divided by ${tex`8\operatorname{tr}(M^2)`}. With ${tex`M = I`} this is the thin-shell ratio ${tex`\operatorname{Var}|X|^2/8n`}; the sharp bound ${tex`\operatorname{Var}|X|^2 \le 8n`} (Chen–Klartag) is attained by independent exponential coordinates. For general ${tex`M`} it is Letwin's July 2026 inequality ${tex`\operatorname{Var}(X^{\mathsf T}MX) \le 8\operatorname{tr}(M^2)`}, the starting point of the proof. Bars show ±2 standard errors.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const left = el('g', {}, svg), right = el('g', {}, svg);

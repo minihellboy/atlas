@@ -1,5 +1,6 @@
 import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
+import { tex } from '../../../tex';
 import { fib, tilings } from '../math';
 import { C, DOM, label, mid, serif, SQ } from './common';
 
@@ -15,7 +16,7 @@ export function tilingsFigure(host: HTMLElement): void {
 		host,
 		'Figure 6',
 		'Powers of H count tilings by squares and dominoes',
-		'H = [[b, c], [1, 0]] is the companion matrix of t² = bt + c, with b and c not commuting. Multiplying out Hⁿ, the top-left entry is a sum of words in b and c, one for each way to tile a strip of length n with squares (b, length 1) and dominoes (c, length 2), read left to right: the first tile is a square or a domino, which is the recurrence P<sub>n</sub> = bP<sub>n−1</sub> + cP<sub>n−2</sub>. There are F<sub>n+1</sub> of them (Fibonacci). The other entries are tilings too: (Hⁿ)<sub>12</sub> = P<sub>n−1</sub>c, (Hⁿ)<sub>21</sub> = P<sub>n−1</sub>, (Hⁿ)<sub>22</sub> = P<sub>n−2</sub>c. Every word appears once, with coefficient 1, so nothing cancels in the free algebra. W = H² = [[b² + c, bc], [b, c]] is the paper’s matrix, and W<sup>k</sup> = H<sup>2k</sup>. All of this was checked by multiplying matrices of noncommutative polynomials up to n = 14.',
+		`${tex`H = \left(\begin{smallmatrix} b & c \\ 1 & 0 \end{smallmatrix}\right)`} is the companion matrix of ${tex`t^2 = bt + c`}, with ${tex`b`} and ${tex`c`} not commuting. Multiplying out ${tex`H^n`}, the top-left entry is a sum of words in ${tex`b`} and ${tex`c`}, one for each way to tile a strip of length ${tex`n`} with squares (${tex`b`}, length 1) and dominoes (${tex`c`}, length 2), read left to right: the first tile is a square or a domino, which is the recurrence ${tex`P_n = b P_{n-1} + c P_{n-2}`}. There are ${tex`F_{n+1}`} of them (Fibonacci). The other entries are tilings too: ${tex`(H^n)_{12} = P_{n-1} c`}, ${tex`(H^n)_{21} = P_{n-1}`}, ${tex`(H^n)_{22} = P_{n-2} c`}. Every word appears once, with coefficient 1, so nothing cancels in the free algebra. ${tex`W = H^2 = \left(\begin{smallmatrix} b^2 + c & bc \\ b & c \end{smallmatrix}\right)`} is the paper’s matrix, and ${tex`W^k = H^{2k}`}. All of this was checked by multiplying matrices of noncommutative polynomials up to ${tex`n = 14`}.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const head = el('g', {}, svg), list = el('g', {}, svg);

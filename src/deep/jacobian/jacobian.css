@@ -14,7 +14,7 @@
   position: relative;
 }
 
-/* --- Equations and steps --- */
+/* --- Framed display equations (KaTeX blocks inside) --- */
 .jac-eq {
   max-width: 740px;
   margin: 14px 0;
@@ -23,8 +23,10 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   color: #e8dcb8;
-  font: 14px/1.7 var(--mono);
-  overflow-x: auto;
+}
+
+.jac-eq .tex-block {
+  margin: 4px 0;
 }
 
 .jac-eq small {
@@ -35,32 +37,22 @@
   text-transform: uppercase;
 }
 
-.jac-steps {
-  max-width: 740px;
-  padding-left: 0;
-  list-style: none;
-  counter-reset: step;
+.jac-eq small .katex {
+  text-transform: none;
 }
 
-.jac-steps li {
-  position: relative;
-  margin: 10px 0;
-  padding-left: 34px;
-  counter-increment: step;
+.jac-eq .tex-block + small {
+  margin-top: 10px;
 }
 
-.jac-steps li::before {
-  content: counter(step);
-  position: absolute;
-  left: 0;
-  top: 1px;
-  width: 22px;
-  height: 22px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--accent);
-  font: 11px/22px var(--mono);
-  text-align: center;
+/* a theorem stated in words */
+.jac-thm {
+  color: #d8d8e2;
+  font: 16px/1.6 var(--serif);
+}
+
+.jac-thm small {
+  margin-bottom: 4px;
 }
 
 /* --- Figure 3: exact arithmetic --- */

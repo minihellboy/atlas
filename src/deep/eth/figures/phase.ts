@@ -2,6 +2,7 @@ import { el, pathD } from '../../../overview/thumbs/svg';
 import { button, figure, readout, spacer } from '../../figure';
 import type { Job, Reply } from '../worker';
 import { axes, C, label, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 400;
 const NS = [20, 40, 60, 80, 100];
@@ -15,7 +16,7 @@ export function phaseFigure(host: HTMLElement): void {
 		host,
 		'Figure 2',
 		'The satisfiability threshold, measured live',
-		'For each clause density α and each n, 30 random 3-CNF formulas are generated and solved by the DPLL solver of Figure 1. Left: the fraction that are satisfiable. Right: the median number of branching decisions. As n grows the drop sharpens towards α ≈ 4.27 (the value predicted by statistical physics and proved for large k by Ding, Sly and Sun), and the cost peaks there. Both are averages over random formulas, which ETH is not about: ETH concerns the worst formula of each size.',
+		`For each clause density ${tex`\alpha`} and each ${tex`n`}, 30 random 3-CNF formulas are generated and solved by the DPLL solver of Figure 1. Left: the fraction that are satisfiable. Right: the median number of branching decisions. As ${tex`n`} grows the drop sharpens towards ${tex`\alpha \approx 4.27`} (the value predicted by statistical physics and proved for large ${tex`k`} by Ding, Sly and Sun), and the cost peaks there. Both are averages over random formulas, which ETH is not about: ETH concerns the worst formula of each size.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const pxL = (a: number): number => L.x0 + ((a - 2) / 5) * (L.x1 - L.x0);

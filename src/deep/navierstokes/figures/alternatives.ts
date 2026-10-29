@@ -1,4 +1,5 @@
 import { button, figure, spacer } from '../../figure';
+import { tex } from '../../../tex';
 
 // The Clay problem's four alternatives, and the neighbouring equations, as a
 // grid of (equation, domain) × (no force, smooth force). Each cell records
@@ -173,7 +174,7 @@ export function alternativesFigure(host: HTMLElement): void {
 		host,
 		'Figure 2',
 		'The four Clay alternatives, and where the 2026 papers land',
-		'Fefferman\'s problem statement asks for a proof of any one of four statements: (A) or (B), smoothness for every unforced flow on ℝ³ or the torus, or (C) or (D), breakdown for some smooth force. The two halves are not negations of each other: (C) can be true while (A) is also true. OpenAI\'s paper claims (C) and (D); the unforced question stays open. Click a cell for details; the lower rows are related equations that are not prize problems.',
+		`Fefferman's problem statement asks for a proof of any one of four statements: (A) or (B), smoothness for every unforced flow on ${tex`\R^3`} or the torus, or (C) or (D), breakdown for some smooth force. The two halves are not negations of each other: (C) can be true while (A) is also true. OpenAI's paper claims (C) and (D); the unforced question stays open. Click a cell for details; the lower rows are related equations that are not prize problems.`,
 	);
 	const wrap = document.createElement('div');
 	wrap.className = 'alt-wrap';

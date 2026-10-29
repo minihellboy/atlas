@@ -3,6 +3,7 @@ import { button, figure, readout, slider, spacer } from '../../figure';
 import { beigelTarui, hExpansion, mod, parityCount, polyEval, type ParitySystem } from '../algebra';
 import { rng } from '../sat';
 import { C, label, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 440;
 
@@ -26,7 +27,7 @@ export function parityFigure(host: HTMLElement): void {
 		host,
 		'Figure 8',
 		'Parity tests as integer polynomials: the Beigel–Tarui lift, run exactly',
-		'Left: p_ℓ(Y) = (1 − Y)^ℓ Σ_{j&lt;ℓ} C(ℓ+j−1, j) Y^j is ≡ 1 mod 2^ℓ at every even integer and ≡ 0 at every odd one (§5.1, Lemma 5.1), computed here with exact big integers; below, its expansion Σ e_j(Y)·h(Y)^j in powers of h = Y(Y − 1), which is even at every integer. Right: a random system of equations over F₂. For each of the 2ⁿ assignments the integer L_i = number of monomials equal to 1 goes into p_ℓ, the factors are multiplied keeping fewer than ℓ copies of h in total (a term with ℓ copies is divisible by 2^ℓ), and the result is reduced mod 2^ℓ with ℓ = n + 1. The sum is exactly the number of common zeros, while the product\'s degree stays linear in n.',
+		`Left: ${tex`p_\ell(Y) = (1 - Y)^\ell \sum_{j<\ell} \binom{\ell+j-1}{j} Y^j`} is ${tex`\equiv 1 \bmod 2^\ell`} at every even integer and ${tex`\equiv 0`} at every odd one (§5.1, Lemma 5.1), computed here with exact big integers; below, its expansion ${tex`\sum e_j(Y)\cdot h(Y)^j`} in powers of ${tex`h = Y(Y - 1)`}, which is even at every integer. Right: a random system of equations over ${tex`\F_2`}. For each of the ${tex`2^n`} assignments the integer ${tex`L_i = \text{number of monomials equal to } 1`} goes into ${tex`p_\ell`}, the factors are multiplied keeping fewer than ${tex`\ell`} copies of ${tex`h`} in total (a term with ${tex`\ell`} copies is divisible by ${tex`2^\ell`}), and the result is reduced ${tex`\bmod 2^\ell`} with ${tex`\ell = n + 1`}. The sum is exactly the number of common zeros, while the product's degree stays linear in ${tex`n`}.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const g = el('g', {}, svg);

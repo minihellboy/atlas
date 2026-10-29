@@ -2,6 +2,7 @@ import { el } from '../../../overview/thumbs/svg';
 import { figure, readout, slider, spacer } from '../../figure';
 import { embed, gridHistogram, shadowPairs, unitModulus, windowPoints, type Z4 } from '../math';
 import { big, C, choice, dirHue, hslCss, label, serif, stage } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 540;
 const M = { x: 20, y: 40, s: 470 }; // the shadow: σ₁-plane
@@ -19,7 +20,7 @@ export function shadowFigure(host: HTMLElement): void {
 		host,
 		'Figure 4',
 		'The shadow of a lattice: unit distances from unit-modulus numbers',
-		'Λ = D<sup>−1</sup>ℤ[ζ₈] is a lattice in ℂ² = ℝ⁴. Keep the points with |z₁| ≤ R₁ and |z₂| ≤ R₂ (a polydisc) and look only at z₁ (left): n points in the plane. Every u ∈ Λ with |σ₁(u)| = |σ₂(u)| = 1 is a vector of length 1 in both planes, so x and x + u, when both are in the window, form a unit pair. Conversely, |σ₁(x − y)| = 1 forces (x − y)(x̄ − ȳ) = 1 in K, so these are all the unit pairs, and the count is exact. The middle panel shows the hidden coordinate z₂ squeezed into its disc: that constraint is what makes the shadow a finite set. Hover a point to see its partners in both planes. With D = 1 only the 8 roots of unity are available; each prime that splits as P·P̄ multiplies |U| by 3 (k = 2: the ideals P², PP̄, P̄²). In this fixed field of degree 4 the ratio pairs/n stays bounded as the window grows (the log ratio drifts down to 1); compare the Erdős grid with the same n. The real construction needs the degree to grow without bound.',
+		`${tex`\Lambda = D^{-1}\Z[\zeta_8]`} is a lattice in ${tex`\C^2 = \R^4`}. Keep the points with ${tex`|z_1| \le R_1`} and ${tex`|z_2| \le R_2`} (a polydisc) and look only at ${tex`z_1`} (left): ${tex`n`} points in the plane. Every ${tex`u \in \Lambda`} with ${tex`|\sigma_1(u)| = |\sigma_2(u)| = 1`} is a vector of length 1 in both planes, so ${tex`x`} and ${tex`x + u`}, when both are in the window, form a unit pair. Conversely, ${tex`|\sigma_1(x - y)| = 1`} forces ${tex`(x - y)(\bar x - \bar y) = 1`} in ${tex`K`}, so these are all the unit pairs, and the count is exact. The middle panel shows the hidden coordinate ${tex`z_2`} squeezed into its disc: that constraint is what makes the shadow a finite set. Hover a point to see its partners in both planes. With ${tex`D = 1`} only the 8 roots of unity are available; each prime that splits as ${tex`P\cdot\bar P`} multiplies ${tex`|U|`} by 3 (${tex`k = 2`}: the ideals ${tex`P^2, P\bar P, \bar P^2`}). In this fixed field of degree 4 the ratio ${tex`\text{pairs}/n`} stays bounded as the window grows (the log ratio drifts down to 1); compare the Erdős grid with the same ${tex`n`}. The real construction needs the degree to grow without bound.`,
 	);
 	const { svg, canvas } = stage(fig.body, W, H);
 	const cv = canvas(M.x, M.y, M.s, M.s, 940);

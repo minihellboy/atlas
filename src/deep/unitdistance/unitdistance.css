@@ -84,6 +84,7 @@
 }
 
 /* --- Prose helpers --- */
+/* Equation card: KaTeX display blocks with small caption labels */
 .ud-eq {
   max-width: 740px;
   margin: 14px 0;
@@ -92,8 +93,10 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   color: #e8dcb8;
-  font: 14px/1.7 var(--mono);
-  overflow-x: auto;
+}
+
+.ud-eq .tex-block {
+  margin: 6px 0;
 }
 
 .ud-eq small {
@@ -102,6 +105,16 @@
   font: 11px var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.ud-eq small .katex {
+  font-size: 1.15em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ud-eq .tex-block + small {
+  margin-top: 6px;
 }
 
 .ud-steps {
@@ -165,7 +178,6 @@ table.ud-params td {
 
 table.ud-params td:first-child {
   color: var(--accent);
-  font-family: var(--mono);
   white-space: nowrap;
 }
 
@@ -175,7 +187,16 @@ table.ud-params td.num {
   white-space: nowrap;
 }
 
-/* Long monospace formulas in the hero facts may break on narrow screens */
-.deep-hero .facts .m {
-  overflow-wrap: anywhere;
+/* Narrow screens: let the bound formulas wrap at relations, and keep the
+   hero facts' formulas inside the column */
+@media (max-width: 600px) {
+  table.history td.bound,
+  table.ud-params td.num {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .deep-hero .facts .katex {
+    font-size: 1em;
+  }
 }

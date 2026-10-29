@@ -99,22 +99,26 @@ blockquote.ym-quote cite {
   letter-spacing: 0.04em;
 }
 
-/* --- Formula line --- */
+/* --- Display formula card: KaTeX blocks with an optional note below --- */
 .ym-eq {
   max-width: 740px;
   margin: 14px 0;
-  padding: 10px 16px;
+  padding: 4px 16px 8px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 6px;
   color: #e8dcb8;
-  font: 14px/1.7 var(--mono);
-  overflow-x: auto;
 }
 
-.ym-eq small {
+.ym-eq .tex-block {
+  margin: 10px 0;
+}
+
+.ym-eq .ym-note {
+  margin: 4px 0 2px;
   color: var(--dim);
-  font-size: 11px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /* Three status columns */
@@ -125,5 +129,29 @@ blockquote.ym-quote cite {
 @media (max-width: 1200px) {
   .columns.three {
     grid-template-columns: 1fr;
+  }
+}
+
+/* KaTeX display blocks: keep the hidden MathML inside the scroll box, and a
+   slightly smaller size on phones so most formulas fit without scrolling */
+article .tex-block {
+  position: relative;
+}
+
+@media (max-width: 760px) {
+  article .tex-block .katex {
+    font-size: 1em;
+  }
+
+  .ym-eq {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* Phones: let the long hyphenated names in the history table wrap (it ran 2px wide) */
+@media (max-width: 760px) {
+  #hard table.history td {
+    overflow-wrap: anywhere;
   }
 }

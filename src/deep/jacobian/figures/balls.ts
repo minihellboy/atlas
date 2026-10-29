@@ -3,6 +3,7 @@ import { button, figure, readout, slider, spacer, whenVisible } from '../../figu
 import { F, preimages, type V3 } from '../math';
 import { num, SHEET } from './common';
 import { frame, glass, meshVolume, titles, twin, type Box } from './scene3';
+import { tex } from '../../../tex';
 
 const HEIGHT = 500;
 const SRC: Box = { min: [-1.8, -2.2, -1], max: [1.8, 2.2, 9.5] };
@@ -21,7 +22,7 @@ export function ballsFigure(host: HTMLElement): void {
 		host,
 		'Figure 4',
 		'Three balls, three images, one shared point',
-		'Left, source space: balls of radius r around the three points (−1/(2s), 3s, 26s²), (0, 0, −s²) and (1/(2s), −3s, 26s²), and the curves they travel along as s varies (s = ½ gives the announced points). Right, target space: the image of each ball under F, computed by pushing a sphere of 24,320 triangles through F. All three images contain the single point (−s², 0, 0) on the a-axis. Each image is a smooth deformed ball with exactly twice the volume of its source; the readout measures the triangle meshes and gets −2, up to the error of the triangulation (from a few parts in ten thousand for small balls to 0.2% at r = 0.25); the sign records that F reverses orientation. The middle ball stays nearly round; the outer two are flattened into wide sheets, since there J stretches by about 10 in one direction and squeezes by about 50 in another. When the animation holds still, the figure estimates how much the three images overlap, by sampling each ball (since |det J| is constant, uniform points in a ball go to uniform points in its image) and counting, for each image point, how many of the balls contain one of its preimages. Drag to turn both views.',
+		`Left, source space: balls of radius ${tex`r`} around the three points ${tex`(-1/(2s), 3s, 26s^2)`}, ${tex`(0, 0, -s^2)`} and ${tex`(1/(2s), -3s, 26s^2)`}, and the curves they travel along as ${tex`s`} varies (${tex`s = \tfrac12`} gives the announced points). Right, target space: the image of each ball under ${tex`F`}, computed by pushing a sphere of 24,320 triangles through ${tex`F`}. All three images contain the single point ${tex`(-s^2, 0, 0)`} on the ${tex`a`}-axis. Each image is a smooth deformed ball with exactly twice the volume of its source; the readout measures the triangle meshes and gets ${tex`-2`}, up to the error of the triangulation (from a few parts in ten thousand for small balls to 0.2% at ${tex`r = 0.25`}); the sign records that ${tex`F`} reverses orientation. The middle ball stays nearly round; the outer two are flattened into wide sheets, since there ${tex`J`} stretches by about 10 in one direction and squeezes by about 50 in another. When the animation holds still, the figure estimates how much the three images overlap, by sampling each ball (since ${tex`|\det J|`} is constant, uniform points in a ball go to uniform points in its image) and counting, for each image point, how many of the balls contain one of its preimages. Drag to turn both views.`,
 	);
 	const tw = twin(fig.body, HEIGHT, {
 		left: [new THREE.Vector3(0, 0, 4.2), 21],

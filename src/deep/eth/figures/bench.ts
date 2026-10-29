@@ -3,6 +3,7 @@ import { button, figure, readout, slider, spacer } from '../../figure';
 import type { Result } from '../sat';
 import type { Job, Reply, SolverId } from '../worker';
 import { C, label, ms, num, serif } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 420;
 
@@ -19,7 +20,7 @@ export function benchFigure(host: HTMLElement): void {
 		host,
 		'Figure 1',
 		'A SAT bench: five real solvers on the same random formula',
-		'Every run generates a uniformly random k-CNF (m = αn clauses, k distinct variables each) and runs five solvers on it in a Web Worker. Work is counted in each solver\'s own unit, so bar lengths compare growth, not speed. Witnesses are checked against the formula; the two counters must agree exactly. The randomized solvers can only ever say "satisfiable": on an unsatisfiable formula they exhaust their budget and give up, which is why ETH and the 2026 claims are about deterministic worst-case algorithms. Brute force is skipped above n = 24.',
+		`Every run generates a uniformly random ${tex`k`}-CNF (${tex`m = \alpha n`} clauses, ${tex`k`} distinct variables each) and runs five solvers on it in a Web Worker. Work is counted in each solver's own unit, so bar lengths compare growth, not speed. Witnesses are checked against the formula; the two counters must agree exactly. The randomized solvers can only ever say "satisfiable": on an unsatisfiable formula they exhaust their budget and give up, which is why ETH and the 2026 claims are about deterministic worst-case algorithms. Brute force is skipped above ${tex`n = 24`}.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const g = el('g', {}, svg);

@@ -3,6 +3,7 @@ import { button, figure, readout, slider, spacer, whenVisible } from '../../figu
 import { preimages, type V3 } from '../math';
 import { SHEET } from './common';
 import { dotTexture, frame, glass, meshVolume, onceNear, quarticSurface, titles, twin, type Box } from './scene3';
+import { tex } from '../../../tex';
 
 const HEIGHT = 520;
 const T: V3 = [-0.25, 0, 0]; // the centre of the target ball: Q = −4 there
@@ -21,7 +22,7 @@ export function volumeFigure(host: HTMLElement): void {
 		host,
 		'Figure 5',
 		'The preimage of a ball: three pieces, each half its volume',
-		'Right: a ball of radius ρ around (−1/4, 0, 0) in target space, filled with 6,000 random points, and the violet surface Q = 0, which touches the sphere of radius ¼ at the origin. Left: the three preimages of each point, found by solving the cubic of section 6 and coloured by sheet (preimages sorted by x). The glass shells are the preimages of the ball\'s boundary sphere: each of its 1,617 vertices is pulled back through the same sheet, which gives three closed triangle meshes, and their volumes are measured directly. Each is half the ball\'s volume, with orientation reversed, so the preimage of the ball has 3/2 of its volume; the small deviations are the error of the triangulation, which grows as the pieces stretch. The middle piece, near (0, 0, −1/4), stays small and round; the outer two are long, because there F squeezes hard in one direction. Grow the ball towards the surface Q = 0 and the outer pieces stretch further and further: at ρ = ¼ they reach infinity.',
+		`Right: a ball of radius ${tex`\rho`} around ${tex`(-1/4, 0, 0)`} in target space, filled with 6,000 random points, and the violet surface ${tex`Q = 0`}, which touches the sphere of radius ${tex`\tfrac14`} at the origin. Left: the three preimages of each point, found by solving the cubic of section 6 and coloured by sheet (preimages sorted by x). The glass shells are the preimages of the ball's boundary sphere: each of its 1,617 vertices is pulled back through the same sheet, which gives three closed triangle meshes, and their volumes are measured directly. Each is half the ball's volume, with orientation reversed, so the preimage of the ball has ${tex`3/2`} of its volume; the small deviations are the error of the triangulation, which grows as the pieces stretch. The middle piece, near ${tex`(0, 0, -1/4)`}, stays small and round; the outer two are long, because there ${tex`F`} squeezes hard in one direction. Grow the ball towards the surface ${tex`Q = 0`} and the outer pieces stretch further and further: at ${tex`\rho = \tfrac14`} they reach infinity.`,
 	);
 	const tw = twin(fig.body, HEIGHT, {
 		left: [new THREE.Vector3(0, 0, 5.6), 21],

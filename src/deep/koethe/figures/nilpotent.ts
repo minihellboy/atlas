@@ -1,5 +1,6 @@
 import { el } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer } from '../../figure';
+import { tex } from '../../../tex';
 import { C, label, matrixTiles, mid, serif, valueFill } from './common';
 
 const W = 1100, H = 470;
@@ -25,7 +26,7 @@ export function nilpotentFigure(host: HTMLElement): void {
 		host,
 		'Figure 2',
 		'Nil is not the same as nilpotent',
-		'Top: strictly upper triangular s × s integer matrices (zero on and below the diagonal), entries coloured by sign and size, exact zeros dark. Every power pushes the nonzero band one diagonal further from the diagonal, so A<sup>s</sup> = 0 — and the same is true for a product of any s such matrices, different or not. That is a <b>nilpotent ideal</b>: one exponent kills every product. Bottom: the ring of all strictly upper triangular ℕ × ℕ matrices with finitely many nonzero entries. Each element lives in some s × s corner, so each is nilpotent and the ring is <b>nil</b>. But the matrix units E<sub>12</sub>, E<sub>23</sub>, … multiply to E<sub>1,k+1</sub> ≠ 0 for every k: no single exponent works, so the ring is <b>not nilpotent</b>. Köthe’s question lives in this gap.',
+		`Top: strictly upper triangular ${tex`s \times s`} integer matrices (zero on and below the diagonal), entries coloured by sign and size, exact zeros dark. Every power pushes the nonzero band one diagonal further from the diagonal, so ${tex`A^s = 0`} — and the same is true for a product of any ${tex`s`} such matrices, different or not. That is a <b>nilpotent ideal</b>: one exponent kills every product. Bottom: the ring of all strictly upper triangular ${tex`\N \times \N`} matrices with finitely many nonzero entries. Each element lives in some ${tex`s \times s`} corner, so each is nilpotent and the ring is <b>nil</b>. But the matrix units ${tex`E_{12}, E_{23}, \ldots`} multiply to ${tex`E_{1,k+1} \ne 0`} for every ${tex`k`}: no single exponent works, so the ring is <b>not nilpotent</b>. Köthe’s question lives in this gap.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const top = el('g', {}, svg), bottom = el('g', {}, svg);

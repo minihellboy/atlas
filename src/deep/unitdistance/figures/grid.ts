@@ -2,6 +2,7 @@ import { el } from '../../../overview/thumbs/svg';
 import { figure, readout, slider, spacer } from '../../figure';
 import { circlePoints, divisors, factor, gridHistogram, r2 } from '../math';
 import { big, C, choice, dirHue, hslCss, label, serif, stage } from './common';
+import { tex } from '../../../tex';
 
 const W = 1100, H = 470;
 const G = { x: 24, y: 28, s: 420 }; // grid canvas
@@ -19,7 +20,7 @@ export function gridFigure(host: HTMLElement): void {
 		host,
 		'Figure 1',
 		'Erdős\'s grid: choose the distance with the most representations',
-		'Left: the k × k grid with every pair at distance √m drawn, coloured by direction. Rescale the plane by 1/√m and each of these becomes a unit distance. Top right: the circle of radius √m around a grid point meets the integer lattice in r₂(m) points, so an interior point has r₂(m) partners. Jacobi\'s formula counts them from the divisors of m. Bottom right: the exact pair count for the twelve most frequent squared distances of this grid. Small m win in small grids; as the grid grows, products of primes 1 mod 4 (5, 13, 17, ...) take over, and choosing m with about log n / log log n such primes is what gives Erdős his n<sup>1 + c/log log n</sup>.',
+		`Left: the ${tex`k \times k`} grid with every pair at distance ${tex`\sqrt{m}`} drawn, coloured by direction. Rescale the plane by ${tex`1/\sqrt{m}`} and each of these becomes a unit distance. Top right: the circle of radius ${tex`\sqrt{m}`} around a grid point meets the integer lattice in ${tex`r_2(m)`} points, so an interior point has ${tex`r_2(m)`} partners. Jacobi's formula counts them from the divisors of ${tex`m`}. Bottom right: the exact pair count for the twelve most frequent squared distances of this grid. Small ${tex`m`} win in small grids; as the grid grows, products of primes 1 mod 4 (5, 13, 17, ...) take over, and choosing ${tex`m`} with about ${tex`\log n/\log\log n`} such primes is what gives Erdős his ${tex`n^{1 + c/\log\log n}`}.`,
 	);
 	const { svg, canvas } = stage(fig.body, W, H);
 	const cv = canvas(G.x, G.y, G.s, G.s, 840);
