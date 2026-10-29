@@ -2,6 +2,7 @@ import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { tex } from '../../../tex';
 import { initialVorticity, NS2D, type Initial } from '../math';
+import { reducedMotion, setPlaying, setSelected } from '../figure-ui';
 
 const N = 128;
 const PW = 640, PH = 440; // plot viewBox
@@ -24,8 +25,8 @@ export function ns2dFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
 		'Figure 1',
-		`Two-dimensional Navier–Stokes, solved live on a ${tex`128\times128`} torus`,
-		`Vorticity ${tex`\omega`} (amber anticlockwise, blue clockwise) under ${tex`\omega_t + u\cdot\nabla\omega = \nu\Delta\omega`} on ${tex`[0,2\pi)^2`}, computed in your browser by a pseudo-spectral method: FFTs for derivatives and for solving ${tex`-\Delta\psi = \omega`}, the 2/3 rule against aliasing, and fourth-order Runge–Kutta with the viscous term integrated exactly. The plot: kinetic energy, enstrophy and ${tex`\max|\omega|`}, each relative to its starting value. In two dimensions vorticity is only carried around and smoothed, never stretched, so ${tex`\max|\omega|`} cannot grow (the plot may show overshoots of a few parts in ten thousand from spectral ringing) and enstrophy can only fall: the equations are globally regular. The Taylor–Green state is an exact check: the nonlinear term vanishes identically and the computed decay matches ${tex`e^{-2\nu k^2 t}`} to about twelve digits.`,
+		`Two-dimensional Navier–Stokes on a ${tex`128\times128`} periodic grid`,
+		`Vorticity ${tex`\omega`} (amber anticlockwise, blue clockwise) under ${tex`\omega_t+u\cdot\nabla\omega=\nu\Delta\omega`} on ${tex`[0,2\pi)^2`}, computed by a pseudo-spectral method: FFTs for derivatives and ${tex`-\Delta\psi=\omega`}, the 2/3 dealiasing rule, and fourth-order Runge–Kutta with the viscous term integrated exactly. The plot shows kinetic energy, enstrophy and ${tex`\max|\omega|`}, relative to their starting values. For the continuum unforced 2D equation, maximum absolute vorticity cannot increase and enstrophy cannot increase; the finite spectral approximation can overshoot the maximum principle. The Taylor–Green preset has no nonlinear contribution: with ${tex`k=2`}, vorticity decays as ${tex`e^{-2\nu k^2t}`} and energy and enstrophy as ${tex`e^{-4\nu k^2t}`}. The dashed line checks vorticity; the readout compares its measured and exact decay rates.`,
 	);
 	const grid = document.createElement('div');
 	grid.className = 'ns-grid';
@@ -43,6 +44,9 @@ export function ns2dFigure(host: HTMLElement): void {
 
 	const plotWrap = document.createElement('div');
 	plotWrap.className = 'plot';
+	plotWrap.tabIndex = 0;
+	plotWrap.setAttribute('role', 'region');
+	plotWrap.setAttribute('aria-label', 'Simulation diagnostics chart; scroll horizontally to read all labels');
 	grid.appendChild(plotWrap);
 	const svg = el('svg', { viewBox: `0 0 ${PW} ${PH}` }, plotWrap);
 	const X0 = 50, X1 = PW - 16, Y0 = 34, Y1 = 330;
@@ -61,7 +65,7 @@ export function ns2dFigure(host: HTMLElement): void {
 	const exactLabel = text(svg, X0 + 300, Y1 + 86, '', { 'font-size': 12, fill: '#c6c6d2' });
 	text(svg, X1, Y1 + 30, 'time t →', { 'font-size': 11, 'text-anchor': 'end', fill: '#8a8a9a' });
 
-	let kind: Initial = 'vortices', seed = 1, nu = 1e-3, playing = true;
+	let kind: Initial = 'vortices', seed = 1, nu = 1e-3, playing = !reducedMotion();
 	let ns = new NS2D(N, nu);
 	const field = new Float64Array(N * N);
 	let lastU = 1, scale = 1, E0 = 1, Z0 = 1, W0 = 1, tMax = 10, peakW = 0;
@@ -138,7 +142,7 @@ export function ns2dFigure(host: HTMLElement): void {
 				p += `${i ? 'L' : 'M'}${px(t).toFixed(1)} ${py(Math.exp(-nu * K2 * t)).toFixed(1)}`;
 			}
 			exact.setAttribute('d', p);
-			exactLabel.textContent = '- - exact e^(−2νk²t), k = 2';
+			exactLabel.textContent = 'exact vorticity e^(−2νk²t)';
 			const rate = maxW > 0 && ns.t > 0 ? -Math.log(maxW / W0) / ns.t : 0;
 			out.innerHTML = `t = ${ns.t.toFixed(2)} · measured decay rate of ω <b>${ns.t > 0 ? rate.toPrecision(8) : '—'}</b> · exact 2νk² = ${(nu * K2).toPrecision(8)}`;
 		} else {
@@ -159,27 +163,29 @@ export function ns2dFigure(host: HTMLElement): void {
 		const b = button(fig.controls, label, () => {
 			if (k === 'vortices' && kind === 'vortices') seed++;
 			kind = k;
-			buttons.forEach((x) => x.classList.toggle('on', x === b));
+			buttons.forEach((x) => setSelected(x, x === b));
 			reset();
 		});
-		b.classList.toggle('on', k === kind);
+		setSelected(b, k === kind);
 		buttons.push(b);
 	}
-	slider(fig.controls, 'ν', { min: -4, max: -1.5, step: 0.05, value: Math.log10(nu), format: (v) => (10 ** v).toExponential(1) }, (v) => {
+	const viscosity = slider(fig.controls, 'Viscosity ν', { min: -4, max: -1.5, step: 0.05, value: Math.log10(nu), format: (v) => (10 ** v).toExponential(1) }, (v) => {
 		nu = 10 ** v;
-		ns.nu = nu;
-		if (kind === 'taylor') reset();
+		viscosity.setAttribute('aria-valuetext', nu.toExponential(1));
+		reset();
 	});
-	const play = button(fig.controls, 'Pause', () => {
+	viscosity.setAttribute('aria-valuetext', nu.toExponential(1));
+	const play = button(fig.controls, '', () => {
 		playing = !playing;
-		play.textContent = playing ? 'Pause' : 'Play';
+		setPlaying(play, playing);
 	});
+	setPlaying(play, playing);
 	button(fig.controls, 'Restart', () => reset());
 	spacer(fig.controls);
 	const out = readout(fig.controls);
 
 	reset();
-	whenVisible(canvas, () => {
+	whenVisible(fig.root, () => {
 		if (!playing) return;
 		const start = performance.now();
 		const dx = (2 * Math.PI) / N;

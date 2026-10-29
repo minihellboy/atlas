@@ -1,5 +1,6 @@
 import { button, figure, spacer } from '../../figure';
 import { tex } from '../../../tex';
+import { setSelected } from '../figure-ui';
 
 // The Clay problem's four alternatives, and the neighbouring equations, as a
 // grid of (equation, domain) × (no force, smooth force). Each cell records
@@ -10,9 +11,9 @@ type Status = 'regular' | 'proved' | 'claimed' | 'open' | 'none';
 const STATUS: Record<Status, { label: string; color: string }> = {
 	regular: { label: 'globally regular (proved)', color: 'var(--green)' },
 	proved: { label: 'blowup proved earlier', color: 'var(--red)' },
-	claimed: { label: 'blowup claimed in 2026, Lean-checked, not yet refereed', color: 'var(--accent)' },
-	open: { label: 'open', color: '#5c5c6c' },
-	none: { label: 'not addressed here', color: '#2c2c38' },
+	claimed: { label: 'blowup claimed (2026); Lean certificate available; review ongoing', color: 'var(--accent)' },
+	open: { label: 'open', color: 'var(--muted)' },
+	none: { label: 'not addressed here', color: 'var(--muted)' },
 };
 
 interface Cell {
@@ -56,7 +57,7 @@ const ROWS: Row[] = [
 			OPEN_A('ℝ³', 'A'),
 			{
 				status: 'claimed',
-				short: 'OpenAI, 8 Sep 2026: zero initial velocity, compactly supported smooth force',
+				short: 'From rest; smooth force',
 				clay: 'C',
 				title: '(C) Breakdown on ℝ³',
 				body: 'Theorem 1.1 of the OpenAI paper: for every ν &gt; 0 there are a force f ∈ C<sub>c</sub><sup>∞</sup>(ℝ³ × (0, ∞)) and a smooth solution on [0, 1) starting from rest, supported in a fixed compact set, with bounded kinetic energy and lim sup ‖u(t)‖<sub>∞</sub> = ∞ as t ↑ 1. So no smooth global solution with bounded energy exists. Formalised in Lean as the Comparator challenge <code>navier_stokes_breakdown_R3</code>. Not yet independently refereed.',
@@ -72,7 +73,7 @@ const ROWS: Row[] = [
 			OPEN_A('ℝ³/ℤ³', 'B'),
 			{
 				status: 'claimed',
-				short: 'OpenAI: follows from compact support (Corollary 10.6)',
+				short: 'Periodic case',
 				clay: 'D',
 				title: '(D) Breakdown on ℝ³/ℤ³',
 				body: 'Corollary 10.6 rescales the compactly supported construction into a periodic cell and periodises it. Its force is smooth, spatially periodic, and compactly supported in time, so it satisfies Clay’s temporal decay condition (9). There is no global smooth periodic solution. Lean target: <code>navier_stokes_breakdown_periodic</code>.',
@@ -193,60 +194,72 @@ export function alternativesFigure(host: HTMLElement): void {
 	left.appendChild(legend);
 	const detail = document.createElement('div');
 	detail.className = 'alt-detail';
+	detail.id = 'ns-alternative-detail';
+	detail.setAttribute('role', 'region');
+	detail.setAttribute('aria-label', 'Selected alternative details');
+	detail.setAttribute('aria-live', 'polite');
 	wrap.appendChild(detail);
 
 	let showAll = false;
 	let selected: Cell = ROWS[0].cells[1];
+	const choices = new Map<Cell, HTMLButtonElement>();
 
-	function select(cell: Cell, td?: HTMLElement): void {
+	function select(cell: Cell): void {
 		selected = cell;
-		table.querySelectorAll('td').forEach((x) => x.classList.toggle('sel', x === td));
+		for (const [candidate, b] of choices) {
+			setSelected(b, candidate === cell);
+			b.parentElement!.classList.toggle('sel', candidate === cell);
+		}
 		const s = STATUS[cell.status];
 		detail.style.borderTop = `2px solid ${s.color}`;
-		detail.innerHTML = `<h4>${cell.title}</h4><p style="color:${s.color};font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em">${s.label}</p><p>${cell.body}</p>${cell.src ? `<p class="src">Source: ${cell.src}</p>` : ''}`;
+		detail.innerHTML = `<h3>${cell.title}</h3><p style="color:${s.color};font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em">${s.label}</p><p>${cell.body}</p>${cell.src ? `<p class="src">Source: ${cell.src}</p>` : ''}`;
 	}
 
 	function render(): void {
 		const rows = ROWS.filter((r) => showAll || r.clay);
-		table.innerHTML = `<tr><th></th><th>No force (f ≡ 0)</th><th>Smooth force allowed</th></tr>`;
-		let selTd: HTMLElement | undefined;
+		choices.clear();
+		table.innerHTML = `<caption class="sr-only">Compare unforced and forced equations. Select an alternative to read its statement and source.</caption><thead><tr><th scope="col">Setting</th><th scope="col">No force (f ≡ 0)</th><th scope="col">Force allowed</th></tr></thead><tbody></tbody>`;
 		for (const row of rows) {
 			const tr = document.createElement('tr');
-			tr.innerHTML = `<th class="row">${row.name}<small>${row.sub}</small></th>`;
+			tr.innerHTML = `<th class="row" scope="row">${row.name}<small>${row.sub}</small></th>`;
 			for (const cell of row.cells) {
 				const td = document.createElement('td');
 				td.style.setProperty('--c', STATUS[cell.status].color);
-				td.innerHTML = `${cell.clay ? `<span class="clay">${cell.clay}</span>` : ''}<span class="tag">${cell.status === 'none' ? '' : STATUS[cell.status].label.split(' (')[0].split(',')[0]}</span>${cell.short}`;
-				td.addEventListener('click', () => select(cell, td));
-				if (cell === selected) selTd = td;
+				const choice = document.createElement('button');
+				choice.type = 'button';
+				choice.className = 'alt-choice';
+				choice.setAttribute('aria-controls', detail.id);
+				choice.innerHTML = `${cell.clay ? `<span class="clay">${cell.clay}</span> ` : ''}<span class="tag">${cell.status === 'claimed' ? 'Claimed (2026)' : cell.status === 'none' ? '' : STATUS[cell.status].label.split(' (')[0]}</span> <span>${cell.short}</span>`;
+				choice.setAttribute('aria-label', `${choice.textContent}. ${row.name}: ${cell.title}`);
+				choice.addEventListener('click', () => select(cell));
+				choices.set(cell, choice);
+				td.appendChild(choice);
 				tr.appendChild(td);
 			}
-			table.appendChild(tr);
+			table.querySelector('tbody')!.appendChild(tr);
 		}
-		if (!selTd) {
-			selected = ROWS[0].cells[1];
-			selTd = table.querySelectorAll('td')[1] as HTMLElement;
-		}
-		select(selected, selTd);
+		if (!choices.has(selected)) selected = ROWS[0].cells[1];
+		select(selected);
 	}
 
 	const clay = button(fig.controls, 'The prize problem', () => {
 		showAll = false;
-		clay.classList.add('on');
-		all.classList.remove('on');
+		setSelected(clay, true);
+		setSelected(all, false);
 		render();
 	});
 	const all = button(fig.controls, 'Neighbouring equations too', () => {
 		showAll = true;
-		all.classList.add('on');
-		clay.classList.remove('on');
+		setSelected(all, true);
+		setSelected(clay, false);
 		render();
 	});
-	clay.classList.add('on');
+	setSelected(clay, true);
+	setSelected(all, false);
 	spacer(fig.controls);
 	const note = document.createElement('span');
 	note.className = 'readout';
-	note.textContent = 'Clay, 11 Sep 2026: "apparently been settled"; credit by a "deliberately unhurried" process';
+	note.textContent = 'Select a cell to read its statement and source. Keyboard: Tab, then Enter or Space.';
 	fig.controls.appendChild(note);
 	render();
 }

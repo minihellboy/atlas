@@ -1,6 +1,6 @@
 import { mountNav } from '../../nav';
 import { entries } from '../../timeline/entries';
-import { footHtml, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
+import { footHtml, ladderHtml, mountFigure, trackReading, type Sections } from '../page';
 import { coreHero } from './figures/hero';
 import { alternativesFigure } from './figures/alternatives';
 import { auditFigure } from './figures/audit';
@@ -20,6 +20,8 @@ import './navierstokes.css';
 const BASE = import.meta.env.BASE_URL;
 const entry = entries.find((e) => e.id === 'navierstokes')!;
 mountNav('deep', 'navierstokes');
+document.body.classList.add('navierstokes-page');
+document.body.insertAdjacentHTML('afterbegin', '<a class="ns-skip" href="#equations">Skip to the explanation</a>');
 
 const a = (href: string, label: string): string => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
 const URL = {
@@ -51,10 +53,10 @@ const SECTIONS: Sections = [
 	['problem', 'The million-dollar question'],
 	['hard', 'Why three dimensions are hard'],
 	['blowup', 'What blowup looks like'],
-	['road', 'The road to 2026'],
-	['week', 'Eleven days in September'],
-	['credit', 'Who did what first'],
 	['proof', 'What the proof does'],
+	['road', 'The road to 2026'],
+	['week', 'Announcements and follow-ups'],
+	['credit', 'Who did what first'],
 	['lean', 'Lean is not the paper'],
 	['status', 'Where things stand'],
 	['sources', 'Sources'],
@@ -62,24 +64,37 @@ const SECTIONS: Sections = [
 
 const app = document.getElementById('app')!;
 app.innerHTML = `
-	<div class="progress"></div>
+	<div class="progress" aria-hidden="true"></div>
 	<header class="deep-hero">
 		<div>
 			<p class="eyebrow"><a href="${BASE}timeline/#navierstokes">Timeline 2026</a> · Deep dive · Physics &amp; PDE · 7–8 September 2026</p>
 			<h1>Finite-time blowup for <span style="white-space:nowrap">Navier–Stokes</span></h1>
 			<p class="dek">Can a smooth fluid flow become singular even when the force pushing it stays smooth? OpenAI's September 2026 paper claims yes for three-dimensional Navier–Stokes, starting from rest. It addresses Clay's forced breakdown alternatives (C) and (D). The unforced question remains open, and independent review of the paper is ongoing.</p>
 			<dl class="facts">
-				<dt>Claim</dt><dd>For every viscosity ${tex`\nu > 0`}, a flow starting from rest has uniformly bounded kinetic energy on ${tex`0\le t<1`} but ${tex`\limsup_{t\uparrow1}\|u(t)\|_\infty=\infty`}. The force is smooth through ${tex`t=1`} and compactly supported in space and time on ${tex`\R^3`}; periodisation gives the torus case. ${a(URL.nsPaper + '#page=1', 'Theorem 1.1, p. 1')}</dd>
+				<dt>Claim</dt><dd>At every positive viscosity, a smooth force can drive a 3D flow from rest to unbounded speed while its total energy stays uniformly bounded before blowup. ${a(URL.nsPaper + '#page=1', 'Theorem 1.1, p. 1')}</dd>
+				<dt>Review</dt><dd>Lean certificates available; independent review of the written proof is ongoing. <a href="#lean">What the certificate establishes →</a></dd>
+				<dt>As of</dt><dd><time datetime="2026-10-29">29 October 2026</time></dd>
+			</dl>
+			<details class="research-context">
+				<summary>Papers and contributors</summary>
+				<dl class="facts">
 				<dt>Papers</dt><dd>OpenAI: ${a(URL.nsPaper, 'Finite time blowup for Navier–Stokes')} (166 pp) and ${a(URL.eulerPaper, '… for the Euler equation')} (57 pp, no force) · Buckmaster–Alpöge: forced ${a(URL.baEuler, 'Euler')} (112 pp), ${a(URL.baBous, 'Boussinesq')} (76 pp), ${a(URL.baIpm, 'IPM')} (57 pp, with Coiculescu)</dd>
 				<dt>Made by</dt><dd>An internal OpenAI model, ~10,000 agents for ~88 hours · Tristan Buckmaster (NYU) and Levent Alpöge (Anthropic, in a personal capacity) with Claude, Codex and other models</dd>
 				<dt>Builds on</dt><dd>Diego Córdoba and Luis Martínez-Zoroa's forced-blowup program (2023–)</dd>
 				<dt>Status</dt><dd>${ladderHtml(entry)}</dd>
-			</dl>
+				</dl>
+			</details>
 		</div>
 		<div class="hero-thumb"></div>
 	</header>
+	<main>
+	<nav class="reading-guide" aria-label="Reading paths">
+		<a href="#problem"><b>Understand the claim</b><span>Forced flow, unforced flow, and Clay's four alternatives</span></a>
+		<a href="#proof"><b>Follow the construction</b><span>The collapsing core, oscillatory pulses, and smooth force</span></a>
+		<a href="#lean"><b>Check the evidence</b><span>The paper, the Lean certificate, and the independent audit</span></a>
+	</nav>
 	<div class="doc">
-		${tocHtml(SECTIONS)}
+		<nav class="toc" aria-label="On this page"><details ${innerWidth > 1300 ? 'open' : ''}><summary>On this page</summary><ol>${SECTIONS.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ol></details></nav>
 		<article>
 			<section id="equations">
 				<h2><small>1</small>What the equations say</h2>
@@ -133,8 +148,28 @@ app.innerHTML = `
 				<div class="aside">The model is an analogy, not evidence. Putting transport back into such models can change the outcome, and the real 3D question has many more ways to escape. What the models do show is the shape of the task: blowup is a race between amplification and everything that would stop it, run over infinitely many scales.</div>
 			</section>
 
+			<section id="proof">
+				<h2><small>5</small>What the proof does</h2>
+				<p class="lead">${a(URL.nsPaper + '#page=1', 'OpenAI’s Theorem 1.1')}: for every ${tex`\nu>0`} there are a force ${tex`f\in C_c^\infty(\R^3\times(0,\infty))`} and smooth ${tex`u,p`} on ${tex`\R^3\times[0,1)`}, starting from ${tex`u=0`} and supported in a fixed compact set, with uniformly bounded kinetic energy and ${tex`\limsup_{t\uparrow1}\|u(t)\|_\infty=\infty`}. Smoothness is claimed before the singular time, not at it; the force remains smooth through that time.</p>
+				<p>The construction has three parts. Compare ${a(URL.nsPaper + '#page=3', '§2, physical mechanism')}, ${a(URL.nsPaper + '#page=6', '§3, proof outline')}, and ${a(URL.nsPaper + '#page=125', 'Corollary 10.6, periodic construction')} in the original paper.</p>
+				<ul>
+					<li><b>A collapsing vortex core.</b> Fluid spirals in towards an axis and flows out along it, in a profile that is self-similar to leading order, with the anisotropic scales of Figure 3. Viscosity is not a nuisance here but part of the balance: the radial Reynolds number stays bounded, so diffusion competes with the inflow at every scale, while the swirl Reynolds number grows like ${tex`\tau^{-h}`}.</li>
+					<li><b>Pulses that supply the missing force.</b> Joining the core to the outside flow leaves a momentum imbalance in a surrounding annulus that becomes unbounded as ${tex`t\uparrow 1`}, so it cannot be paid for by a smooth force. Instead the flow carries ring-shaped oscillatory pulses, each seeded by an exponentially small force and amplified by the background shear, whose averaged quadratic momentum fluxes cancel the singular part of the imbalance. Their wavelength is sheared shorter until viscosity damps them; successive families sit at ever finer scales. Corrections to every order remove what is left.</li>
+					<li><b>A smooth outside and a cutoff.</b> Beyond the annulus the flow is a purely rotating heat exterior. At each fixed positive radius it has a smooth limit at the singular time, allowing spatial and temporal cutoffs that preserve smooth forcing. The fixed compact spatial support then permits rescaling into a periodic cell and periodisation, giving (D) via Corollary 10.6.</li>
+				</ul>
+				<p>Córdoba and Martínez-Zoroa's program, which Buckmaster and Alpöge extended, also stacks amplified high-frequency layers, but as Tao summarised it, "the low frequency components are used to exponentially amplify the high frequency components, allowing them to take over the dynamics at just the right time before blowup for the next iteration to proceed." In OpenAI's construction the amplified pulses instead feed a mean force back onto a single collapsing vortex. Scientific American's summary, after talking to experts reading the paper: "OpenAI's proof builds its unnatural force in a totally distinct way."</p>
+				<p>The <b>Euler companion</b> paper goes further in one respect: it uses no force at all. From smooth, compactly supported initial data on ${tex`\R^3`} it constructs a solution with ${tex`\limsup \|\nabla u\|_\infty = \infty`} and a divergent BKM integral at a finite time. It is not a prize problem, but unforced blowup from smooth data in the whole space had been open; OpenAI says this was the "easier" problem its agents solved first, with nearly 100 agents in about 50 hours.</p>
+				<h3 style="font:600 20px var(--serif);color:#ececf4;margin:26px 0 8px">What the Lean certificate covers</h3>
+				<p>The ${a(URL.repo, 'repository')} formalises both papers in Lean 4 with Mathlib, in roughly 2,650 files. Its top-level targets are "Comparator challenges": reference statements of alternatives (C) and (D) adapted from Google DeepMind's ${a(URL.formal, 'Formal Conjectures')} formalisation of Fefferman's text, which the ${a(URL.comparator, 'Comparator')} tool checks the proof against. The (C) target reads:</p>
+				<div class="lean-code" tabindex="0" role="region" aria-label="Lean statement of whole-space breakdown; scroll horizontally to read">theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu > 0) :
+    ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),
+    InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧
+    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p)</div>
+				<p>If those definitions match Fefferman's statement, the proof has no proof holes or unapproved extra axioms, and the checking pipeline is sound, a successful check establishes the formal version of (C). That guarantee concerns the statement being checked. It does not certify every intermediate claim or argument in the 166-page paper. The repository provides separate ${a(URL.repo + '/tree/main/ComparatorChallenges', 'Comparator checking instructions')}; this page does not rerun that formal verification.</p>
+			</section>
+
 			<section id="road">
-				<h2><small>5</small>The road to 2026</h2>
+				<h2><small>6</small>The road to 2026</h2>
 				<p>Ninety years of partial results, read with hindsight, split into two programs: pin down regularity criteria and rule scenarios out, or construct a singularity in some nearby problem and creep towards the real one. The constructions moved fastest after 2013, first with computers, then with forcing.</p>
 				<table class="history">
 					<tr><th>Year</th><th>Result</th><th>Setting</th></tr>
@@ -158,7 +193,7 @@ app.innerHTML = `
 			</section>
 
 			<section id="week">
-				<h2><small>6</small>Eleven days in September</h2>
+				<h2><small>7</small>Announcements and follow-ups</h2>
 				<p class="lead">The mathematics and the dispute arrived together. This chronology uses the parties' own documents where they exist, and says so where it relies on reporting.</p>
 				<div id="fig-saga"></div>
 				<ol class="chrono">
@@ -177,7 +212,7 @@ app.innerHTML = `
 			</section>
 
 			<section id="credit">
-				<h2><small>7</small>Who did what first</h2>
+				<h2><small>8</small>Who did what first</h2>
 				<p>Some things are not in dispute. Buckmaster and Alpöge posted smooth-forced <b>Euler</b> blowup first, about twelve hours before OpenAI's announcement, and OpenAI's post recognises it: "We recognize the priority of their work on forced Euler and congratulate them on their remarkable mathematical achievement." The forced <b>Navier–Stokes</b> result, the one that matches Clay's (C) and (D), is OpenAI's; Buckmaster and Alpöge have announced a <i>hypodissipative</i> Navier–Stokes result but not released it. Both groups credit the underlying program to Córdoba and Martínez-Zoroa, and neither is after the money: OpenAI says it will not claim the prize, and Buckmaster said he had no interest in it, only in the pair being credited as "part of the [mathematical] story" (as reported by Wikipedia). What is disputed is how the two efforts are connected.</p>
 				<div class="columns">
 					<div class="panel" style="--c: var(--accent)">
@@ -207,29 +242,9 @@ app.innerHTML = `
 				<p>The wider reaction was about the profession as much as the proof. Tao worried that "even the rumor of someone working on a problem can trigger a massive amount of AI-powered effort to flatten it before the original research project has time to reach its full potential". Buckmaster called it "a Deep Blue-Kasparov moment" and asked for "serious and unhurried discussion". On 11 September Fields medallists published the open letter "A Severe Misalignment of AI in Mathematics" against treating open problems as benchmarks.</p>
 			</section>
 
-			<section id="proof">
-				<h2><small>8</small>What the proof does</h2>
-				<p class="lead">${a(URL.nsPaper + '#page=1', 'OpenAI’s Theorem 1.1')}: for every ${tex`\nu>0`} there are a force ${tex`f\in C_c^\infty(\R^3\times(0,\infty))`} and smooth ${tex`u,p`} on ${tex`\R^3\times[0,1)`}, starting from ${tex`u=0`} and supported in a fixed compact set, with uniformly bounded kinetic energy and ${tex`\limsup_{t\uparrow1}\|u(t)\|_\infty=\infty`}. Smoothness is claimed before the singular time, not at it; the force remains smooth through that time.</p>
-				<p>The construction has three parts. Compare ${a(URL.nsPaper + '#page=3', '§2, physical mechanism')}, ${a(URL.nsPaper + '#page=6', '§3, proof outline')}, and ${a(URL.nsPaper + '#page=125', 'Corollary 10.6, periodic construction')} in the original paper.</p>
-				<ul>
-					<li><b>A collapsing vortex core.</b> Fluid spirals in towards an axis and flows out along it, in a profile that is self-similar to leading order, with the anisotropic scales of Figure 3. Viscosity is not a nuisance here but part of the balance: the radial Reynolds number stays bounded, so diffusion competes with the inflow at every scale, while the swirl Reynolds number grows like ${tex`\tau^{-h}`}.</li>
-					<li><b>Pulses that supply the missing force.</b> Joining the core to the outside flow leaves a momentum imbalance in a surrounding annulus that becomes unbounded as ${tex`t\uparrow 1`}, so it cannot be paid for by a smooth force. Instead the flow carries ring-shaped oscillatory pulses, each seeded by an exponentially small force and amplified by the background shear, whose averaged quadratic momentum fluxes cancel the singular part of the imbalance. Their wavelength is sheared shorter until viscosity damps them; successive families sit at ever finer scales. Corrections to every order remove what is left.</li>
-					<li><b>A smooth outside and a cutoff.</b> Beyond the annulus the flow is a purely rotating heat exterior. At each fixed positive radius it has a smooth limit at the singular time, allowing spatial and temporal cutoffs that preserve smooth forcing. The fixed compact spatial support then permits rescaling into a periodic cell and periodisation, giving (D) via Corollary 10.6.</li>
-				</ul>
-				<p>Córdoba and Martínez-Zoroa's program, which Buckmaster and Alpöge extended, also stacks amplified high-frequency layers, but as Tao summarised it, "the low frequency components are used to exponentially amplify the high frequency components, allowing them to take over the dynamics at just the right time before blowup for the next iteration to proceed." In OpenAI's construction the amplified pulses instead feed a mean force back onto a single collapsing vortex. Scientific American's summary, after talking to experts reading the paper: "OpenAI's proof builds its unnatural force in a totally distinct way."</p>
-				<p>The <b>Euler companion</b> paper goes further in one respect: it uses no force at all. From smooth, compactly supported initial data on ${tex`\R^3`} it constructs a solution with ${tex`\limsup \|\nabla u\|_\infty = \infty`} and a divergent BKM integral at a finite time. It is not a prize problem, but unforced blowup from smooth data in the whole space had been open; OpenAI says this was the "easier" problem its agents solved first, with nearly 100 agents in about 50 hours.</p>
-				<h3 style="font:600 20px var(--serif);color:#ececf4;margin:26px 0 8px">What the Lean certificate covers</h3>
-				<p>The ${a(URL.repo, 'repository')} formalises both papers in Lean 4 with Mathlib, in roughly 2,650 files. Its top-level targets are "Comparator challenges": reference statements of alternatives (C) and (D) adapted from Google DeepMind's ${a(URL.formal, 'Formal Conjectures')} formalisation of Fefferman's text, which the ${a(URL.comparator, 'Comparator')} tool checks the proof against. The (C) target reads:</p>
-				<div class="lean-code">theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu > 0) :
-    ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),
-    InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧
-    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p)</div>
-				<p>If those definitions say what Fefferman says, and Lean's kernel and the checking pipeline are sound, a successful check establishes (C) itself. That is a strong guarantee, and it is about the statement. It does not say that the 166-page paper is correct, that its lemmas are the ones Lean proves, or that any human understands why the construction works.</p>
-			</section>
-
 			<section id="lean">
 				<h2><small>9</small>Lean is not the paper</h2>
-				<p>On 6 October Alexander Bastounis, Fabian Circelli and Anders Hansen posted ${a(URL.audit, '"Navier-Stokes lost in translation"')}. Their target is a common inference: an AI translates a natural-language proof into Lean, the Lean compiles, therefore the natural-language proof is right. They distinguish translating a proof into <i>some</i> Lean proof of an already-formalised theorem, where success means only that it compiles, from a semantically faithful translation of every definition, statement and argument, and argue that only the second validates the text.</p>
+				<p>On 6 October Alexander Bastounis, Fabian Circelli and Anders Hansen posted ${a(URL.audit, '"Navier-Stokes lost in translation"')}. Their target is the inference that translating a written proof into accepted Lean code validates the written argument. They distinguish producing <i>some</i> checked proof of an already-formalised theorem, without proof holes or extra axioms, from faithfully translating every definition, statement and argument. The first can establish the theorem while leaving mistakes in the original written proof undetected.</p>
 				<blockquote class="q">Meeting the success criterion of (i) does not mean that the original NL proof is correct. Indeed, a full Lean compilation of the 'translation' does not guarantee a semantically faithful translation.<cite>Bastounis, Circelli, Hansen, arXiv:2610.08144, §1</cite></blockquote>
 				<p>They then compare OpenAI's paper with the Lean code at commit f9e8bc5 and give two worked examples where the formal lemma is not the paper's lemma.</p>
 				<div id="fig-audit"></div>
@@ -286,6 +301,7 @@ app.innerHTML = `
 			</section>
 		</article>
 	</div>
+	</main>
 	${footHtml('navierstokes')}`;
 
 mountFigure('fig-ns2d', ns2dFigure);
@@ -295,6 +311,52 @@ mountFigure('fig-clm', clmFigure);
 mountFigure('fig-bkm', bkmFigure);
 mountFigure('fig-saga', sagaFigure);
 mountFigure('fig-audit', auditFigure);
+
+// Short instructions stay next to each visual; detailed methods remain in captions.
+const guides: [string, string, string, string[], string[]][] = [
+	['ns2d', '2D simulation', 'Choose a flow and press Play. Changing the flow or viscosity restarts the simulation. Smooth two-dimensional flows do not blow up.', ['Energy, enstrophy and maximum vorticity relative to their initial values'], ['Vorticity on the periodic square: amber anticlockwise, blue clockwise']],
+	['alternatives', 'Theorem map', 'Select A, B, C or D to read its full statement and source below. Use the second view to compare related equations.', [], []],
+	['zoom', 'Scaling illustration', 'This invented profile uses the paper’s core exponents. Move time remaining toward zero and compare rising speed with falling core energy. Both views use colour relative to their current peak.', ['Relative speed, core energy, L³ norm and Reynolds number as time remaining decreases'], ['The illustrative core in a fixed physical window', 'The same core in coordinates that shrink with it']],
+	['clm', 'Toy model', 'Press Play to compare a numerical solution with the exact formula. The numerical curve stops when the grid no longer resolves the spike.', ['CLM vorticity: numerical solution and exact formula', 'Maximum CLM vorticity against the time remaining before its singularity'], []],
+	['bkm', 'Euler continuation test', 'Choose a growth exponent to see whether its time integral converges. These prescribed rates illustrate a criterion; they do not construct fluid solutions.', ['Prescribed peak vorticity growth rates', 'Time integral of the prescribed vorticity rate, with numerical quadrature and exact formula'], []],
+	['saga', 'Source timeline', 'Use the event list or Previous and Next to read the chronology. Each event links to its sources.', [], []],
+	['audit', 'Audit examples', 'Compare the written and Lean factorisations, then change the derivative count to explore the Fourier sums. These examples concern intermediate arguments.', ['The incorrect written factorisation and the correct Lean factorisation of the audit polynomial', 'Fourier lattice partial sums for different derivative counts'], []],
+];
+for (const [id, kind, instruction, svgLabels, canvasLabels] of guides) {
+	const root = app.querySelector<HTMLElement>(`#fig-${id} .fig`);
+	if (!root) continue;
+	const title = root.querySelector<HTMLElement>('.fig-head span')!;
+	title.id = `ns-${id}-title`;
+	root.setAttribute('aria-labelledby', title.id);
+	const hint = document.createElement('p');
+	hint.className = 'figure-guide';
+	hint.id = `ns-${id}-help`;
+	const tag = document.createElement('strong');
+	tag.textContent = kind;
+	hint.append(tag, ` ${instruction}`);
+	if (svgLabels.length) {
+		const scrollNote = document.createElement('span');
+		scrollNote.className = 'chart-scroll-note';
+		scrollNote.textContent = ' Scroll charts horizontally to read all labels on small screens.';
+		hint.appendChild(scrollNote);
+	}
+	root.querySelector('.fig-head')!.after(hint);
+	const controls = root.querySelector<HTMLElement>('.controls')!;
+	controls.setAttribute('role', 'group');
+	controls.setAttribute('aria-label', `${kind} controls`);
+	controls.setAttribute('aria-describedby', hint.id);
+	root.querySelectorAll<SVGSVGElement>('.fig-body svg:not(.zoom-grid svg)').forEach((svg, i) => {
+		if (!svgLabels[i]) return;
+		svg.setAttribute('role', 'img');
+		svg.setAttribute('aria-label', svgLabels[i]);
+		svg.closest('.split-panel')?.setAttribute('aria-label', `${kind}: ${svgLabels[i]}; scroll horizontally to read all labels`);
+	});
+	root.querySelectorAll('.zoom-grid svg').forEach(svg => svg.setAttribute('aria-hidden', 'true'));
+	root.querySelectorAll('canvas').forEach((canvas, i) => {
+		canvas.setAttribute('role', 'img');
+		canvas.setAttribute('aria-label', canvasLabels[i]);
+	});
+}
 
 coreHero(app.querySelector<HTMLElement>('.hero-thumb')!);
 trackReading(app, SECTIONS);

@@ -2,9 +2,11 @@ import { el, text } from '../../../overview/thumbs/svg';
 import { button, figure, readout, slider, spacer, whenVisible } from '../../figure';
 import { tex } from '../../../tex';
 import { coreNorms, coreScales, logSlope, profile } from '../math';
+import { setPlaying, setRange, setSelected } from '../figure-ui';
 
 const PX = 220; // canvas resolution
 const W = 1100, H = 290;
+const PEAK = 1 / Math.sqrt(2 * Math.E);
 
 function paint(ctx: CanvasRenderingContext2D, img: ImageData, f: (x: number, y: number) => number, ss: number): void {
 	const d = img.data;
@@ -33,7 +35,7 @@ export function zoomFigure(host: HTMLElement): void {
 	const grid = document.createElement('div');
 	grid.className = 'zoom-grid';
 	fig.body.appendChild(grid);
-	const views = ['Physical space, fixed window r, z ∈ [−1, 1]', 'Similarity variables ξ, η ∈ [−3, 3], divided by the peak'].map((label) => {
+	const views = ['Fixed window: signed cross-axis distance and z ∈ [−1, 1]', 'Moving window: similarity coordinates ξ, η ∈ [−3, 3]'].map((label) => {
 		const v = document.createElement('div');
 		v.className = 'view';
 		const c = document.createElement('canvas');
@@ -49,7 +51,13 @@ export function zoomFigure(host: HTMLElement): void {
 	const ring = el('ellipse', { fill: 'none', stroke: '#e4e4ee', 'stroke-opacity': 0.6, 'stroke-dasharray': '2 2' }, overlay);
 	const ringLabel = text(overlay, 0, 0, '', { 'font-size': 9, fill: '#c6c6d2' });
 
-	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
+	const plot = document.createElement('div');
+	plot.className = 'zoom-plot';
+	plot.tabIndex = 0;
+	plot.setAttribute('role', 'region');
+	plot.setAttribute('aria-label', 'Core scaling chart; scroll horizontally for all time scales');
+	fig.body.appendChild(plot);
+	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, plot);
 	svg.style.marginTop = '12px';
 	const X0 = 70, X1 = 1080, Y0 = 34, Y1 = 250, LT0 = 0, LT1 = -6, LY0 = -3, LY1 = 4;
 	const px = (lt: number): number => X0 + ((lt - LT0) / (LT1 - LT0)) * (X1 - X0);
@@ -110,11 +118,11 @@ export function zoomFigure(host: HTMLElement): void {
 		const ss = lr < 4 / PX ? 2 : 1;
 		paint(views[0].ctx, views[0].img, (x, y) => {
 			const r = 2 * x - 1, z = 1 - 2 * y;
-			return Math.sign(r) * profile(Math.abs(r) / lr, z / lz) / 0.4289;
+			return Math.sign(r) * profile(Math.abs(r) / lr, z / lz) / PEAK;
 		}, ss);
 		paint(views[1].ctx, views[1].img, (x, y) => {
 			const xi = 6 * x - 3, eta = 3 - 6 * y;
-			return Math.sign(xi) * profile(Math.abs(xi), eta) / 0.4289;
+			return Math.sign(xi) * profile(Math.abs(xi), eta) / PEAK;
 		}, 1);
 		const rx = (lr * 1.6 * PX) / 2, ry = (lz * 1.6 * PX) / 2;
 		const tiny = lr * PX < 6;
@@ -127,7 +135,7 @@ export function zoomFigure(host: HTMLElement): void {
 		ringLabel.setAttribute('y', String(PX / 2 - Math.max(ry, 4) - 2));
 		ringLabel.textContent = tiny ? 'core (sub-pixel)' : '';
 		views[0].p.innerHTML = `${views[0].label}<br>ℓ<sub>r</sub> = <b>${lr.toExponential(1)}</b>, ℓ<sub>z</sub> = <b>${lz.toExponential(1)}</b>, ℓ<sub>z</sub>/ℓ<sub>r</sub> = ${(lz / lr).toFixed(2)}`;
-		views[1].p.innerHTML = `${views[1].label}<br>peak speed <b>${(amp * 0.4289).toExponential(2)}</b>`;
+		views[1].p.innerHTML = `${views[1].label}<br>peak speed <b>${(amp * PEAK).toExponential(2)}</b> · both colour scales relative to the current peak`;
 		const n = coreNorms(tau, h);
 		SERIES.forEach((s, k) => {
 			dots[k].setAttribute('cx', px(lt).toFixed(1));
@@ -137,45 +145,52 @@ export function zoomFigure(host: HTMLElement): void {
 		cursor.setAttribute('x2', px(lt).toFixed(1));
 		scal.innerHTML = `Zoom factor relative to τ = 1: λ = 1/ℓ<sub>r</sub> = <b>${(1 / lr).toPrecision(3)}</b>`;
 		scal2.innerHTML = `Peak speed ×<b>${(n.linf / base.linf).toPrecision(3)}</b>, energy ×<b>${(n.energy / base.energy).toPrecision(3)}</b>, L³ norm ×<b>${(n.l3 / base.l3).toPrecision(4)}</b>`;
-		out.textContent = `τ = ${tau.toExponential(1)} · h = ${h.toFixed(3)}${h > 0.0101 ? ' (exaggerated: the paper has h < 1/100)' : ''}`;
+		out.textContent = `τ = ${tau.toExponential(1)} · h = ${h.toFixed(3)} · ${h === 0 ? 'isotropic reference; outside the paper’s range' : h >= 0.01 ? 'exaggerated; outside the paper’s 0 < h < 0.01' : 'within the paper’s range 0 < h < 0.01'}`;
 	}
 
 	const play = button(fig.controls, 'Play', () => {
 		playing = !playing;
-		play.textContent = playing ? 'Pause' : 'Play';
+		setPlaying(play, playing);
 	});
-	const tauIn = slider(fig.controls, 'log₁₀ τ', { min: LT1, max: LT0, step: 0.01, value: lt, format: (v) => v.toFixed(2) }, (v) => {
+	setPlaying(play, playing);
+	const tauIn = slider(fig.controls, 'Time remaining τ', { min: LT1, max: LT0, step: 0.01, value: lt, format: (v) => (10 ** v).toExponential(1) }, (v) => {
 		lt = v;
 		playing = false;
-		play.textContent = 'Play';
+		setPlaying(play, playing);
+		setRange(tauIn, lt, (10 ** lt).toExponential(1));
 		draw();
 	});
-	const hIn = slider(fig.controls, 'h', { min: 0, max: 0.1, step: 0.001, value: h, format: (v) => v.toFixed(3) }, (v) => {
+	setRange(tauIn, lt, (10 ** lt).toExponential(1));
+	const hIn = slider(fig.controls, 'Anisotropy h', { min: 0, max: 0.1, step: 0.001, value: h, format: (v) => v.toFixed(3) }, (v) => {
 		h = v;
+		updatePresets();
 		curves();
 		draw();
 	});
 	const setH = (v: number): void => {
 		h = v;
-		hIn.value = String(v);
-		hIn.nextElementSibling!.textContent = v.toFixed(3);
+		setRange(hIn, v, v.toFixed(3));
+		updatePresets();
 		curves();
 		draw();
 	};
-	button(fig.controls, 'h = 0 (Leray)', () => setH(0));
-	button(fig.controls, 'h = 0.009 (paper: h < 1/100)', () => setH(0.009));
-	button(fig.controls, 'h = 0.08 (exaggerated)', () => setH(0.08));
+	const presets = [[0, 'Isotropic reference: h = 0'], [0.009, 'Paper range: h = 0.009'], [0.08, 'Exaggerated: h = 0.08']] as const;
+	const presetButtons = presets.map(([v, label]) => button(fig.controls, label, () => setH(v)));
+	function updatePresets(): void {
+		presetButtons.forEach((b, i) => setSelected(b, Math.abs(h - presets[i][0]) < 1e-10));
+		hIn.setAttribute('aria-valuetext', h.toFixed(3));
+	}
 	spacer(fig.controls);
 	const out = readout(fig.controls);
 
+	updatePresets();
 	curves();
 	draw();
-	whenVisible(svg, (_t, dt) => {
+	whenVisible(fig.root, (_t, dt) => {
 		if (!playing) return;
 		lt -= dt * 0.8;
 		if (lt < LT1) lt = LT0;
-		tauIn.value = String(lt);
-		tauIn.nextElementSibling!.textContent = lt.toFixed(2);
+		setRange(tauIn, lt, (10 ** lt).toExponential(1));
 		draw();
 	});
 }

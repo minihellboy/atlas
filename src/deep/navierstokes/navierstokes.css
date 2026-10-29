@@ -1,5 +1,10 @@
 /* Page-specific styles for the Navier–Stokes deep dive */
 
+.navierstokes-page {
+  --dim: #9696a8;
+  --muted: #a2a2b3;
+}
+
 /* Display equations: a small label above each KaTeX block */
 .eq-lbl {
   margin: 22px 0 -10px;
@@ -63,19 +68,21 @@ blockquote.q cite {
 }
 
 .ns-grid .plot {
-  flex: 1 1 360px;
-  min-width: 300px;
+  flex: 1 1 500px;
+  min-width: 0;
+  overflow-x: auto;
 }
 
 .ns-grid .plot svg {
   width: 100%;
   height: auto;
+  min-width: 0;
 }
 
 /* Figure 3: physical and self-similar views side by side */
 .zoom-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 16px;
   align-items: start;
 }
@@ -112,6 +119,7 @@ blockquote.q cite {
   text-align: right;
   font: 12px var(--mono);
   color: #e4e4ee;
+  padding-left: 6px;
 }
 
 .zoom-info td.f {
@@ -179,6 +187,7 @@ table.alt {
   border-collapse: separate;
   border-spacing: 4px;
   font-size: 13px;
+  table-layout: fixed;
 }
 
 table.alt th {
@@ -206,7 +215,7 @@ table.alt th.row small {
 }
 
 table.alt td {
-  padding: 8px 10px;
+  padding: 0;
   border: 1px solid var(--line);
   border-left: 3px solid var(--c, var(--line));
   border-radius: 5px;
@@ -215,6 +224,21 @@ table.alt td {
   vertical-align: top;
   cursor: pointer;
   line-height: 1.35;
+}
+
+.alt-choice {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
 }
 
 table.alt td:hover {
@@ -237,8 +261,8 @@ table.alt td .tag {
 }
 
 table.alt td .clay {
-  float: right;
-  margin-left: 6px;
+  display: inline-block;
+  margin: 0 0 5px;
   padding: 0 5px;
   border: 1px solid #4a4a5a;
   border-radius: 3px;
@@ -253,9 +277,10 @@ table.alt td .clay {
   background: #0f0f15;
   font-size: 13.5px;
   color: #c6c6d2;
+  overflow-wrap: anywhere;
 }
 
-.alt-detail h4 {
+.alt-detail h3 {
   margin: 0 0 6px;
   color: #ececf4;
   font: 600 16px var(--serif);
@@ -310,7 +335,7 @@ table.alt td .clay {
   text-transform: uppercase;
 }
 
-.saga-detail h4 {
+.saga-detail h3 {
   margin: 3px 0 6px;
   color: #ececf4;
   font: 600 17px var(--serif);
@@ -336,7 +361,7 @@ table.alt td .clay {
 /* Figure 7: side-by-side statements from the audit */
 .audit-cmp {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 12px;
   margin-top: 10px;
 }
@@ -350,9 +375,10 @@ table.alt td .clay {
   background: #0f0f15;
   font-size: 13px;
   color: #c6c6d2;
+  overflow-wrap: anywhere;
 }
 
-.audit-cmp h5 {
+.audit-cmp h3 {
   margin: 0 0 6px;
   color: var(--c);
   font: 10px var(--mono);
@@ -415,9 +441,14 @@ ol.chrono .s {
   gap: 8px 24px;
 }
 
-.split svg {
+.split-panel {
   min-width: 0;
   max-width: 620px;
+  overflow-x: auto;
+}
+
+.split-panel svg {
+  min-width: 0;
 }
 
 /* The timeline needs its width: scroll inside the figure on narrow screens */
@@ -426,5 +457,338 @@ ol.chrono .s {
 }
 
 .saga-scroll svg {
-  min-width: 860px;
+  min-width: 1000px;
+}
+
+/* Reading paths and a compact introduction keep the main claim easy to find. */
+.reading-guide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 24px 56px 0;
+  max-width: 1500px;
+}
+
+.reading-guide a {
+  display: block;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  text-decoration: none;
+}
+
+.reading-guide b {
+  display: block;
+  margin-bottom: 3px;
+  color: #e8e8f0;
+  font-size: 14px;
+}
+
+.reading-guide span {
+  color: #a2a2b3;
+  font-size: 13px;
+}
+
+.research-context > summary,
+.toc summary {
+  padding: 8px 0;
+  color: #b4b4c4;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.research-context .facts {
+  margin-top: 12px;
+}
+
+.figure-guide {
+  max-width: none;
+  margin: 12px 18px 4px;
+  color: #b4b4c4;
+  font-size: 13px;
+}
+
+.figure-guide strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--accent);
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chart-scroll-note {
+  display: none;
+}
+
+.zoom-info,
+.zoom-grid .view,
+.controls label {
+  min-width: 0;
+}
+
+.zoom-plot {
+  overflow-x: auto;
+}
+
+.zoom-plot svg {
+  min-width: 900px;
+}
+
+.fig-head b {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.fig-body svg text {
+  font-size: 12px;
+}
+
+.fig-body svg text[fill='#5c5c6c'],
+.fig-body svg text[fill='#4a4a5a'] {
+  fill: #9696a8;
+}
+
+.rung:not(.on) {
+  color: #9696a8;
+}
+
+.controls .readout {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.navierstokes-page .controls button {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.controls label {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.controls select {
+  width: min(440px, 100%);
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px;
+  border: 1px solid #4a4a60;
+  border-radius: 6px;
+  background: #15151d;
+  color: #e4e4ee;
+  font: 13px system-ui, sans-serif;
+}
+
+.controls input[type='range'] {
+  min-width: 90px;
+  max-width: 100%;
+  min-height: 36px;
+}
+
+.navierstokes-page :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.alt-choice:focus-visible {
+  outline-offset: -3px;
+}
+
+.ns-skip {
+  position: fixed;
+  top: 4px;
+  left: 12px;
+  z-index: 101;
+  transform: translateY(-160%);
+  padding: 10px 16px;
+  border-radius: 5px;
+  background: #e4e4ee;
+  color: #0b0b0f;
+}
+
+.ns-skip:focus {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1300px) {
+  .reading-guide {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .navierstokes-page .toc {
+    display: block;
+    position: static;
+  }
+
+  .toc ol {
+    columns: 2;
+  }
+
+  .toc li {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 760px) {
+  .navierstokes-page .topnav {
+    box-sizing: border-box;
+    height: 84px;
+    padding: 6px 12px;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 2px 8px;
+  }
+
+  .navierstokes-page .topnav .pages {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .navierstokes-page .topnav .pages a {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 6px 7px;
+    font-size: 12px;
+  }
+
+  .navierstokes-page .topnav .links {
+    display: none;
+  }
+
+  .navierstokes-page .topnav .drop {
+    position: fixed;
+    top: 84px;
+    left: 12px;
+    right: 12px;
+    min-width: 0;
+    max-height: 65vh;
+    overflow-y: auto;
+    white-space: normal;
+  }
+
+  .navierstokes-page .topnav .drop.cols {
+    flex-direction: column;
+  }
+
+  .navierstokes-page .progress {
+    top: 84px;
+  }
+
+  .navierstokes-page .deep-hero {
+    padding-top: 110px;
+  }
+
+  article section {
+    scroll-margin-top: 104px;
+  }
+
+  .reading-guide {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px 0;
+    gap: 8px;
+  }
+
+  .reading-guide a {
+    padding: 12px 14px;
+  }
+
+  .figure-guide {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+
+  .navierstokes-page .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .navierstokes-page .history {
+    table-layout: fixed;
+    font-size: 12px;
+  }
+
+  .navierstokes-page .history td,
+  .navierstokes-page .history th {
+    padding: 6px 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .navierstokes-page .history th:first-child {
+    width: 17%;
+  }
+
+  .navierstokes-page .history th:last-child {
+    width: 24%;
+  }
+
+  .navierstokes-page .history td.bound {
+    white-space: normal;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 600px) {
+  .split-panel svg,
+  .ns-grid .plot svg {
+    min-width: 520px;
+  }
+
+  .chart-scroll-note {
+    display: inline;
+  }
+
+  .toc ol {
+    columns: 1;
+  }
+
+  table.alt {
+    border-spacing: 3px;
+    font-size: 12px;
+  }
+
+  table.alt th.row {
+    width: 28%;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  table.alt th,
+  .alt-choice {
+    padding: 6px;
+  }
+
+  .zoom-info td.p,
+  .zoom-info td.f {
+    width: 52px;
+  }
+
+  .hero-thumb svg text {
+    font-size: 20px;
+  }
+
+  .hero-thumb svg text:first-of-type {
+    font-size: 23px;
+  }
 }

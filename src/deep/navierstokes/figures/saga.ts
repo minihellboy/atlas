@@ -88,16 +88,22 @@ export function sagaFigure(host: HTMLElement): void {
 	const fig = figure(
 		host,
 		'Figure 6',
-		'Eleven weeks in 2026, in four lanes',
-		'Every dot is a dated event with its source; hover or click for details, or step through with the arrows. The first two weeks of September are drawn wider than the rest. Accounts of what was said on the calls of 6 September differ between the parties; both are given, each attributed to its source.',
+		'August–October 2026, in four lanes',
+		'Choose an event from the list, click a dot, or use Previous and Next to read its sources. With a dot focused, use the arrow keys, Home or End. Early September has an expanded date scale. Dates follow the cited accounts; the New York late-night release on 7 September was on 8 September in UTC. The two accounts of the calls on 6 September are presented separately.',
 	);
 	const W = 1100, LANE_Y: Record<Lane, number> = { ba: 64, oai: 112, com: 160, pap: 208 }, X0 = 76, AXIS = 244;
 	const scroller = document.createElement('div');
 	scroller.className = 'saga-scroll';
+	scroller.tabIndex = 0;
+	scroller.setAttribute('role', 'region');
+	scroller.setAttribute('aria-label', 'Timeline chart; scroll horizontally or use the event list below');
 	fig.body.appendChild(scroller);
-	const svg = el('svg', { viewBox: `0 0 ${W} 280` }, scroller);
+	const svg = el('svg', { viewBox: `0 0 ${W} 280`, role: 'group', 'aria-label': 'Events from August to October 2026' }, scroller);
 	const detail = document.createElement('div');
 	detail.className = 'saga-detail';
+	detail.setAttribute('role', 'region');
+	detail.setAttribute('aria-label', 'Selected timeline event');
+	detail.setAttribute('aria-live', 'polite');
 	fig.body.appendChild(detail);
 
 	const xOf = (iso: string): number => {
@@ -134,8 +140,8 @@ export function sagaFigure(host: HTMLElement): void {
 	}
 	const today = xOf('2026-10-29');
 	el('line', { x1: today, x2: today, y1: 40, y2: AXIS, stroke: '#f07a6e', 'stroke-dasharray': '2 3', 'stroke-opacity': 0.6 }, svg);
-	text(svg, today, AXIS + 17, 'today', { 'font-size': 9.5, 'text-anchor': 'middle', fill: '#f07a6e' });
-	text(svg, xOf('2026-09-01') + 4, 28, '1–13 September, scale ×4', { 'font-size': 9.5, fill: '#5c5c6c' });
+	text(svg, today, AXIS + 17, '29 Oct: as of', { 'font-size': 9.5, 'text-anchor': 'end', fill: '#f07a6e' });
+	text(svg, xOf('2026-09-01') + 4, 28, '1–13 September: expanded scale', { 'font-size': 9.5, fill: '#8a8a9a' });
 
 	// Dots, offset when several share a day and lane
 	const counts = new Map<string, number>();
@@ -144,26 +150,54 @@ export function sagaFigure(host: HTMLElement): void {
 		counts.set(key, k + 1);
 		const same = EVENTS.filter((e) => e.date === ev.date && e.lane === ev.lane).length;
 		const x = xOf(ev.date) + (k - (same - 1) / 2) * 12;
-		const g = el('g', { class: 'ev' }, svg);
+		const g = el('g', { class: 'ev', role: 'button', tabindex: i === 0 ? 0 : -1, 'aria-label': `${ev.date}: ${ev.title}`, 'aria-pressed': 'false' }, svg);
 		el('title', {}, g).textContent = `${ev.date.slice(8)}/${ev.date.slice(5, 7)} · ${ev.title}`;
 		const halo = el('circle', { cx: x, cy: LANE_Y[ev.lane], r: 10, fill: LANES[ev.lane].color, 'fill-opacity': 0 }, g);
 		el('circle', { cx: x, cy: LANE_Y[ev.lane], r: 5, fill: LANES[ev.lane].color, stroke: '#0b0b0f', 'stroke-width': 1.5 }, g);
-		g.addEventListener('mouseenter', () => show(i));
 		g.addEventListener('click', () => show(i));
-		return halo;
+		g.addEventListener('focus', () => { if (current !== i) show(i); });
+		g.addEventListener('keydown', (event) => {
+			let next = i;
+			if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = Math.min(EVENTS.length - 1, i + 1);
+			else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = Math.max(0, i - 1);
+			else if (event.key === 'Home') next = 0;
+			else if (event.key === 'End') next = EVENTS.length - 1;
+			else if (event.key !== 'Enter' && event.key !== ' ') return;
+			event.preventDefault();
+			show(next);
+			marks[next].g.focus({ preventScroll: true });
+		});
+		return { halo, g, x };
 	});
 
 	let current = 0;
 	function show(i: number): void {
 		current = i;
-		marks.forEach((m, j) => m.setAttribute('fill-opacity', j === i ? '0.3' : '0'));
+		marks.forEach(({ halo, g }, j) => {
+			halo.setAttribute('fill-opacity', j === i ? '0.3' : '0');
+			g.setAttribute('tabindex', j === i ? '0' : '-1');
+			g.setAttribute('aria-pressed', String(j === i));
+		});
 		const ev = EVENTS[i], [y, m, d] = ev.date.split('-').map(Number);
 		detail.style.setProperty('--c', LANES[ev.lane].color);
-		detail.innerHTML = `<span class="when">${d} ${MONTH[m - 1]} ${y} · ${LANES[ev.lane].label}</span><h4>${ev.title}</h4><div>${ev.body}</div>${ev.quote ? `<blockquote>“${ev.quote}”</blockquote>` : ''}<div class="src">Source: ${ev.src.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join(' · ')}</div>`;
+		detail.innerHTML = `<span class="when">${d} ${MONTH[m - 1]} ${y} · ${LANES[ev.lane].label}</span><h3>${ev.title}</h3><div>${ev.body}</div>${ev.quote ? `<blockquote>“${ev.quote}”</blockquote>` : ''}<div class="src">Source: ${ev.src.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join(' · ')}</div>`;
 		pos.textContent = `${i + 1} / ${EVENTS.length}`;
+		eventSelect.value = String(i);
+		previous.disabled = i === 0;
+		next.disabled = i === EVENTS.length - 1;
+		// Keep the selected dot visible without moving the page or stealing focus.
+		scroller.scrollLeft = marks[i].x / W * svg.getBoundingClientRect().width - scroller.clientWidth / 2;
 	}
-	button(fig.controls, '←', () => show((current - 1 + EVENTS.length) % EVENTS.length));
-	button(fig.controls, '→', () => show((current + 1) % EVENTS.length));
+	const eventLabel = document.createElement('label');
+	eventLabel.textContent = 'Event';
+	const eventSelect = document.createElement('select');
+	eventSelect.setAttribute('aria-label', 'Timeline event');
+	EVENTS.forEach((ev, i) => eventSelect.add(new Option(`${ev.date} · ${ev.title}`, String(i))));
+	eventSelect.addEventListener('change', () => show(Number(eventSelect.value)));
+	eventLabel.appendChild(eventSelect);
+	fig.controls.appendChild(eventLabel);
+	const previous = button(fig.controls, '← Previous', () => show(Math.max(0, current - 1)));
+	const next = button(fig.controls, 'Next →', () => show(Math.min(EVENTS.length - 1, current + 1)));
 	spacer(fig.controls);
 	const pos = readout(fig.controls);
 	show(0);

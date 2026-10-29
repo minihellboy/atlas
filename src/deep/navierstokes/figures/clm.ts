@@ -3,8 +3,9 @@ import { button, figure, readout, slider, spacer, whenVisible } from '../../figu
 import { tex } from '../../../tex';
 import { splitSvg } from './split';
 import { clmBlowupTime, clmExact, CLMSolver, hilbert } from '../math';
+import { setPlaying, setRange, setSelected } from '../figure-ui';
 
-const H = 350, N = 2048;
+const H = 395, N = 2048;
 
 // Each preset carries its Hilbert transform in closed form (H cos kx = sin kx,
 // H sin kx = −cos kx), so the exact ‖ω‖∞ can be found at any resolution
@@ -73,7 +74,7 @@ export function clmFigure(host: HTMLElement): void {
 		host,
 		'Figure 4',
 		'A one-line model that does blow up: Constantin–Lax–Majda',
-		`The CLM equation ${tex`\omega_t = \omega\, H\omega`} keeps one feature of 3D vorticity, stretching by a nonlocal operator of order zero (${tex`H`} is the Hilbert transform, the 1D analogue of how vorticity determines strain), and drops transport. Its exact solution is ${tex`\omega = 4\omega_0 / \big((2 - tH\omega_0)^2 + t^2\omega_0^2\big)`}, which blows up at ${tex`T^* = 2/\max H\omega_0`} over the zeros of ${tex`\omega_0`}. The blue curve is not the formula: it is a pseudo-spectral RK4 solution on 2048 points, computed as you watch, and it agrees with the dashed formula to about six digits until the spike gets too thin for the grid (marked). Second panel: ${tex`\|\omega\|_\infty`} against the time left, on log axes; for ${tex`\omega_0 = \cos x`} it is exactly ${tex`4/(4-t^2) \approx 1/(T^*-t)`}, the borderline rate in Figure 5.`,
+		`The CLM equation ${tex`\omega_t=\omega\,H\omega`} keeps a nonlocal stretching term and drops transport. Here ${tex`H`} is the periodic Hilbert transform, with ${tex`H\cos x=\sin x`}. Its exact solution is ${tex`\omega=4\omega_0/\big((2-tH\omega_0)^2+t^2\omega_0^2\big)`}. For these presets, the first forward singularity is at ${tex`T^*=2/\max H\omega_0`}, with the maximum taken over zeros of ${tex`\omega_0`}. Blue is a pseudo-spectral RK4 solution on 2048 points; dashed gold is the exact formula. The readout reports their relative error at grid points. A spectral-tail test stops the numerical curve once the spike becomes too thin to resolve. Right: maximum vorticity against time remaining on log axes; for ${tex`\omega_0=\cos x`}, it is exactly ${tex`4/(4-t^2)\approx1/(T^*-t)`}. This model is not an Euler or Navier–Stokes solution.`,
 	);
 	const [svgL, svgR] = splitSvg(fig.body, H, [[0, 600], [610, 490]]);
 	const L = { x0: 50, x1: 560, y0: 30, y1: 300 };
@@ -91,13 +92,14 @@ export function clmFigure(host: HTMLElement): void {
 		el('line', { x1: x, x2: x, y1: L.y0, y2: L.y1, stroke: '#1c1c26' }, leftAxes);
 		text(leftAxes, x, L.y1 + 14, ['0', 'π/2', 'π', '3π/2', '2π'][k], { 'font-size': 9, 'text-anchor': 'middle', fill: '#5c5c6c' });
 	}
-	([['numerical (RK4, FFT Hilbert transform)', '#6fb3f2', 0], ['exact formula', '#f2c14e', 290], ['initial ω₀', '#5c5c6c', 410]] as [string, string, number][]).forEach(([l, c, dx], i) => {
-		el('line', { x1: L.x0 + dx, x2: L.x0 + 18 + dx, y1: L.y1 + 34, y2: L.y1 + 34, stroke: c, 'stroke-width': 2, 'stroke-dasharray': i === 1 ? '5 4' : '' }, svgL);
-		text(svgL, L.x0 + 24 + dx, L.y1 + 38, l, { 'font-size': 10.5, fill: '#c6c6d2' });
+	([['numerical (RK4, FFT Hilbert transform)', '#6fb3f2'], ['exact formula', '#f2c14e'], ['initial ω₀', '#9696a8']] as [string, string][]).forEach(([l, c], i) => {
+		const y = L.y1 + 34 + i * 19;
+		el('line', { x1: L.x0, x2: L.x0 + 18, y1: y, y2: y, stroke: c, 'stroke-width': 2, 'stroke-dasharray': i === 1 ? '5 4' : '' }, svgL);
+		text(svgL, L.x0 + 24, y + 4, l, { 'font-size': 12, fill: '#c6c6d2' });
 	});
 
 	// Right panel: log-log, x = log10(T* − t) from 0 down to −3, y = log10 ‖ω‖∞ from −0.5 to 3.5
-	const LX0 = 0.3, LX1 = -3, LY0 = -0.5, LY1 = 3.5;
+	const LX0 = Math.log10(2), LX1 = -3, LY0 = -0.5, LY1 = 3.5;
 	const rx = (lx: number): number => R.x0 + ((lx - LX0) / (LX1 - LX0)) * (R.x1 - R.x0);
 	const ry = (ly: number): number => R.y1 - ((Math.max(LY0, Math.min(LY1, ly)) - LY0) / (LY1 - LY0)) * (R.y1 - R.y0);
 	for (let e = 0; e <= 3; e++) {
@@ -118,7 +120,7 @@ export function clmFigure(host: HTMLElement): void {
 	const cursor = el('line', { y1: R.y0, y2: R.y1, stroke: '#e4e4ee', 'stroke-opacity': 0.35 }, svgR);
 	const curDot = el('circle', { r: 4.5, fill: '#f2c14e' }, svgR);
 
-	let preset = 0, playing = true, lt = 0.3; // lt = log10(T* − t)
+	let preset = 0, playing = false, lt = LX0, dirty = true, hold = 0; // lt = log10(T* − t)
 	let w0: Float64Array = new Float64Array(N), hw0: Float64Array = new Float64Array(N), T = 2, solver = new CLMSolver(w0);
 	const ex: Float64Array = new Float64Array(N), xs = new Float64Array(N);
 	for (let i = 0; i < N; i++) xs[i] = (2 * Math.PI * i) / N;
@@ -127,15 +129,23 @@ export function clmFigure(host: HTMLElement): void {
 
 	const maxAbs = (a: Float64Array): number => a.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
 	const exactMax = (t: number): number => exactSup(PRESETS[preset], t);
+	function resetNumerics(): void {
+		solver = new CLMSolver(w0);
+		lostAt = NaN;
+		samples = [];
+		numDots.replaceChildren();
+		limit.setAttribute('stroke-opacity', '0');
+		limitLabel.textContent = '';
+		dirty = true;
+	}
 
 	function load(): void {
 		const f = PRESETS[preset].f;
 		w0 = Float64Array.from(xs, f);
 		hw0 = hilbert(w0);
 		T = clmBlowupTime(w0, hw0);
-		solver = new CLMSolver(w0);
-		lostAt = NaN;
-		samples = [];
+		resetNumerics();
+		hold = 0;
 		let d = '';
 		for (let i = 0; i <= 120; i++) {
 			const l = LX0 + (i / 120) * (LX1 - LX0), t = T - 10 ** l;
@@ -149,9 +159,6 @@ export function clmFigure(host: HTMLElement): void {
 		refLabel.setAttribute('x', String(rx(-1.2) + 14));
 		refLabel.setAttribute('y', String(ry(c + 1.2) + 24));
 		lt = Math.log10(T);
-		limit.setAttribute('stroke-opacity', '0');
-		limitLabel.textContent = '';
-		numDots.replaceChildren();
 		w0Path.setAttribute('d', line(w0, 1.2));
 	}
 
@@ -206,9 +213,7 @@ export function clmFigure(host: HTMLElement): void {
 	function compute(): void {
 		const t = Math.max(0, T - 10 ** lt);
 		if (solver.t > t + 1e-12) {
-			solver = new CLMSolver(w0);
-			samples = [];
-			numDots.replaceChildren();
+			resetNumerics();
 		}
 		if (!solver.resolved) return;
 		const start = performance.now();
@@ -235,33 +240,39 @@ export function clmFigure(host: HTMLElement): void {
 	const pbtns = PRESETS.map((p, i) => {
 		const b = button(fig.controls, p.label, () => {
 			preset = i;
-			pbtns.forEach((x, j) => x.classList.toggle('on', j === i));
+			pbtns.forEach((x, j) => setSelected(x, j === i));
 			load();
 			setSlider();
 		});
-		b.classList.toggle('on', i === preset);
+		setSelected(b, i === preset);
 		return b;
 	});
-	const play = button(fig.controls, 'Pause', () => {
+	const play = button(fig.controls, '', () => {
 		playing = !playing;
-		play.textContent = playing ? 'Pause' : 'Play';
+		setPlaying(play, playing);
 	});
-	const tIn = slider(fig.controls, 'T* − t', { min: LX1, max: LX0, step: 0.01, value: lt, format: (v) => (10 ** v).toExponential(1) }, (v) => {
+	setPlaying(play, playing);
+	const tIn = slider(fig.controls, 'Time remaining T* − t', { min: LX1, max: LX0, step: 0.01, value: lt, format: (v) => (10 ** v).toExponential(1) }, (v) => {
 		lt = Math.min(v, Math.log10(T));
 		playing = false;
-		play.textContent = 'Play';
+		hold = 0;
+		dirty = true;
+		setPlaying(play, playing);
+		setSlider();
 	});
+	tIn.step = 'any'; // include the exact initial time for either preset
 	const setSlider = (): void => {
-		tIn.value = String(lt);
-		tIn.nextElementSibling!.textContent = (10 ** lt).toExponential(1);
+		tIn.max = String(Math.log10(T));
+		setRange(tIn, lt, (10 ** lt).toExponential(1));
 	};
 	spacer(fig.controls);
 	const out = readout(fig.controls);
 
 	load();
+	setSlider();
 	draw();
-	let hold = 0;
-	whenVisible(svgL, (_t, dt) => {
+	whenVisible(fig.root, (_t, dt) => {
+		const previousTime = solver.t, previousLt = lt, wasResolved = solver.resolved;
 		if (playing) {
 			const t = Math.max(0, T - 10 ** lt);
 			// Wait for the numerics to catch up before moving on (until they lose resolution)
@@ -271,15 +282,16 @@ export function clmFigure(host: HTMLElement): void {
 					if (hold > 2) {
 						hold = 0;
 						lt = Math.log10(T);
-						solver = new CLMSolver(w0);
-						samples = [];
-						numDots.replaceChildren();
+						resetNumerics();
 					}
 				} else lt = Math.max(LX1, lt - dt * 0.45);
 			}
 			setSlider();
 		}
 		compute();
-		draw();
+		if (dirty || lt !== previousLt || solver.t !== previousTime || solver.resolved !== wasResolved) {
+			draw();
+			dirty = false;
+		}
 	});
 }

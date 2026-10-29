@@ -3,6 +3,7 @@ import { button, figure, readout, slider, spacer } from '../../figure';
 import { tex } from '../../../tex';
 import { splitSvg } from './split';
 import { bkmExact, bkmNumeric } from '../math';
+import { setRange, setSelected } from '../figure-ui';
 
 const H = 340;
 
@@ -19,12 +20,12 @@ export function bkmFigure(host: HTMLElement): void {
 		{ x0: 620, x1: 1080, title: 'BKM integral ∫₀ᵗ ‖ω(s)‖∞ ds' },
 	];
 	const Y0 = 34, Y1 = 280, LX1 = 12; // x = −log10(T − t) from 0 to 12 (T = 1)
-	const LY = [[0, 18], [-0.5, 7]]; // log10 y ranges per panel
+	const LY = [[0, 20], [-0.5, 8]]; // includes α = 1.6 without flattening either curve at the plot edge
 	const px = (p: number, lx: number): number => P[p].x0 + (lx / LX1) * (P[p].x1 - P[p].x0);
 	const py = (p: number, ly: number): number => Y1 - ((Math.max(LY[p][0], Math.min(LY[p][1], ly)) - LY[p][0]) / (LY[p][1] - LY[p][0])) * (Y1 - Y0);
 	P.forEach((panel, p) => {
 		text(S[p], panel.x0, 18, panel.title, { 'font-size': 12, fill: '#e4e4ee', 'font-family': 'Georgia, serif' });
-		const [a, b] = LY[p], step = p ? 1 : 3;
+		const [a, b] = LY[p], step = p ? 1 : 4;
 		for (let e = Math.ceil(a); e <= b; e += step) {
 			el('line', { x1: panel.x0, x2: panel.x1, y1: py(p, e), y2: py(p, e), stroke: '#1c1c26' }, S[p]);
 			text(S[p], panel.x0 - 6, py(p, e) + 3, e === 0 ? '1' : `10^${e}`, { 'font-size': 9, 'text-anchor': 'end', fill: '#5c5c6c' });
@@ -54,7 +55,8 @@ export function bkmFigure(host: HTMLElement): void {
 			const lx = (i / 240) * LX1, tau = 10 ** -lx;
 			n += `${i ? 'L' : 'M'}${px(0, lx).toFixed(1)} ${py(0, alpha * lx).toFixed(1)}`;
 			const v = bkmExact(alpha, 1, 1 - tau);
-			I += `${I ? 'L' : 'M'}${px(1, lx).toFixed(1)} ${py(1, Math.log10(Math.max(v, 1e-9))).toFixed(1)}`;
+			// Zero and values below the log-axis range have no visible ordinate.
+			if (v >= 10 ** LY[1][0]) I += `${I ? 'L' : 'M'}${px(1, lx).toFixed(1)} ${py(1, Math.log10(v)).toFixed(1)}`;
 		}
 		normPath.setAttribute('d', n);
 		intPath.setAttribute('d', I);
@@ -86,20 +88,29 @@ export function bkmFigure(host: HTMLElement): void {
 		out.textContent = `α = ${alpha.toFixed(3)} · at T − t = 10⁻¹²: Simpson ${s.toPrecision(8)}, closed form ${e.toPrecision(8)}`;
 	}
 
-	const input = slider(fig.controls, 'α', { min: 0.3, max: 1.6, step: 0.005, value: alpha, format: (v) => v.toFixed(3) }, (v) => {
+	const input = slider(fig.controls, 'Growth exponent α', { min: 0.3, max: 1.6, step: 0.001, value: alpha, format: (v) => v.toFixed(3) }, (v) => {
 		alpha = v;
+		updatePresets();
 		draw();
 	});
 	const set = (v: number): void => {
 		alpha = v;
-		input.value = String(v);
-		input.nextElementSibling!.textContent = v.toFixed(3);
+		setRange(input, v, v.toFixed(3));
+		updatePresets();
 		draw();
 	};
-	button(fig.controls, 'α = 0.5', () => set(0.5));
-	button(fig.controls, 'α = 1: CLM, Leray scaling', () => set(1));
-	button(fig.controls, 'α = 1.009: core of Fig. 3, h = 0.009', () => set(1.009));
+	const presets = [
+		[0.5, 'α = 0.5: integrable'],
+		[1, 'α = 1: logarithmic threshold'],
+		[1.009, 'α = 1.009: illustrative core estimate'],
+	] as const;
+	const presetButtons = presets.map(([v, label]) => button(fig.controls, label, () => set(v)));
+	function updatePresets(): void {
+		presetButtons.forEach((b, i) => setSelected(b, Math.abs(alpha - presets[i][0]) < 1e-10));
+		input.setAttribute('aria-valuetext', alpha.toFixed(3));
+	}
 	spacer(fig.controls);
 	const out = readout(fig.controls);
+	updatePresets();
 	draw();
 }

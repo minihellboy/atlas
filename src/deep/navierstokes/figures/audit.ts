@@ -3,8 +3,9 @@ import { button, figure, readout, slider, spacer } from '../../figure';
 import { tex } from '../../../tex';
 import { splitSvg } from './split';
 import { auditPoly } from '../math';
+import { setSelected } from '../figure-ui';
 
-const H = 330, KMAX = 512;
+const H = 375, KMAX = 512;
 
 // Cumulative lattice sums S(K) for K = 1..KMAX, built shell by shell (|k|∞ = K)
 function cumulative(p: number, lean: boolean): Float64Array {
@@ -62,9 +63,9 @@ export function auditFigure(host: HTMLElement): void {
 		['Lean proof: (x − 1)²(x + 1)', '#5fd3a6'],
 	];
 	legA.forEach(([l, c], i) => {
-		const dx = [0, 160, 358][i];
-		el('line', { x1: A.x0 + dx, x2: A.x0 + 14 + dx, y1: A.y1 + 34, y2: A.y1 + 34, stroke: c, 'stroke-width': i ? 2 : 5, 'stroke-opacity': i ? 1 : 0.45 }, svgA);
-		text(svgA, A.x0 + 18 + dx, A.y1 + 38, l, { 'font-size': 10, fill: '#c6c6d2' });
+		const y = A.y1 + 34 + i * 19;
+		el('line', { x1: A.x0, x2: A.x0 + 14, y1: y, y2: y, stroke: c, 'stroke-width': i ? 2 : 5, 'stroke-opacity': i ? 1 : 0.45 }, svgA);
+		text(svgA, A.x0 + 22, y + 4, l, { 'font-size': 12, fill: '#c6c6d2' });
 	});
 
 	// --- Panel B: partial sums
@@ -91,7 +92,7 @@ export function auditFigure(host: HTMLElement): void {
 	const pathOf = (S: Float64Array): string => {
 		let d = '';
 		for (let K = 1; K <= KMAX; K = Math.max(K + 1, Math.round(K * 1.08))) d += `${d ? 'L' : 'M'}${bx(K).toFixed(1)} ${by(S[K]).toFixed(1)}`;
-		return d;
+		return `${d}L${bx(KMAX).toFixed(1)} ${by(S[KMAX]).toFixed(1)}`;
 	};
 	const fixed = [
 		{ S: series(3), color: '#e4e4ee', label: 'paper, j = 4: Σ(1+|k|)^−3', dash: '' },
@@ -124,14 +125,14 @@ export function auditFigure(host: HTMLElement): void {
 		out.textContent = `on [−1, 2]: max |p − NL factorisation| = ${maxNL.toFixed(3)}, max |p − Lean factorisation| = ${maxOK.toExponential(1)} · S(${KMAX}) for j = ${j}: ${S[KMAX].toFixed(4)} (S(256) = ${S[256].toFixed(4)})`;
 	}
 
-	const modes: ['nl' | 'lean' | 'both', string][] = [['both', 'Both factorisations'], ['nl', 'NL proof\'s'], ['lean', 'Lean proof\'s']];
+	const modes: ['nl' | 'lean' | 'both', string][] = [['both', 'Compare both'], ['nl', 'Written proof’s factorisation'], ['lean', 'Lean proof’s factorisation']];
 	const mb = modes.map(([m, label]) => {
 		const b = button(fig.controls, label, () => {
 			show = m;
-			mb.forEach((x) => x.classList.toggle('on', x === b));
+			mb.forEach((x) => setSelected(x, x === b));
 			drawA();
 		});
-		b.classList.toggle('on', m === show);
+		setSelected(b, m === show);
 		return b;
 	});
 	slider(fig.controls, 'extra derivatives j', { min: 2, max: 6, step: 1, value: j }, (v) => {
@@ -146,11 +147,11 @@ export function auditFigure(host: HTMLElement): void {
 	const cmp = document.createElement('div');
 	cmp.className = 'audit-cmp';
 	cmp.innerHTML = `
-		<div style="--c: var(--accent)"><h5>Example 3.1 · Lemma 8.6, eq. (8.19)</h5>
+		<div style="--c: var(--accent)"><h3>Example 3.1 · Lemma 8.6, eq. (8.19)</h3>
 			Paper: <span class="f">${tex`\|N^{-1}F\|_{C^m} \le C_m \|F\|_{C^{m+4}}`}</span>
 			Lean, <code>norm_derivativeWord_inverse_le</code> (NavierStokes/SmoothFamilyTorusInverse.lean, commit f9e8bc5), read as the audit reads it: <span class="f">${tex`\|N^{-1}F\|_{C^m} \le K_m \|F\|_{C^{m+5}}`}</span>
 			The audit finds the same ${tex`m+5`} pattern in other declarations: the Lean results are weaker than the paper's.</div>
-		<div style="--c: var(--blue)"><h5>Example 3.3 · pressure-flux bound (10.19), in Lemma 10.5</h5>
+		<div style="--c: var(--blue)"><h3>Example 3.3 · pressure-flux bound (10.19), in Lemma 10.5</h3>
 			Paper (for a.e. ${tex`t`}): <span class="f">${tex`\displaystyle \Big|\int \pi\, w\cdot\nabla\chi_R\Big| \le \frac{C_T}{R}\Big[(B_R+1)B_R^{1/2} + R^{-3/4}B_R^{3/4}\Big]`}</span>
 			Lean, <code>exists_uniform_actual_pressure_flux_bound</code> (NavierStokes/R3/PressureFlux.lean), for every ${tex`t`}: <span class="f">${tex`\displaystyle \Big|\int \pi\, w\cdot\nabla\chi_R\Big| \le C_T\Big[(B_R^{1/2}+1)\Big(\frac{A_R}{R} + \frac{1}{R^2}\Big) + R^{-7/4}B_R^{3/4}\Big]`}</span>
 			Here ${tex`A_R`} is a localised ${tex`L^2`} norm of ${tex`\nabla w`} and ${tex`B_R`} a localised ${tex`L^6`} norm of ${tex`w`}. A different bound by a different route: Sobolev embedding and ${tex`L^2`} bounds for the Riesz transforms instead of ${tex`L^{3/2}`}, other Hölder exponents.</div>`;
