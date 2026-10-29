@@ -14,6 +14,8 @@ import { pillarsFigure } from './figures/pillars';
 import { sparsifyFigure } from './figures/sparsify';
 import { swapsFigure } from './figures/swaps';
 import { webFigure } from './figures/web';
+import { samplingFigure } from './figures/sampling';
+import { transfersFigure } from './figures/transfers';
 import '../deep.css';
 import './eth.css';
 
@@ -55,6 +57,8 @@ const SECTIONS: Sections = [
 	['general', 'From three occurrences to any k-CNF'],
 	['anthropic', 'The other proof: tensor networks'],
 	['counting', 'Counting, space, determinism'],
+	['sampling', 'From counts to uniform solutions'],
+	['transfers', 'Spend the saving on a reduction'],
 	['web', 'What falls, what stands'],
 	['lean', 'What the Lean statement certifies'],
 	['review', 'Verification and review'],
@@ -232,6 +236,36 @@ app.innerHTML = `
 				<p><b>Determinism.</b> Schöning's walk and PPSZ are randomized and one-sided, and derandomizing them cost a little in the base (Moser–Scheder 2011, Liu 2018). ETH was usually stated for deterministic algorithms, with randomized variants alongside; a deterministic ${tex`2^{o(n)}`} algorithm refutes all of them. Only one corollary uses randomness: OpenAI's Max-${tex`k`}-SAT approximation samples clauses.</p>
 			</section>
 
+			<section id="sampling">
+				<h2><small>Computing connection</small>From counts to uniform solutions</h2>
+				<p class="lead">An exact count tells you how much of the solution space lies behind each decision.</p>
+				<p>Let ${tex`C(\sigma)`} be the number of satisfying completions of a prefix assignment ${tex`\sigma`}. Then ${tex`C(\sigma)=C(\sigma0)+C(\sigma1)`}. To find a witness, follow any child with positive count. To sample uniformly, choose a child in proportion to its count:</p>
+				<div class="study-eq">${texBlock`\Pr(x_i=b\mid\sigma)=\frac{C(\sigma b)}{C(\sigma)},\qquad \Pr(x_1\cdots x_n)=\prod_{i=1}^n\frac{C(x_1\cdots x_i)}{C(x_1\cdots x_{i-1})}=\frac1{C(\varnothing)}.`}</div>
+				<p>The product telescopes because a satisfying complete assignment has count 1. A fair coin at each feasible branch is generally biased: two branches can contain very different numbers of completions. The distinction matters when a “random example” is supposed to represent the entire feasible space.</p>
+				<div id="fig-sampling"></div>
+				<details class="proof-detail"><summary>The algorithmic cost and the sampling guarantee</summary>
+					<p>Restricting a variable never increases clause width, so the fixed-${tex`k`} theorem can be used at every step. Polynomially many exact-count calls give witness search or exact uniform sampling with polynomial overhead, as OpenAI discusses after Theorem 1.1. Uniformly draw an integer rank in ${tex`[0,\#F)`} and descend through blocks of ranks whose sizes are the conditional counts; the lab implements this bijection directly.</p>
+					<p>If ${tex`\#F=0`}, sampling a satisfying assignment is undefined. If counts are approximate, their errors accumulate through the branch probabilities and need an explicit total-variation analysis. The exact-count theorem does not automatically provide weighted sampling under an arbitrary prior.</p>
+				</details>
+				<p>For hardware verification, a witness is a counterexample input; for constrained test generation, a uniform witness avoids favoring one feasible subtree merely because of the variable order. Exact model counts also compute conditional event probabilities under a uniform Boolean prior. These are uses of counting as a primitive. The new worst-case exponent does not by itself make industrial instances faster.</p>
+				<p>This gives a concrete connection to <a href="${BASE}deep/kls/#relaxation">KLS sampling</a>. The SAT construction uses conditional counts to sample a discrete feasible set without a Markov-chain mixing argument. KLS instead controls bottlenecks for continuous log-concave measures. In both cases, a sampler needs a mathematical reason that it reaches the intended distribution.</p>
+			</section>
+
+			<section id="transfers">
+				<h2><small>Proof mechanism</small>Spend the saving on a reduction</h2>
+				<p>A reduction is an algorithm with a bill. If a source instance of size ${tex`s`} becomes a fixed-width SAT instance with ${tex`n(s)`} variables, ${tex`L(s)`} input bits and encoding time ${tex`R(s)`}, the transferred upper bound is</p>
+				<div class="study-eq">${texBlock`T_{\mathrm{source}}(s)\le R(s)+\operatorname{poly}(L(s))\,2^{O\!\left(n(s)\log\log n(s)/\sqrt{\log n(s)}\right)}.`}</div>
+				<p>To certify ${tex`2^{o(s)}`} from this bound, the exponent, encoding cost and polynomial input factor must all fit. A polynomial-time reduction can still use ${tex`n=s^2`}; that produces ${tex`2^{O(s^2\log\log s/\sqrt{\log s})}`}, which gives no subexponential guarantee in ${tex`s`}. Even ${tex`n=s\log s`} spends too much for this particular bound. Linear variable growth preserves the asymptotic saving.</p>
+				<div id="fig-transfers"></div>
+				<details class="proof-detail"><summary>A concrete encoding: proper 3-colorings</summary>
+					<p>For each vertex ${tex`v`}, introduce ${tex`x_{v,1},x_{v,2},x_{v,3}`}. One clause requires at least one color, and three binary clauses forbid pairs of colors at the same vertex. For each edge ${tex`uv`}, three binary clauses ${tex`\lnot x_{u,c}\lor\lnot x_{v,c}`} forbid equal colors.</p>
+					<p>This is width-3 CNF with exactly ${tex`3|V|`} variables and ${tex`4|V|+3|E|`} clauses. Each labeled proper coloring has exactly one satisfying assignment, so the encoding also preserves the count. The claimed fixed-width #SAT theorem therefore yields ${tex`2^{o(|V|)}`} time for this problem, with polynomial graph-input overhead. Sparse graphs can use the sharper sparse-formula exponent.</p>
+					<p>For a circuit encoding, auxiliary variables must be counted as well. A Tseitin construction preserves counts only when every satisfying input has a unique satisfying extension, with the output constrained to true. Adding arbitrary helper choices can preserve satisfiability while multiplying the number of solutions.</p>
+				</details>
+				<p>The quantifiers matter too: ${tex`\forall k\ \exists A_k`} allows a different algorithm and constants for each fixed width. It does not provide one uniform fast bound when ${tex`k=k(n)`} grows with input size. The <a href="${BASE}deep/threesum/#applications">3SUM data-structure budget</a> has the same discipline: charge the preprocessing, every query, and the exact regime in which the estimate holds.</p>
+				<p class="study-note">Primary locations: OpenAI, Theorem 1.1 and §1.1; Anthropic, Main Theorem and §7. The count-to-sample argument and the 3-coloring encoding are derived here; the small count tree uses exhaustive evaluation and is independently checked.</p>
+			</section>
+
 			<section id="web">
 				<h2><small>11</small>What falls, what stands</h2>
 				<p>Hundreds of papers prove lower bounds of the form "if ETH (or SETH) holds, problem ${tex`X`} has no algorithm faster than ${tex`T`}". The Anthropic paper reports a literature search finding more than 800 papers with at least one result that rests only on ETH or a hypothesis implying it. If the claims hold, every such result loses its premise. That is <b>not</b> the same as ${tex`X`} becoming faster. A lower bound that was conditional becomes unsupported; an algorithm follows only if a reduction runs the other way, from ${tex`X`} to fixed-width SAT with not many more variables. Some bounds also follow from weaker hypotheses that still stand: Orthogonal Vectors, or SAT with unbounded clause width, which a fixed-${tex`k`} theorem does not touch.</p>
@@ -319,6 +353,8 @@ mountFigure('fig-parity', parityFigure);
 mountFigure('fig-octonion', octonionFigure);
 mountFigure('fig-web', webFigure);
 mountFigure('fig-pillars', pillarsFigure);
+mountFigure('fig-sampling', samplingFigure);
+mountFigure('fig-transfers', transfersFigure);
 
 // Hero: the timeline thumbnail, full size
 heroThumb(app.querySelector<HTMLElement>('.hero-thumb')!, thumb);

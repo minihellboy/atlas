@@ -105,3 +105,8 @@ The October 29 source snapshot, proof locations and exposition corrections are i
 [research/README.md](research/README.md). `npm run research:fetch` retrieves eight
 version-pinned primary PDFs with SHA-256 verification into `research/papers/`.
 The `/deep/` hub includes reading paths through the proof mechanisms.
+
+The expanded 3SUM, KLS, local-smoothing and ETH studies add seven interactive proof
+labs with derivations and computing applications. Run `npm run test:studies` for
+their mathematical checks. [research/REVIEW.md](research/REVIEW.md) describes the
+local review branches, study routes, limits and visual previews.

@@ -11,6 +11,7 @@ import { focusFigure } from './figures/focus';
 import { lightRayFigure } from './figures/lightray';
 import { quatFigure } from './figures/quat';
 import { scalingFigure } from './figures/scaling';
+import { shellsFigure } from './figures/shells';
 import { webFigure } from './figures/web';
 import '../deep.css';
 import './localsmoothing.css';
@@ -54,6 +55,7 @@ const SECTIONS: Sections = [
 	['determinant', 'Where 2n/(n−1) comes from'],
 	['circles', 'Two circles, two logarithms'],
 	['sharp', 'Sharpness: the focusing example'],
+	['scales', 'Every scale, then an application'],
 	['status', 'Preprints, Lean and status'],
 	['sources', 'Sources'],
 ];
@@ -314,6 +316,28 @@ app.innerHTML = `
 				<p>The Kakeya side has its own sharpness check. The function ${tex`|X|^{-1}`} on ${tex`2\delta < |X| < 1/2`} has ${tex`L^n`} norm about ${tex`[\log(1/\delta)]^{1/n}`}, but its average on every tube through the origin is about ${tex`\log(1/\delta)`}, so the power of the logarithm in the Kakeya maximal bound must be at least ${tex`1 - 1/n`}. The paper gets ${tex`4/p_c = 2(1 - 1/n)`}, off by a factor of two. Squaring doubles whatever power the wave estimate has; as the paper notes, a wave estimate with the power ${tex`1/p_c`} that the focusing example allows, for arbitrary data, would give the sharp Kakeya logarithm.</p>
 			</section>
 
+			<section id="scales">
+				<h2><small>Proof mechanism</small>Every scale, then an application</h2>
+				<p class="lead">At the critical exponent, the obstruction is the sum of equally expensive scales around the focus.</p>
+				<p>Put ${tex`r=|T-3/2|`}. Away from the unresolved core, the incoming shell has amplitude proportional to ${tex`r^{-(n-1)/2}`} and shell volume proportional to ${tex`r^{n-1}`}. After normalizing by the initial ${tex`L^p`} mass, its contribution to the spacetime ${tex`p`}-th power is modeled by</p>
+				<div class="study-eq">${texBlock`\int_{1/N}^1 r^{-a}\,dr,\qquad a=(n-1)\left(\frac p2-1\right).`}</div>
+				<p>At ${tex`p_c=2n/(n-1)`}, ${tex`a=1`}. Every interval ${tex`[2^{-j-1},2^{-j}]`} contributes ${tex`\log2`}. There are about ${tex`\log_2N`} such intervals, so the norm needs at least ${tex`(\log N)^{1/p_c}`}. Above the critical exponent, the same integral gives the power ${tex`N^{(a-1)/p}=N^{(n-1)/2-n/p}`}. Below it the integral stays bounded. This is one calculation that explains the entire kink in the regularity diagram.</p>
+				<div id="fig-shells"></div>
+				<details class="proof-detail"><summary>Why a logarithmic obstruction still permits every positive loss</summary>
+					<p>For any ${tex`\eps>0`} and fixed ${tex`b>0`}, ${tex`(\log N)^b\le C_{\eps,b}N^\eps`}. Setting ${tex`y=\log N`}, maximize ${tex`y^be^{-\eps y}`}: it peaks at ${tex`y=b/\eps`}, with value ${tex`(b/(e\eps))^b`}. Thus arbitrarily small positive regularity can absorb a logarithm; zero regularity cannot.</p>
+					<p>This is an annular comparison. To recover the full Sobolev estimate, one must also sum frequency pieces. A small remaining power makes that sum converge, after the appropriate decomposition and interpolation. The constant deteriorates as the loss tends to zero. “Every positive loss” therefore cannot be replaced by “no loss” in a numerical experiment or a theorem statement.</p>
+					<p>The lower example produces log power ${tex`1/p_c`}; the paper proves upper power ${tex`2/p_c`} through two annulus comparisons in the auxiliary plane. Showing equal shell masses does not prove that upper estimate or settle the gap. The existing two-circle figure visualizes the separate upper-bound mechanism.</p>
+				</details>
+				<div class="study-table"><table class="history">
+					<tr><th>Technical setting</th><th>What the estimate explains</th><th>Additional work needed</th></tr>
+					<tr><td>Wave solvers</td><td>A huge fixed-time peak may occupy a short time interval. Track spacetime norms, resolution and the smallest resolved wavelength together.</td><td>Discretization error, boundary reflections and variable wave speed are outside the Euclidean theorem.</td></tr>
+					<tr><td>Fourier filtering</td><td>Time integration with an oscillating weight selects frequency shells. This is the bridge from wave estimates to Bochner–Riesz means.</td><td>Strict exponent ranges and the regularity of the cutoff still matter; a sharp ball cutoff is a different operator.</td></tr>
+					<tr><td>Imaging and ray geometry</td><td>Fourier caps make tubes; many directions can overlap in a small region. Restriction and Kakeya estimates constrain this concentration.</td><td>A connection to stability analysis; a reconstruction algorithm for measured data needs a separate argument.</td></tr>
+				</table></div>
+				<p>The comparison with <a href="${BASE}deep/eth/#transfers">SAT exponent budgets</a> is useful: both arguments keep track of a small saving that can be spent later. In waves the saving must pay for summing scales; in algorithms it must pay for encoding and repeated calls. Dropping those costs can erase the result.</p>
+				<p class="study-note">Primary location: the October 25 manuscript, Proposition 8.1 and Sections 6–9. This integral model isolates the lower-bound mechanism; the earlier Fourier-integration figure computes an actual bandlimited radial wave.</p>
+			</section>
+
 			<section id="status">
 				<h2><small>10</small>Preprints, Lean and status</h2>
 				<p><b>The September preprints.</b> A month before the October paper, OpenAI's math release posted four long preprints, each settling one case. None is formalized or refereed.</p>
@@ -409,6 +433,7 @@ mountFigure('fig-quat', quatFigure);
 mountFigure('fig-determinant', determinantFigure);
 mountFigure('fig-circles', circlesFigure);
 mountFigure('fig-scaling', scalingFigure);
+mountFigure('fig-shells', shellsFigure);
 
 heroThumb(app.querySelector<HTMLElement>('.hero-thumb')!, thumb);
 trackReading(app, SECTIONS);

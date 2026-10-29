@@ -8,11 +8,15 @@ const { join, resolve } = require('node:path');
 const buildDir = mkdtempSync(join(tmpdir(), 'proof-studies-'));
 after(() => rmSync(buildDir, { recursive: true, force: true }));
 execFileSync(resolve('node_modules/.bin/tsc'), [
-  '--ignoreConfig', 'src/deep/threesum/math.ts', 'src/deep/kls/response.ts', '--module', 'commonjs',
+  '--ignoreConfig', 'src/deep/threesum/math.ts', 'src/deep/kls/response.ts',
+  'src/deep/localsmoothing/shells.ts', 'src/deep/eth/transfers.ts', '--module', 'commonjs',
   '--target', 'es2022', '--skipLibCheck', '--rootDir', 'src/deep', '--outDir', buildDir,
 ]);
 const { schonhage, sparseProductBudget } = require(join(buildDir, 'threesum/math.js'));
 const { tiltResponse, observableResponse, ouBudget } = require(join(buildDir, 'kls/response.js'));
+const { focusingShells } = require(join(buildDir, 'localsmoothing/shells.js'));
+const { prefixCounts, unrank, leafProbabilities, transferRatio } = require(join(buildDir, 'eth/transfers.js'));
+const { randomCNF, satisfies, bruteForce } = require(join(buildDir, 'eth/sat.js'));
 
 function close(a, b, tolerance = 1e-10) {
   assert.ok(Math.abs(a - b) <= tolerance * Math.max(1, Math.abs(b)), `${a} != ${b}`);
@@ -100,4 +104,79 @@ test('Gaussian mode relaxation dissipates variance at exactly twice the Dirichle
   }
   close(ouBudget([0, 1], 0).ratio, 0.5);
   close(ouBudget([1], 1).ratio, 1);
+});
+
+test('focusing shells have equal critical mass and reproduce the exact integrated radial model', () => {
+  for (const n of [2, 3, 4, 6]) {
+    const pc = 2 * n / (n - 1);
+    const critical = focusingShells(n, pc, 20);
+    critical.masses.forEach((mass) => close(mass, Math.LN2));
+    close(critical.total, Math.log(2 ** 20));
+    close(critical.sobolev, 0);
+    for (const p of [pc - 0.25, pc + 0.5]) {
+      const s = focusingShells(n, p, 12), q = 1 - s.a;
+      close(s.total, (1 - (2 ** -12) ** q) / q);
+      close(s.sobolev, (n - 1) / 2 - n / p);
+    }
+    assert.ok(focusingShells(n, pc - 0.25, 24).norm < focusingShells(n, pc, 24).norm);
+  }
+});
+
+test('conditional count trees agree with exhaustive SAT and rank every solution exactly once', () => {
+  for (let seed = 1; seed <= 25; seed++) {
+    const f = randomCNF(6, 3, 10, seed), counts = prefixCounts(f), total = counts.get('');
+    assert.equal(total, bruteForce(f).count);
+    const solutions = new Set();
+    for (let rank = 0; rank < total; rank++) {
+      const assignment = unrank(counts, rank);
+      assert.ok(satisfies(f, [...assignment].map(Number)));
+      solutions.add(assignment);
+    }
+    assert.equal(solutions.size, total);
+    for (const probability of leafProbabilities(counts, true).values()) close(probability, 1 / total);
+  }
+  const unsat = prefixCounts({ n: 3, clauses: [[1], [-1]] });
+  assert.equal(unsat.get(''), 0);
+  assert.equal(leafProbabilities(unsat, true).size, 0);
+  assert.throws(() => unrank(unsat, 0), RangeError);
+  assert.throws(() => prefixCounts({ n: 17, clauses: [] }), RangeError);
+});
+
+test('a fair choice among feasible branches is biased even though all outputs satisfy the formula', () => {
+  const counts = prefixCounts({ n: 3, clauses: [[1, 2, 3]] });
+  const exact = leafProbabilities(counts, true), fair = leafProbabilities(counts, false);
+  exact.forEach((p) => close(p, 1 / 7));
+  close([...fair.values()].reduce((a, b) => a + b, 0), 1);
+  assert.notEqual(fair.get('001'), fair.get('100'));
+});
+
+test('the logarithmic reduction budget matches direct substitution and distinguishes variable growth', () => {
+  for (const r of [1, 2]) for (const [a, power, logs] of [[3, 1, 0], [1, 1, 1], [1, 2, 0]]) {
+    const L = 30, s = Math.exp(L), n = a * s ** power * L ** logs;
+    const direct = n * Math.log(Math.log(n)) ** r / Math.sqrt(Math.log(n)) / s;
+    close(Math.exp(transferRatio(L, a, power, logs, r)), direct);
+  }
+  assert.ok(transferRatio(1e6, 3, 1, 0, 1) < transferRatio(1e3, 3, 1, 0, 1));
+  assert.ok(transferRatio(1e6, 1, 1, 1, 1) > transferRatio(1e3, 1, 1, 1, 1));
+  assert.ok(transferRatio(1e6, 1, 2, 0, 1) > 1e5);
+});
+
+test('the stated 3-coloring encoding has one SAT assignment per proper labeled coloring', () => {
+  const graphs = [{ n: 2, edges: [[0, 1]] }, { n: 3, edges: [[0, 1], [1, 2], [0, 2]] },
+    { n: 4, edges: [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]] }];
+  for (const graph of graphs) {
+    const clauses = [], variable = (v, c) => 3 * v + c + 1;
+    for (let v = 0; v < graph.n; v++) {
+      clauses.push([0, 1, 2].map((c) => variable(v, c)));
+      for (let c = 0; c < 3; c++) for (let d = c + 1; d < 3; d++) clauses.push([-variable(v, c), -variable(v, d)]);
+    }
+    for (const [u, v] of graph.edges) for (let c = 0; c < 3; c++) clauses.push([-variable(u, c), -variable(v, c)]);
+    assert.equal(clauses.length, 4 * graph.n + 3 * graph.edges.length);
+    let colorings = 0;
+    for (let code = 0; code < 3 ** graph.n; code++) {
+      const colors = Array.from({ length: graph.n }, (_, v) => Math.floor(code / 3 ** v) % 3);
+      if (graph.edges.every(([u, v]) => colors[u] !== colors[v])) colorings++;
+    }
+    assert.equal(bruteForce({ n: 3 * graph.n, clauses }).count, colorings);
+  }
 });
