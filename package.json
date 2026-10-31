@@ -17,6 +17,7 @@
     "test:forms3d": "node --test tests/forms3d.test.cjs",
     "test:hopf8": "node --test tests/hopf8.test.cjs",
     "test:spin": "node --test tests/spin.test.cjs",
+    "test:flt": "node --test tests/flt.test.cjs",
     "research:fetch": "python3 scripts/fetch-papers.py",
     "three:dev": "npm --prefix ../three.js run build && npm i ../three.js",
     "three:release": "npm i -E three@latest",

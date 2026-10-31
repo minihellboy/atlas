@@ -145,4 +145,14 @@ export const deeps: DeepMeta[] = [
 		area: 'Geometry',
 		demos: ['slerp', 'belt', 'clifford', 'hopf'],
 	},
+	{
+		name: 'flt',
+		title: 'Fermat’s Last Theorem, end to end',
+		label: 'FLT',
+		question: 'How does an equation about whole numbers turn into a statement about elliptic curves and modular forms, and what did the 2026 Lean proof actually check?',
+		blurb: 'Fermat’s descent, the Frey curve and its discriminant, point counts matching η-products, level lowering to Γ₀(2) where the genus is 0, and the dependency graph of the formal proof.',
+		date: '2026-09-04',
+		entries: ['flt'],
+		thumb: 'fermat',
+	},
 ];
