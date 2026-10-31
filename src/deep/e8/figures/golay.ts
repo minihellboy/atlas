@@ -1,5 +1,5 @@
 import { el, text } from '../../../overview/thumbs/svg';
-import { button, readout, spacer } from '../../figure';
+import { button, readout, spacer, wideHost } from '../../figure';
 import { ink, select, studyFigure } from '../../study';
 import { tex } from '../../../tex';
 import { golayCode, icosahedronEdges, leechMinimal, octadThrough, popcount, steinerCheck, weightDistribution } from '../math';
@@ -40,7 +40,7 @@ export function golayFigure(host: HTMLElement): void {
 	const L = layout(250, 205), R = layout(700, 205);
 	const pos = [...L, ...R];
 
-	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Golay code on two icosahedra' }, fig.body);
+	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Golay code on two icosahedra' }, wideHost(fig.body));
 	for (const [P, off] of [[L, 0], [R, 12]] as const) {
 		el('circle', { cx: P[0][0], cy: P[0][1], r: 185, fill: 'none', stroke: '#2a2a36', 'stroke-width': 1 }, svg);
 		for (const [a, b] of edges) if (a !== 11 && b !== 11) el('line', { x1: P[a][0], y1: P[a][1], x2: P[b][0], y2: P[b][1], stroke: '#34344a', 'stroke-width': 1.4 }, svg);

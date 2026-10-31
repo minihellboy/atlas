@@ -88,3 +88,14 @@ export function whenVisible(el: Element, frame: (time: number, dt: number) => vo
 		}
 	}).observe(el);
 }
+
+// A host for a wide diagram: on phones it keeps a minimum width (CSS
+// --fig-min, default 720px) and scrolls sideways rather than shrinking its
+// labels below legibility
+export function wideHost(parent: HTMLElement, minWidth?: number): HTMLElement {
+	const host = document.createElement('div');
+	host.className = 'fig-scroll';
+	if (minWidth) host.style.setProperty('--fig-min', `${minWidth}px`);
+	parent.appendChild(host);
+	return host;
+}

@@ -1,5 +1,5 @@
 import { el, text, view } from '../../../overview/thumbs/svg';
-import { readout, slider, spacer } from '../../figure';
+import { readout, slider, spacer, wideHost } from '../../figure';
 import { ink, playback, select, studyFigure } from '../../study';
 import { tex } from '../../../tex';
 import { cross7, dot, norm, proj, sub, type Vec } from '../math';
@@ -18,7 +18,7 @@ export function holomorphicFigure(host: HTMLElement): void {
 		'Where J keeps a sphere, and where it tears it off',
 		`Take three orthonormal imaginary octonions ${tex`a, b, c`} spanning ${tex`W`}; their unit sphere is a 2-sphere inside ${tex`S^6`}. At each point ${tex`x`} the gold arrow is a tangent vector ${tex`v`}, the green arrow the part of ${tex`J_x v = x \times v`} that stays in ${tex`W`}, and the red spike's length the part that leaves. When ${tex`W`} is spanned by a line of the Fano plane (${tex`e_1, e_2, e_4`}), it is a copy of ${tex`\operatorname{Im}\mathbb{H}`}, ${tex`J`} keeps every tangent plane, and the sphere is a <b>holomorphic curve</b>: the Riemann sphere sitting inside ${tex`S^6`}. Turn ${tex`c`} towards ${tex`e_3`} and the sphere becomes <b>totally real</b> at ${tex`90°`}: ${tex`J`} sends every tangent vector straight out of ${tex`W`}. In between, part of each ${tex`Jv`} stays and part leaves.`,
 	);
-	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A 2-sphere in S⁶ with J applied' }, fig.body);
+	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A 2-sphere in S⁶ with J applied' }, wideHost(fig.body, 640));
 	const cx = 330, cy = 265, R = 200;
 	el('circle', { cx, cy, r: R, fill: '#151520', stroke: '#2e2e3e' }, svg);
 	const gold = el('path', { stroke: ink.gold, 'stroke-width': 1.6, fill: 'none' }, svg);

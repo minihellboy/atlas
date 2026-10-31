@@ -1,3 +1,4 @@
+import { wideHost } from '../../figure';
 import { el, text } from '../../../overview/thumbs/svg';
 import { ink, studyFigure } from '../../study';
 import { tex } from '../../../tex';
@@ -20,7 +21,7 @@ export function sporadicFigure(host: HTMLElement): void {
 		`Every finite simple group is cyclic of prime order, alternating, of Lie type, or one of 26 exceptions. Twenty of these live inside the Monster, in Griess's three generations: the Mathieu groups (codes, the Golay code above), the Leech lattice groups, and the other sections of the Monster. Six pariahs do not. Arrows show where each generation is built from the last. Click a group for its order, computed here from the prime factorisation and checked against the published value. Below: McKay's 1978 observation, with ${tex`j`} expanded from ${tex`E_4^3/\Delta`} in exact integer arithmetic, through ${tex`q^4`}. The decompositions are those of the moonshine module (Conway–Norton; McKay–Strauss), and at ${tex`q^4`} the number alone stops being enough: splitting it greedily into the largest dimensions also sums correctly, but gives the wrong representation.`,
 	);
 	fig.controls.style.display = 'none';
-	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'The sporadic groups' }, fig.body);
+	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'The sporadic groups' }, wideHost(fig.body));
 	const cols: [Family, string, number][] = [['Mathieu', 'I · codes', 80], ['Leech', 'II · Leech lattice', 330], ['Monster', 'III · the Monster', 580], ['Pariah', 'pariahs', 900]];
 	const boxes = new Map<string, SVGRectElement>();
 	for (const [fam, title, x] of cols) {

@@ -36,8 +36,11 @@ const CENTRE: Record<string, V3> = { hill: [0.4, -0.3, 0.8], torus: [1.7, 0, 0.6
 const fmt = (x: number): string => (Math.abs(x) < 5e-13 ? '0' : x.toFixed(6));
 
 export const setup: DemoSetup = ({ scene, camera, controls, gui, renderer }) => {
-	camera.position.set(0, 4.2, 6.4);
-	controls.target.set(0, 0, 0);
+	// Phones: pull the camera back and aim above the centre so the surface sits
+	// clear of the caption, start with the panel closed and set smaller type
+	const narrow = innerWidth < 700;
+	camera.position.set(0, 4.2, 6.4).multiplyScalar(narrow ? 1.75 : 1);
+	controls.target.set(0, narrow ? -1.6 : 0, 0);
 	scene.background = new THREE.Color(0x111117);
 	scene.add(new THREE.AmbientLight(0xffffff, 1.2));
 	const sun = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -69,8 +72,8 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui, renderer }) => 
 
 	const caption = document.createElement('div');
 	caption.style.cssText =
-		'position:absolute;bottom:14px;right:16px;max-width:min(560px,70vw);text-align:right;pointer-events:none;' +
-		'color:#ddd;text-shadow:0 1px 3px #000;font:13px/1.55 ui-monospace,monospace';
+		`position:absolute;bottom:14px;right:${narrow ? 12 : 16}px;max-width:${narrow ? 'calc(100vw - 24px)' : 'min(560px,70vw)'};text-align:right;pointer-events:none;` +
+		`color:#ddd;text-shadow:0 1px 3px #000;font:${narrow ? '11px/1.45' : '13px/1.55'} ui-monospace,monospace`;
 	document.body.appendChild(caption);
 	// The same calculus one dimension up, on tetrahedra: grad, curl and div
 	const LINK_3D =
@@ -273,6 +276,7 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui, renderer }) => 
 	gui.add(params, 'animate').name('grow region');
 	gui.add(params, 'resolution', 6, 40, 1).onFinishChange(build);
 	gui.add(params, 'colour').name('colour faces').onChange(draw);
+	if (narrow) gui.close();
 
 	// Click: move the region centre, or pick path ends
 	const ray = new THREE.Raycaster();

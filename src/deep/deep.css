@@ -570,3 +570,16 @@ footer.deep-foot .back {
     padding: 24px 16px 40px;
   }
 }
+
+/* Wide diagrams whose labels would be unreadable shrunk to a phone: keep a
+   minimum width and scroll sideways instead (set --fig-min per figure) */
+.fig-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 760px) {
+  .fig-scroll > svg {
+    min-width: var(--fig-min, 720px);
+  }
+}

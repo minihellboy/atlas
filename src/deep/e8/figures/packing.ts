@@ -1,5 +1,5 @@
 import { el, text } from '../../../overview/thumbs/svg';
-import { readout } from '../../figure';
+import { readout, wideHost } from '../../figure';
 import { ink, studyFigure } from '../../study';
 import { tex } from '../../../tex';
 import { ballVolume, density, PACKINGS } from '../math';
@@ -26,7 +26,7 @@ export function packingFigure(host: HTMLElement): void {
 		'How much of space the best packings fill',
 		`Density ${tex`\Delta_n = \delta_n V_n`}: the centre density ${tex`\delta_n`} (one ball of radius 1 per ${tex`1/\delta_n`} units of volume) times the volume ${tex`V_n = \pi^{n/2}/\Gamma(n/2+1)`} of the unit ball, on a log scale. Gold: proved optimal among all packings. Blue: proved optimal among lattice packings only. Grey: the best known. The dashed curve is the Minkowski–Hlawka bound ${tex`\zeta(n)/2^{n-1}`}: some lattice always does at least this well. Dimensions 8 and 24 stand far above it. Hover a point.`,
 	);
-	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Packing density by dimension' }, fig.body);
+	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Packing density by dimension' }, wideHost(fig.body, 640));
 	const X = (n: number): number => X0 + (n / NMAX) * PW;
 	const Y = (v: number): number => Y0 + ((YMAX - v) / (YMAX - YMIN)) * PH;
 

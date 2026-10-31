@@ -1,5 +1,5 @@
 import { el, text } from '../../../overview/thumbs/svg';
-import { button, readout } from '../../figure';
+import { button, readout, wideHost } from '../../figure';
 import { ink, select, studyFigure } from '../../study';
 import { tex } from '../../../tex';
 import { adaptedBasis, J, nablaJ, nijenhuis, nijenhuisByBrackets, norm, randomPoint, S2, S6, scale, sub, type Sphere } from '../math';
@@ -15,7 +15,7 @@ export function nijenhuisFigure(host: HTMLElement): void {
 		'Measuring non-integrability: the Nijenhuis tensor at a point',
 		`At a point ${tex`x`}, the grid shows ${tex`|N(b_i, b_j)|`} for a tangent basis ${tex`e_1, Je_1, e_2, Je_2, \dots`}, computed from ${tex`N(X,Y) = (\nabla_{JX}J)Y - (\nabla_{JY}J)X + J(\nabla_Y J)X - J(\nabla_X J)Y`} with ${tex`(\nabla_X J)Y = P_x(X \times Y)`}, the tangential part of the cross product. On ${tex`S^2 \subset \operatorname{Im}\mathbb{H}`} the cross product of two tangent vectors is normal, so ${tex`\nabla J = 0`} and ${tex`N = 0`}: the sphere is Kähler, the Riemann sphere. On ${tex`S^6 \subset \operatorname{Im}\mathbb{O}`} the grid lights up. ${tex`N`} vanishes on each complex line ${tex`\{X, JX\}`} (the dark 2×2 blocks on the diagonal) and is the same size at every point, because ${tex`G_2`} acts transitively on ${tex`S^6`} preserving ${tex`J`}. The readout checks the formula against the definition ${tex`[JX,JY] - J[JX,Y] - J[X,JY] - [X,Y]`}, with Lie brackets taken by finite differences.`,
 	);
-	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Nijenhuis tensor grid' }, fig.body);
+	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Nijenhuis tensor grid' }, wideHost(fig.body, 720));
 	const g = el('g', {}, svg);
 	const out = readout(fig.controls);
 	let S: Sphere = S6;

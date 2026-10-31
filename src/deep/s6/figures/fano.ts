@@ -1,5 +1,5 @@
 import { el, text } from '../../../overview/thumbs/svg';
-import { button, readout } from '../../figure';
+import { button, readout, wideHost } from '../../figure';
 import { ink, studyFigure } from '../../study';
 import { tex } from '../../../tex';
 import { derivationDimension, FANO, quatUnit, unitMul } from '../math';
@@ -31,7 +31,7 @@ export function fanoFigure(host: HTMLElement): void {
 	P[7] = [cx, cy];
 	const r0 = R / 2; // incircle through the midpoints
 
-	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Fano plane' }, fig.body);
+	const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Fano plane' }, wideHost(fig.body, 640));
 	const lineG = el('g', {}, svg);
 	const lineEls = new Map<string, SVGElement>();
 	const arrowHead = (x: number, y: number, dx: number, dy: number, g: SVGElement): void => {

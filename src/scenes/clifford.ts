@@ -69,8 +69,11 @@ const orientDisc = (g: THREE.Group, n: number[]): void => {
 };
 
 export const setup: DemoSetup = ({ scene, camera, controls, gui }) => {
-	camera.position.set(3.6, 2.8, 4.6);
-	controls.target.set(0, 0, 0);
+	// Phones: camera further back, smaller type, panel closed, and the Bott
+	// table off at first (it would cover the caption); the panel turns it on
+	const narrow = innerWidth < 700;
+	camera.position.set(3.6, 2.8, 4.6).multiplyScalar(narrow ? 1.6 : 1);
+	controls.target.set(0, narrow ? -1.2 : 0, 0);
 	scene.background = new THREE.Color(0x111117);
 	scene.add(new THREE.AmbientLight(0xffffff, 1.3));
 	const sun = new THREE.DirectionalLight(0xffffff, 2);
@@ -92,7 +95,7 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui }) => {
 		compose: false,
 		plane2: 'e₂e₃ (normal e₁)',
 		theta2: 90,
-		table: true,
+		table: !narrow,
 	};
 
 	const B1 = disc(0xf2c14e, 1.7), B2 = disc(0xb48cf2, 1.45), B12 = disc(0xffffff, 1.95);
@@ -105,14 +108,14 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui }) => {
 
 	const caption = document.createElement('div');
 	caption.style.cssText =
-		'position:absolute;bottom:14px;right:16px;max-width:min(600px,70vw);text-align:right;pointer-events:none;' +
-		'color:#ddd;text-shadow:0 1px 3px #000;font:13px/1.6 ui-monospace,monospace';
+		`position:absolute;bottom:14px;right:${narrow ? 12 : 16}px;max-width:${narrow ? 'calc(100vw - 24px)' : 'min(600px,70vw)'};text-align:right;pointer-events:none;` +
+		`color:#ddd;text-shadow:0 1px 3px #000;font:${narrow ? '11px/1.45' : '13px/1.6'} ui-monospace,monospace`;
 	document.body.appendChild(caption);
 
 	const table = document.createElement('div');
 	table.style.cssText =
 		'position:absolute;left:14px;bottom:14px;padding:10px 12px;background:rgba(11,11,15,0.86);border:1px solid #23232d;' +
-		'border-radius:6px;font:12px/1.55 ui-monospace,monospace;color:#c8c8d4;pointer-events:none';
+		`border-radius:6px;font:${narrow ? '10px/1.45' : '12px/1.55'} ui-monospace,monospace;color:#c8c8d4;pointer-events:none;max-width:calc(100vw - 28px)`;
 	document.body.appendChild(table);
 	{
 		const rows = Array.from({ length: 9 }, (_, n) => [invariants(0, n), invariants(n, 0)]);
@@ -187,6 +190,8 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui }) => {
 	f2.add(params, 'plane2', Object.keys(PLANES)).name('second plane').onChange(update);
 	f2.add(params, 'theta2', 0, 720, 1).name('second θ').onChange(update);
 	gui.add(params, 'table').name('Bott table').onChange((v: boolean) => (table.style.display = v ? '' : 'none'));
+	table.style.display = params.table ? '' : 'none';
+	if (narrow) gui.close();
 
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 	if (reduced.matches) params.animate = false;
