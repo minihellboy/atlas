@@ -250,8 +250,14 @@ export const entries: Entry[] = [
 		story: 'Each record lists explicit independent rational points; the curve $y^2 = x^3 + ax + b$ gains more and more of them.',
 		who: 'Levent Alpöge, Ava Howell (unreleased Claude)',
 		ladder: L(true, true, false, false),
+		caveat: 'Rank ≥ 30 and ≥ 31 are proved by the listed independent points (posted 20 and 23 August); rank exactly 30 and 31 assumes GRH and BSD. A rank ≥ 32 curve (Elkies, Klagsbrun, Li) followed on 15 October.',
 		thumb: 'elliptic',
-		sources: [WIKI_AI],
+		sources: [
+			{ label: 'Leaderboard: rank 31', url: 'https://elliptic-rank.icarm.cloud/curve/302' },
+			{ label: 'Leaderboard: rank 30', url: 'https://elliptic-rank.icarm.cloud/curve/273' },
+			{ label: 'Dujella: rank records', url: 'https://web.math.pmf.unizg.hr/~duje/tors/rankhist.html' },
+			WIKI_AI,
+		],
 	},
 	{
 		id: 's6',
