@@ -68,6 +68,12 @@ Demos (registry in `src/demos.ts`):
   V − E + F, Stokes on a clickable region (exact, edge by edge, against the smooth flux), dθ closed but not exact on
   the torus, the Hopf bundle's connection ½(1 − cos θ) dφ whose 2π hides on the Dirac string, ∫ df along a path;
   `npm run test:forms`
+- `#forms3d` – the de Rham chain on tetrahedral (Kuhn) meshes of a cube, the 3-torus T³ and a cube with a tunnel:
+  d₀ = grad, d₁ = curl, d₂ = div as integer incidences, d∘d = 0, V − E + F − T and Betti numbers (1,0,0,0), (1,3,3,1),
+  (1,1,0,0) from exact ranks over ℚ; polynomial fields sampled by exact rational quadrature, so the divergence theorem,
+  Stokes on a planar patch, ∫ df along a path and d R = R d hold as rational identities; Hodge decomposition with a
+  barycentric star (the circumcentric dual of this mesh is degenerate), harmonic fields on T³ and around the tunnel,
+  the monopole and its Dirac string; `npm run test:forms3d`
 - `#zeta` – Riemann ζ over the critical strip (height log|ζ|, hue arg ζ), zeros via Hardy Z(t),
   and the proven vs *claimed* (Oct 2026) zero-free bands
 - `#percolation` – bond/site percolation on Z³ with union-find clusters and the θ_L(p) curve near p_c
