@@ -18,7 +18,8 @@ Interactive three.js playground for quaternions and some of the mathematics arou
 - `/deep/<name>/` – long-form deep dives on single results, with interactive figures that compute
   what they show:
   - `/deep/e8/` – why E₈ (Hurwitz integers and icosians as the 24-cell and 600-cell with exact ℤ[φ] closure checks,
-    the McKay graph of the binary icosahedral group, E₈ from 240 icosians under "replace φ by 1", θ_E8 = E₄ and the
+    the McKay correspondence for every finite subgroup of SU(2) with exact Burnside–Dixon character tables over ℚ(ζ_M),
+    E₈ from 240 icosians under "replace φ by 1", θ_E8 = E₄ and the
     functional equation, the Cohn–Elkies bound, the Golay code from an icosahedron with S(5,8,24), the 196,560 Leech
     vectors, the 26 sporadic groups and moonshine); `npm run test:e8`
   - `/deep/s6/` – is the 6-sphere complex (the Cayley–Dickson ladder tested in exact arithmetic, the Fano plane and
