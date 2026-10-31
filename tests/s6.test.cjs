@@ -10,10 +10,11 @@ const { join, resolve } = require('node:path');
 const buildDir = mkdtempSync(join(tmpdir(), 's6-'));
 after(() => rmSync(buildDir, { recursive: true, force: true }));
 execFileSync(resolve('node_modules/.bin/tsc'), [
-  '--ignoreConfig', 'src/deep/s6/math.ts', '--module', 'commonjs', '--target', 'es2022',
+  '--ignoreConfig', 'src/deep/s6/math.ts', 'src/deep/s6/forms.ts', '--module', 'commonjs', '--target', 'es2022',
   '--skipLibCheck', '--rootDir', 'src/deep', '--outDir', buildDir,
 ]);
 const m = require(join(buildDir, 's6/math.js'));
+const f = require(join(buildDir, 's6/forms.js'));
 
 const close = (a, b, tol = 1e-9) => a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) < tol, `${a} != ${b}`));
 
@@ -86,4 +87,96 @@ test('Nijenhuis tensor: zero on S², nonzero and G₂-homogeneous on S⁶; formu
 
 test('the sphere sieve leaves exactly S² and S⁶', () => {
   assert.deepEqual(m.sphereSieve(16).filter((t) => t.survives).map((t) => t.n), [2, 6]);
+});
+
+test('ℂⁿ: ∂̄² = 0, ∂² = 0 and ∂∂̄ + ∂̄∂ = 0 exactly on random polynomial forms', () => {
+  let cancelled = 0;
+  for (let n = 1; n <= 3; n++)
+    for (let p = 0; p <= n; p++)
+      for (let q = 0; q <= n; q++)
+        for (let s = 1; s <= 6; s++) {
+          const w = f.randomForm(n, p, q, 1000 * n + 100 * p + 10 * q + s);
+          assert.ok(!f.isZero(w));
+          assert.deepEqual(f.types(w), [[p, q]]);
+          const stats = { generated: 0 };
+          const bb = f.delbar(f.delbar(w), stats);
+          assert.ok(f.isZero(bb), `∂̄²ω ≠ 0 for n=${n} (${p},${q})`);
+          cancelled += stats.generated;
+          assert.ok(f.isZero(f.del(f.del(w))));
+          assert.ok(f.isZero(f.addForms(f.del(f.delbar(w)), f.delbar(f.del(w)))));
+          // d = ∂ + ∂̄ and d² = 0
+          assert.ok(f.isZero(f.dForm(f.dForm(w))));
+          // ∂ raises p, ∂̄ raises q
+          f.types(f.del(w)).forEach((t) => assert.deepEqual(t, [p + 1, q]));
+          f.types(f.delbar(w)).forEach((t) => assert.deepEqual(t, [p, q + 1]));
+        }
+  // The vanishing is a cancellation of generated terms, not an empty computation
+  assert.ok(cancelled > 100);
+  // A worked example: ∂̄(|z|²) = Σ z_k dz̄_k and ∂∂̄|z|² = Σ dz_k ∧ dz̄_k
+  const one = (a, b) => ({ c: [1n, 0n], a, b, I: 0, J: 0 });
+  const r2 = f.formOf(3, [one([1, 0, 0], [1, 0, 0]), one([0, 1, 0], [0, 1, 0]), one([0, 0, 1], [0, 0, 1])]);
+  const ddb = f.del(f.delbar(r2));
+  assert.equal(ddb.terms.size, 3);
+  for (const t of ddb.terms.values()) { assert.equal(t.I, t.J); assert.deepEqual(t.c, [1n, 0n]); }
+});
+
+test('dim Λ^{p,q} = C(n,p)·C(n,q), summing to 4ⁿ', () => {
+  for (let n = 1; n <= 4; n++) {
+    let total = 0;
+    for (let p = 0; p <= n; p++) for (let q = 0; q <= n; q++) total += f.bidegreeDim(n, p, q);
+    assert.equal(total, 4 ** n);
+    for (let k = 0; k <= 2 * n; k++) {
+      let s = 0;
+      for (let p = 0; p <= k; p++) s += f.bidegreeDim(n, p, k - p);
+      assert.equal(s, f.binom(2 * n, k));
+    }
+  }
+  assert.deepEqual([0, 1, 2, 3].map((q) => f.bidegreeDim(3, 1, q)), [3, 9, 9, 3]);
+});
+
+test('S⁶: (dα)^{0,2}(X+iJX, Y+iJY) = α(N(X,Y)) and ∂̄∂̄f = −(∂f)∘N, nonzero; zero on S² × S² × S²', () => {
+  for (const M of [f.S6AC, f.S2CubedAC, f.S2AC]) {
+    for (let s = 1; s <= 6; s++) {
+      const x = M.point(s);
+      const B = M.basis(x, s + 3);
+      // J-adapted orthonormal basis
+      for (let k = 0; k < M.n; k++) close(M.J(x, B[2 * k]), B[2 * k + 1], 1e-12);
+      const F = f.randomField(M.dim, 17 * s);
+      for (const mode of ['alpha', 'function']) {
+        const r = f.zeroTwoCheck(M, F, mode, x, B);
+        assert.ok(r.maxError < 1e-6, `${M.name} ${mode}: error ${r.maxError}`);
+        if (M === f.S6AC) assert.ok(r.maxValue > 0.1, 'the (0,2) part is not zero on S⁶');
+        else assert.ok(r.maxValue < 1e-6);
+        // dα has (2,0) and (1,1) parts on every manifold here
+        if (mode === 'alpha' && M.n > 1) assert.ok(f.partNorm(r.parts.p11) > 1e-3);
+      }
+    }
+  }
+});
+
+test('μ̄ is tensorial: (d(gα))^{0,2} = g·(dα)^{0,2} at a point', () => {
+  const M = f.S6AC, x = M.point(4), B = M.basis(x, 9), F = f.randomField(7, 5);
+  const a = f.alpha10(M, F);
+  const g = (p) => 1 + p[0] * p[0] + 0.5 * p[3];
+  const ga = (p, v) => { const z = a(p, v); return [g(p) * z[0], g(p) * z[1]]; };
+  const P1 = f.typeParts((X, Y) => f.dOneForm(a, x, X, Y), B);
+  const P2 = f.typeParts((X, Y) => f.dOneForm(ga, x, X, Y), B);
+  P1.p02.forEach((z, i) => close(P2.p02[i], [g(x) * z[0], g(x) * z[1]], 1e-6));
+  // while the (1,1) part picks up dg ∧ α and does not scale
+  assert.ok(P1.p11.some((z, i) => Math.abs(P2.p11[i][0] - g(x) * z[0]) > 1e-3));
+});
+
+test('μ̄ : Λ^{1,0} → Λ^{0,2} is an isomorphism on S⁶ and zero on S² × S² × S²; ranks on Λ^{p,q}', () => {
+  for (let s = 1; s <= 5; s++) {
+    const x = f.S6AC.point(s), B = f.S6AC.basis(x, s);
+    const { m: mm, pairs } = f.muBarMatrix(f.S6AC, x, B);
+    assert.equal(f.cRank(mm), 3);
+    const ranks = f.muBarRanks(3, mm, pairs);
+    // nonzero exactly where the target Λ^{p−1,q+2} exists
+    for (let p = 0; p <= 3; p++) for (let q = 0; q <= 3; q++) assert.equal(ranks[p][q] > 0, p >= 1 && q <= 1);
+    assert.equal(ranks[1][0], 3);
+    const y = f.S2CubedAC.point(s), C = f.S2CubedAC.basis(y, s);
+    const z = f.muBarMatrix(f.S2CubedAC, y, C);
+    assert.equal(f.cRank(z.m), 0);
+  }
 });

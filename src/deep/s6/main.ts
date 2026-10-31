@@ -3,11 +3,14 @@ import { tex, texBlock } from '../../tex';
 import { entries } from '../../timeline/entries';
 import { thumb } from '../../timeline/thumbs/s6';
 import { footHtml, heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
+import { arrowsFigure } from './figures/arrows';
+import { dolbeaultFigure } from './figures/dolbeault';
 import { fanoFigure } from './figures/fano';
 import { holomorphicFigure } from './figures/holomorphic';
 import { ladderFigure } from './figures/ladder';
 import { nijenhuisFigure } from './figures/nijenhuis';
 import { sieveFigure } from './figures/sieve';
+import { zeroTwoFigure } from './figures/zerotwo';
 import '../deep.css';
 import './s6.css';
 
@@ -24,6 +27,7 @@ const ext = (href: string, label: string): string => `<a href="${href}" target="
 const WIKI_AI = 'https://en.wikipedia.org/wiki/List_of_mathematical_results_obtained_with_AI_assistance';
 const BRYANT = 'https://arxiv.org/abs/1405.3405';
 const ATIYAH = 'https://arxiv.org/abs/1610.09366';
+const CIRICI_WILSON = 'https://arxiv.org/abs/1809.01416v3';
 
 const SECTIONS: Sections = [
 	['question', 'Hopf’s question'],
@@ -32,6 +36,7 @@ const SECTIONS: Sections = [
 	['spheres', 'Turning tangent vectors by 90°'],
 	['curves', 'Holomorphic spheres inside S⁶'],
 	['nijenhuis', 'Integrability'],
+	['forms', 'Complex forms and ∂̄²'],
 	['history', 'Seventy years of attempts'],
 	['claim', 'The August 2026 claim'],
 	['sources', 'Sources'],
@@ -106,8 +111,33 @@ app.innerHTML = `
 				<p>${tex`|N_J(e, f)| = 4`} for every orthonormal pair with ${tex`f \perp e, Je`}, at every point: ${tex`N_J`} is nowhere zero. The standard structure is therefore as far from integrable as it could be, and uniformly so. LeBrun (1987) proved more: <i>no</i> almost complex structure on ${tex`S^6`} that is orthogonal for the round metric is integrable. His argument identifies the orthogonal almost complex structures on ${tex`S^6`} with sections of a twistor bundle, and an integrable one would give a holomorphic section that cannot exist. A complex ${tex`S^6`}, if there is one, must therefore have nothing to do with the round geometry or the octonions. It would also be a compact complex threefold that is not Kähler, since a Kähler form would be a nonzero class in ${tex`H^2(S^6) = 0`}.</p>
 			</section>
 
+			<section id="forms">
+				<h2><small>7</small>Complex forms and ∂̄²</h2>
+				<p class="lead">The Nijenhuis tensor has a second description: it is the part of the exterior derivative that a complex manifold does not have.</p>
+				<p>Complexify the cotangent space at a point. The map ${tex`J^*\alpha = \alpha \circ J`} squares to ${tex`-1`}, so it has eigenvalues ${tex`\pm i`}, and</p>
+				${texBlock`T^*M \otimes \mathbb{C} = \Lambda^{1,0} \oplus \Lambda^{0,1}, \qquad \Lambda^{1,0} = \{\alpha : \alpha(JX) = i\,\alpha(X)\}, \quad \Lambda^{0,1} = \overline{\Lambda^{1,0}}.`}
+				<p>On ${tex`\mathbb{C}^n`}, ${tex`\Lambda^{1,0}`} is spanned by ${tex`dz_k = dx_k + i\,dy_k`} and ${tex`\Lambda^{0,1}`} by ${tex`d\bar z_k`}. A complex ${tex`k`}-form splits by how many factors of each kind it has, ${tex`\Lambda^k = \bigoplus_{p+q=k} \Lambda^{p,q}`}, with ${tex`\dim_{\mathbb{C}} \Lambda^{p,q} = \binom{n}{p}\binom{n}{q}`}. On ${tex`\mathbb{C}^n`} the exterior derivative has just two pieces, ${tex`d = \partial + \bar\partial`} with ${tex`\bar\partial f = \sum_k \frac{\partial f}{\partial \bar z_k}\, d\bar z_k`}, and ${tex`\bar\partial f = 0`} is the Cauchy–Riemann system: ${tex`f`} is holomorphic. Sorting ${tex`d^2 = 0`} by type gives three identities, ${tex`\partial^2 = 0`}, ${tex`\partial\bar\partial + \bar\partial\partial = 0`} and ${tex`\bar\partial^2 = 0`}. The same holds on any complex manifold, because holomorphic coordinate changes preserve the types.</p>
+				<div id="fig-dolbeault"></div>
+				<p>Since ${tex`\bar\partial^2 = 0`}, the image of ${tex`\bar\partial`} lies in its kernel, and every complex manifold has <b>Dolbeault cohomology</b> ${tex`H^{p,q} = \ker \bar\partial / \operatorname{im} \bar\partial`} on ${tex`\Lambda^{p,q}`}. For the Riemann sphere ${tex`\mathbb{CP}^1`} the Hodge numbers ${tex`h^{p,q} = \dim H^{p,q}`} are ${tex`h^{0,0} = h^{1,1} = 1`} and ${tex`h^{1,0} = h^{0,1} = 0`}: the 2-sphere's Betti numbers ${tex`1, 0, 1`}, split by type. These are the invariants one would compute for a complex ${tex`S^6`} if one existed. (The lab's <a href="${BASE}lab/#forms">forms demo</a> shows real forms on triangulated surfaces, where there is only ${tex`d`}.)</p>
+				<p>The splitting of forms needs only ${tex`J`} at each point, so it exists on ${tex`S^6`} with the octonionic structure. What fails is the splitting of ${tex`d`}. Write ${tex`\bar Z = X + iJX`} and ${tex`\bar W = Y + iJY`} for two vectors of type (0,1), and use ${tex`d\alpha(X, Y) = X\alpha(Y) - Y\alpha(X) - \alpha([X, Y])`} and ${tex`N`} as in section 1. A (1,0)-form ${tex`\alpha`} vanishes on (0,1)-vectors, so</p>
+				${texBlock`d\alpha(\bar Z, \bar W) = -\alpha\big([\bar Z, \bar W]\big), \qquad [\bar Z, \bar W]^{1,0} = -\tfrac12\big(N(X,Y) - iJN(X,Y)\big),`}
+				<p>where the second formula comes from expanding the bracket and comparing with the definition of ${tex`N`}. Since ${tex`\alpha(JV) = i\alpha(V)`}, the factor ${tex`\tfrac12`} cancels:</p>
+				${texBlock`(d\alpha)^{0,2}(X + iJX,\, Y + iJY) = \alpha\big(N(X, Y)\big).`}
+				<p>So ${tex`d\alpha`} has a (0,2) part exactly when brackets of (0,1)-vector fields leave ${tex`T^{0,1}`}, which is what ${tex`N`} measures. The next figure computes both sides on ${tex`S^6`}: the left by finite differences of an explicit 1-form field, the right from the formula for ${tex`N`} in Figure 5.</p>
+				<div id="fig-zerotwo"></div>
+				<p>The right-hand side involves ${tex`\alpha`} only at the point, not its derivatives, and the figure's readout confirms it: replacing ${tex`\alpha`} by ${tex`g\alpha`} multiplies the (0,2) part by ${tex`g(x)`}, while the (1,1) part picks up ${tex`dg \wedge \alpha`}. In general ${tex`d`} sends ${tex`\Lambda^{p,q}`} into four cells,</p>
+				${texBlock`d = \mu + \partial + \bar\partial + \bar\mu, \qquad \text{of bidegrees } (2,-1),\ (1,0),\ (0,1),\ (-1,2),`}
+				<p>and the outer pieces are tensors. ${tex`\bar\mu`} kills functions and (0,1)-forms, equals ${tex`\alpha \mapsto (d\alpha)^{0,2}`} on (1,0)-forms, and acts on wedge products as a derivation; ${tex`\mu`} is its complex conjugate. Cirici and Wilson express ${tex`\mu + \bar\mu`} as ${tex`-\tfrac14`} times the dual of ${tex`N`}, extended as a derivation, in their normalisation (${ext(CIRICI_WILSON, 'arXiv:1809.01416v3')}, Lemma 2.1). At each point ${tex`\bar\mu : \Lambda^{1,0} \to \Lambda^{0,2}`} is a ${tex`3 \times 3`} matrix, and on ${tex`S^6`} the figure finds rank 3. Cirici and Wilson call an almost complex 6-manifold with this property <b>maximally non-integrable</b> (their Definition 6.1 and Lemma 6.5) and prove that every nearly Kähler 6-manifold is one (Lemma 6.10).</p>
+				<p>With four pieces, ${tex`d^2 = 0`} splits into seven identities, one for each bidegree shift. The one of shift (0,2) is</p>
+				${texBlock`\bar\partial^2 = -(\partial\bar\mu + \bar\mu\partial), \qquad\text{so on functions}\qquad \bar\partial\bar\partial f\,(X + iJX, Y + iJY) = -(\partial f)\big(N(X, Y)\big),`}
+				<p>which is the second mode of Figure 7. The diamond shows where each piece goes, and the three routes that ${tex`d^2 = 0`} forces to cancel.</p>
+				<div id="fig-arrows"></div>
+				<p>This separates what is algebra from what is analysis. That ${tex`N = 0 \iff \bar\mu = 0 \iff \bar\partial^2 = 0`} is linear algebra at each point plus ${tex`d^2 = 0`}. If ${tex`N = 0`} then ${tex`\bar\mu = 0`}, and the identity gives ${tex`\bar\partial^2 = 0`}. Conversely, if ${tex`\bar\partial^2 f = 0`} for every function, then ${tex`(\partial f)(N) = 0`} for every ${tex`f`}; the values ${tex`(\partial f)_x`} fill ${tex`\Lambda^{1,0}_x`}, so the (1,0) part of ${tex`N`} vanishes, and ${tex`N`} is real, so ${tex`N = 0`}. That holomorphic coordinates force ${tex`N = 0`} is also elementary: in such coordinates ${tex`J`} is constant and coordinate vector fields commute. The hard direction is the converse, that ${tex`N = 0`} produces holomorphic coordinates, which means solving ${tex`\bar\partial z_k = 0`} for ${tex`n`} independent functions. For real-analytic ${tex`J`} this follows from the holomorphic Frobenius theorem after complexifying. For smooth ${tex`J`} it is the theorem of Newlander and Nirenberg (1957), an existence result for an overdetermined nonlinear system of partial differential equations.</p>
+				<p>Without ${tex`\bar\partial^2 = 0`}, classical Dolbeault cohomology is not defined for the octonionic ${tex`J`}. Cirici and Wilson (${ext(CIRICI_WILSON, 'Dolbeault cohomology for almost complex manifolds')}, Adv. Math.; arXiv versions 2018–21) build a replacement for every almost complex manifold. Since ${tex`\bar\mu^2 = 0`}, first take the cohomology of ${tex`\bar\mu`}; the identities above make ${tex`\bar\partial`} square to zero on it, and ${tex`H_{\mathrm{Dol}}^{p,q}`} is the ${tex`\bar\partial`}-cohomology of that. When ${tex`\bar\mu = 0`} the first step changes nothing and the classical groups come back. They apply the theory to nearly Kähler 6-manifolds, of which ${tex`S^6`} is the basic example. This page does not compute those groups for ${tex`S^6`}.</p>
+			</section>
+
 			<section id="history">
-				<h2><small>7</small>Seventy years of attempts</h2>
+				<h2><small>8</small>Seventy years of attempts</h2>
 				<p>The problem has drawn several announced solutions, in both directions, none of which survived scrutiny:</p>
 				<table class="history">
 					<tr><th>Year</th><th>Event</th><th>Status</th></tr>
@@ -127,7 +157,7 @@ app.innerHTML = `
 			</section>
 
 			<section id="claim">
-				<h2><small>8</small>The August 2026 claim</h2>
+				<h2><small>9</small>The August 2026 claim</h2>
 				<p>The timeline records the claim as: <i>${entry.statement.replace(/\$S\^6\$/g, 'S⁶')}</i>, by ${entry.who}, with the caveat "${entry.caveat}" Nothing beyond that announcement is available to this page, and nothing on it should be read as supporting or refuting the claim. The figures show the standard octonionic structure, which is <i>not</i> what the claim is about.</p>
 				<div class="columns">
 					<div class="panel" style="--c: var(--green)">
@@ -150,7 +180,7 @@ app.innerHTML = `
 			</section>
 
 			<section id="sources">
-				<h2><small>9</small>Sources</h2>
+				<h2><small>10</small>Sources</h2>
 				<ol class="sources">
 					<li>The 2026 claim: ${ext(WIKI_AI, 'list of mathematical results obtained with AI assistance')}, as recorded in this site's timeline.</li>
 					<li>A. Newlander, L. Nirenberg, Complex analytic coordinates in almost complex manifolds, Ann. of Math. 65 (1957).</li>
@@ -172,6 +202,9 @@ mountFigure('fig-fano', fanoFigure);
 mountFigure('fig-sieve', sieveFigure);
 mountFigure('fig-curves', holomorphicFigure);
 mountFigure('fig-nijenhuis', nijenhuisFigure);
+mountFigure('fig-dolbeault', dolbeaultFigure);
+mountFigure('fig-zerotwo', zeroTwoFigure);
+mountFigure('fig-arrows', arrowsFigure);
 
 heroThumb(app.querySelector<HTMLElement>('.hero-thumb')!, thumb);
 trackReading(app, SECTIONS);
