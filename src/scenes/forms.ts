@@ -72,6 +72,10 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui, renderer }) => 
 		'position:absolute;bottom:14px;right:16px;max-width:min(560px,70vw);text-align:right;pointer-events:none;' +
 		'color:#ddd;text-shadow:0 1px 3px #000;font:13px/1.55 ui-monospace,monospace';
 	document.body.appendChild(caption);
+	// The same calculus one dimension up, on tetrahedra: grad, curl and div
+	const LINK_3D =
+		'<br><span style="color:#999">In 3D, with grad, curl, div and the divergence theorem on tetrahedra: ' +
+		'<a href="#forms3d" style="pointer-events:auto;color:#6fb3f2">#forms3d</a></span>';
 
 	let mesh: Mesh;
 	let alpha: Float64Array = new Float64Array();
@@ -188,7 +192,7 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui, renderer }) => 
 			caption.innerHTML =
 				`<b style="color:#f2c14e">f = sin 1.3x · cos 0.9y + 0.6z</b>, a 0-form; df(edge) = f(head) − f(tail)<br>` +
 				`path of ${path.length - 1} edges · Σ df = ${fmt(sum)} · f(end) − f(start) = ${fmt(fv[pathEnds[1]] - fv[pathEnds[0]])}<br>` +
-				`<span style="color:#999">Stokes in dimension 1: ∫_γ df = f(∂γ). Click the surface twice to choose the ends.</span>`;
+				`<span style="color:#999">Stokes in dimension 1: ∫_γ df = f(∂γ). Click the surface twice to choose the ends.</span>` + LINK_3D;
 			return;
 		}
 
@@ -204,7 +208,7 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui, renderer }) => 
 			caption.innerHTML =
 				header +
 				rows.join('<br>') +
-				`<br><span style="color:#999">${params.form === 'angle' ? 'dα = 0 on every face, yet ∮ α ≠ 0 around the hole: α is closed, not exact. The longitude has no spanning surface on the torus. H¹(T²) = ℝ².' : 'For a closed form these numbers would depend only on the homology class of the loop.'}</span>`;
+				`<br><span style="color:#999">${params.form === 'angle' ? 'dα = 0 on every face, yet ∮ α ≠ 0 around the hole: α is closed, not exact. The longitude has no spanning surface on the torus. H¹(T²) = ℝ².' : 'For a closed form these numbers would depend only on the homology class of the loop.'}</span>` + LINK_3D;
 			return;
 		}
 
@@ -237,7 +241,7 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui, renderer }) => 
 			`region: ${faces.length} faces, boundary: ${s.boundary.length} edges<br>` +
 			`Σ<sub>faces</sub> dα = <b>${fmt(s.interior)}</b> · ∮<sub>∂R</sub> α = <b>${fmt(s.circulation)}</b> · difference ${Math.abs(s.interior - s.circulation).toExponential(1)}<br>` +
 			`∫∫<sub>R</sub> curl A · n dS = ${fmt(s.flux)}${params.form === 'monopole' ? ` (2π = ${(2 * Math.PI).toFixed(6)}; flat faces have a little less area than the sphere)` : ''}<br>` +
-			`<span style="color:#999">${note} Click the surface to move the region.</span>`;
+			`<span style="color:#999">${note} Click the surface to move the region.</span>` + LINK_3D;
 	}
 
 	// --- GUI -------------------------------------------------------------------------------

@@ -102,6 +102,18 @@ export const demos: DemoMeta[] = [
 		load: scene('forms'),
 	},
 	{
+		name: 'forms3d',
+		label: 'Forms 3D',
+		title: 'grad, curl, div as cochains',
+		topic: 'Differential geometry',
+		blurb: 'The de Rham chain on tetrahedral meshes: exact divergence and Stokes theorems, Betti numbers of the cube, T³ and a tunnel, and harmonic fields.',
+		status: 'classical',
+		context: 'Whitney 1957, Dodziuk 1976',
+		info: 'Forms in 3D &mdash; grad, curl, div as integer matrices on tetrahedra',
+		section: 'lab',
+		load: scene('forms3d'),
+	},
+	{
 		name: 'zeta',
 		label: 'Zeta',
 		title: 'Riemann zeta strip',
