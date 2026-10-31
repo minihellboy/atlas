@@ -1,0 +1,153 @@
+/* Page styles for the prime-gaps deep dive (on top of ../deep.css and ../study.css) */
+
+.pg-grid3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 20px;
+}
+
+.study-grid.pg-wide-left {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+
+.pg-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.pg-table {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.pg-table table {
+  border-collapse: collapse;
+  font: 12px/1.5 var(--mono);
+  color: var(--text);
+  width: 100%;
+}
+
+.pg-table th,
+.pg-table td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pg-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.pg-below {
+  margin-top: 16px;
+}
+
+.pg-records {
+  max-height: 240px;
+}
+
+.pg-jac {
+  max-height: 420px;
+}
+
+.pg-jac td.pg-classes {
+  text-align: left;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pg-bounds td:first-child,
+.pg-bounds td:nth-child(2) {
+  text-align: left;
+}
+
+.pg-bounds small {
+  color: var(--dim);
+}
+
+.pg-cert {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.pg-cert p {
+  margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.pg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+
+.pg-chips span {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.pg-chips b {
+  color: var(--green);
+  font-weight: 400;
+}
+
+.controls.pg-inner {
+  padding: 8px 0 0;
+  border: 0;
+  background: none;
+}
+
+article blockquote {
+  max-width: 740px;
+  margin: 18px 0;
+  padding: 10px 16px;
+  border-left: 2px solid var(--violet);
+  color: #cfcfe0;
+  font: 16px/1.55 var(--serif);
+}
+
+article blockquote cite {
+  display: block;
+  margin-top: 6px;
+  font: 12px var(--mono);
+  color: var(--muted);
+  font-style: normal;
+}
+
+@media (max-width: 1100px) {
+  .pg-grid3 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .pg-grid3 > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .pg-grid3,
+  .study-grid.pg-wide-left {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pg-bounds th:nth-child(2),
+  .pg-bounds td:nth-child(2),
+  .pg-bounds small {
+    display: none;
+  }
+
+  .pg-bounds td:first-child {
+    white-space: normal;
+  }
+}

@@ -44,6 +44,10 @@ Interactive three.js playground for quaternions and some of the mathematics arou
     threshold, growth calculator for the Lean and paper bounds, the paper's three costs, a toy swap-polynomial
     construction, disjoint sparsification, Beigel–Tarui parity, the eight-square identity, the reduction web,
     the Lean statement line by line)
+  - `/deep/primegaps/` – large gaps between primes, Erdős problem 4 (record gaps from a segmented sieve in a worker
+    checked against OEIS, factorial and primorial runs, covering [1, y] by residue classes with a BigInt CRT
+    certificate, j(P_k) by exact search against A048670, Ψ, Dickman's ρ and Rankin's trick, the large-prime stage,
+    the 2026 tilted residue law against Monte Carlo, the bounds in iterated logarithms); `npm run test:primegaps`
 
   Each is `deep/<name>/index.html` (picked up by `vite.config.ts` automatically) plus
   `src/deep/<name>/`; shared styles, figure helpers (`figure.ts`) and page scaffolding (`page.ts`) are in

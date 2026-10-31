@@ -132,4 +132,14 @@ export const deeps: DeepMeta[] = [
 		entries: ['yangmills'],
 		thumb: 'yangmills',
 	},
+	{
+		name: 'primegaps',
+		title: 'Large gaps between primes',
+		label: 'Prime gaps',
+		question: 'How do you prove that consecutive primes can be far apart, and what changed in a sieve that had stood since 1938?',
+		blurb: 'Record gaps from a live sieve, covering an interval with residue classes, Jacobsthal’s function computed exactly, Rankin’s smooth numbers, and the 2026 tilted sieve.',
+		date: '2026-08-26',
+		entries: ['primegaps'],
+		thumb: 'primegaps',
+	},
 ];
