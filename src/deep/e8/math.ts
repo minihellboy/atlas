@@ -506,7 +506,7 @@ export const SPORADICS: Sporadic[] = [
 	{ name: 'J3', family: 'Pariah', factors: [[2, 7], [3, 5], [5, 1], [17, 1], [19, 1]], order: '50232960', found: 'Janko 1968; Higman–McKay 1969', lives: 'its triple cover has a 9-dim representation over GF(4)' },
 	{ name: 'J4', family: 'Pariah', factors: [[2, 21], [3, 3], [5, 1], [7, 1], [11, 3], [23, 1], [29, 1], [31, 1], [37, 1], [43, 1]], order: '86775571046077562880', found: 'Janko 1976', lives: 'a 112-dim representation over GF(2)' },
 	{ name: 'O′N', family: 'Pariah', factors: [[2, 9], [3, 4], [5, 1], [7, 3], [11, 1], [19, 1], [31, 1]], order: '460815505920', found: 'O’Nan 1976', lives: 'predicted from its involution centraliser 4·L₃(4):2' },
-	{ name: 'Ru', family: 'Pariah', factors: [[2, 14], [3, 3], [5, 3], [7, 1], [13, 1], [29, 1]], order: '145926144000', found: 'Rudvalis 1972; Conway–Wales 1973', lives: '2·Ru acts on a 28-dim lattice over the Gaussian integers' },
+	{ name: 'Ru', family: 'Pariah', factors: [[2, 14], [3, 3], [5, 3], [7, 1], [13, 1], [29, 1]], order: '145926144000', found: 'Rudvalis 1973; Conway–Wales 1973', lives: '2·Ru acts on a 28-dim lattice over the Gaussian integers' },
 	{ name: 'Ly', family: 'Pariah', factors: [[2, 8], [3, 7], [5, 6], [7, 1], [11, 1], [31, 1], [37, 1], [67, 1]], order: '51765179004000000', found: 'Lyons 1972; Sims 1973', lives: 'existence proved by Sims by computer; smallest faithful representation 111-dim over GF(5)' },
 ];
 

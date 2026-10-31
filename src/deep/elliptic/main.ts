@@ -101,7 +101,7 @@ app.innerHTML = `
 
 			<section id="structure">
 				<h2><small>4</small>Mordell–Weil and torsion</h2>
-				<p>The proof of Mordell's theorem, extended to number fields by Weil in 1928, has two halves. The <b>weak</b> Mordell–Weil theorem says ${tex`E(\mathbb{Q})/2E(\mathbb{Q})`} is finite (section 7 computes it). The <b>descent</b> half uses heights: since ${tex`\hat h(2P) = 4\hat h(P)`}, every point is a small combination of coset representatives plus twice a point of smaller height, and repeating this ends among the finitely many points of bounded height. The proof gives finiteness, but no algorithm for ${tex`r`}: the first half is only an upper bound, as section 7 explains.</p>
+				<p>The proof of Mordell's theorem, extended to number fields by Weil in his 1928 thesis (Acta Math., 1929), has two halves. The <b>weak</b> Mordell–Weil theorem says ${tex`E(\mathbb{Q})/2E(\mathbb{Q})`} is finite (section 7 computes it). The <b>descent</b> half uses heights: since ${tex`\hat h(2P) = 4\hat h(P)`}, every point is a small combination of coset representatives plus twice a point of smaller height, and repeating this ends among the finitely many points of bounded height. The proof gives finiteness, but no algorithm for ${tex`r`}: the first half is only an upper bound, as section 7 explains.</p>
 				<p>The torsion part ${tex`T`} is completely understood. Nagell (1935) and Lutz (1937) showed that on an integral model ${tex`y^2 = x^3 + Ax + B`} a torsion point has integer coordinates, with ${tex`y = 0`} or ${tex`y^2 \mid 4A^3 + 27B^2`}, so ${tex`T`} is computable. Mazur (1977) proved that only fifteen groups occur:</p>
 				${texBlock`T \cong \mathbb{Z}/N \ \ (1 \le N \le 10 \text{ or } N = 12), \qquad T \cong \mathbb{Z}/2 \times \mathbb{Z}/2N \ \ (1 \le N \le 4).`}
 				<div id="fig-torsion"></div>
@@ -114,7 +114,7 @@ app.innerHTML = `
 				<div id="fig-modp"></div>
 				<p>Reduction mod ${tex`p`} is a homomorphism ${tex`E(\mathbb{Q}) \to E(\mathbb{F}_p)`} (points with ${tex`p`} in the denominator go to ${tex`O`}). This one map does three jobs on this page: it bounds the torsion (figure 3), it proves points independent (figure 6), and, averaged over many primes, it hints at the rank (figure 8). For the counts themselves there are two theorems:</p>
 				<div id="fig-satotate"></div>
-				<p>Hasse's bound (1930s) is the Riemann hypothesis for the zeta function of ${tex`E`} over ${tex`\mathbb{F}_p`}. The Sato–Tate law describes the angles ${tex`\theta_p`} for curves without complex multiplication; it was proved for curves with non-integral ${tex`j`}-invariant by Clozel, Harris, Shepherd-Barron and Taylor (2006–2008) and for all such curves by Barnet-Lamb, Geraghty, Harris and Taylor (2011). The rank-31 curve obeys it like any other, at least as far as ${tex`10^5`}.</p>
+				<p>Hasse's bound (1930s) is the Riemann hypothesis for the zeta function of ${tex`E`} over ${tex`\mathbb{F}_p`}. The Sato–Tate law describes the angles ${tex`\theta_p`} for curves without complex multiplication; it was proved for curves with non-integral ${tex`j`}-invariant by Clozel, Harris, Shepherd-Barron and Taylor (announced 2006, published 2008–2010) and for all such curves by Barnet-Lamb, Geraghty, Harris and Taylor (2011). The rank-31 curve obeys it like any other, at least as far as ${tex`10^5`}.</p>
 			</section>
 
 			<section id="lower">
