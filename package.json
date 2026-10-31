@@ -14,6 +14,7 @@
     "test:s6": "node --test tests/s6.test.cjs",
     "test:forms": "node --test tests/forms.test.cjs",
     "test:clifford": "node --test tests/clifford.test.cjs",
+    "test:flt": "node --test tests/flt.test.cjs",
     "research:fetch": "python3 scripts/fetch-papers.py",
     "three:dev": "npm --prefix ../three.js run build && npm i ../three.js",
     "three:release": "npm i -E three@latest",

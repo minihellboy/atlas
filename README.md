@@ -24,6 +24,10 @@ Interactive three.js playground for quaternions and some of the mathematics arou
   - `/deep/s6/` – is the 6-sphere complex (the Cayley–Dickson ladder tested in exact arithmetic, the Fano plane and
     G₂ as a 14-dim derivation algebra, the sphere sieve leaving S² and S⁶, J(v) = x × v and its holomorphic and
     totally real 2-spheres, the Nijenhuis tensor at a point checked against Lie brackets); `npm run test:s6`
+  - `/deep/flt/` – Fermat's Last Theorem and its 2026 Lean proof (the n = 4 descent on Euclid's parameters, the
+    reduction to primes, the Frey curve's exact discriminant, semistability and prime-by-prime level lowering on near
+    misses, a_p from point counts against η-product coefficients for eight curves, the genus of X₀(N) for N ≤ 100 with
+    S₂(Γ₀(2)) = 0, and a dependency graph marking what the formalization proves); `npm run test:flt`
   - `/deep/unitdistance/` – the unit distance disproof (Erdős's grid, Gaussian unit circle, ℚ(ζ₈) in ℂ² = ℍ with
     q_L v q_R double rotations, the shadow of a lattice, pigeonholing ideal classes, the 6.24·10⁻³⁸ exponent)
   - `/deep/jacobian/` – the dimension-3 Jacobian counterexample (exact BigInt checks of det J ≡ −2 and the
