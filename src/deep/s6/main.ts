@@ -22,8 +22,10 @@ mountNav('deep', 's6');
 
 const ext = (href: string, label: string): string => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
 const WIKI_AI = 'https://en.wikipedia.org/wiki/List_of_mathematical_results_obtained_with_AI_assistance';
-const BRYANT = 'https://arxiv.org/abs/1405.3405';
-const ATIYAH = 'https://arxiv.org/abs/1610.09366';
+const BRYANT = 'https://arxiv.org/abs/1405.3405v2';
+const ATIYAH = 'https://arxiv.org/abs/1610.09366v2';
+const LEBRUN = 'https://www.ams.org/journals/proc/1987-101-01/S0002-9939-1987-0897084-7/';
+const HISTORY = 'https://arxiv.org/abs/1708.01068v1';
 
 const SECTIONS: Sections = [
 	['question', 'Hopf’s question'],
@@ -47,7 +49,7 @@ app.innerHTML = `
 			<p class="dek">Only two spheres can turn every tangent vector by a right angle in a consistent way: ${tex`S^2`}, using quaternions, and ${tex`S^6`}, using octonions. On ${tex`S^2`} that rotation comes from complex coordinates. Whether ${tex`S^6`} has complex coordinates at all is a question Heinz Hopf asked in the 1940s, and in August 2026 someone claimed to have answered it. This page builds the octonions and their structure on ${tex`S^6`}, and computes the tensor that measures how far that structure is from being complex.</p>
 			<dl class="facts">
 				<dt>Question</dt><dd>Does ${tex`S^6`} admit an integrable almost complex structure, that is, the structure of a complex manifold?</dd>
-				<dt>Known</dt><dd>${tex`S^6`} is almost complex (octonions); that structure is not integrable; no complex structure is compatible with the round metric (LeBrun 1987)</dd>
+				<dt>Known</dt><dd>${tex`S^6`} is almost complex (octonions); that structure is not integrable; no complex structure is compatible with the round metric (Blanchard 1953, rediscovered by LeBrun 1987)</dd>
 				<dt>Claim</dt><dd>${entry.statement.replace(/\$S\^6\$/g, tex`S^6`)} ${entry.who}. ${entry.caveat}</dd>
 				<dt>Status</dt><dd>${ladderHtml(entry)}</dd>
 			</dl>
@@ -84,7 +86,7 @@ app.innerHTML = `
 				<p>Here is the almost complex structure on ${tex`S^2`}. A point ${tex`x`} of the unit sphere in ${tex`\R^3 = \operatorname{Im}\mathbb{H}`} is a unit imaginary quaternion, so ${tex`x^2 = -1`}, and a tangent vector ${tex`v`} is an imaginary quaternion orthogonal to ${tex`x`}. Set</p>
 				${texBlock`J_x(v) = x \times v = xv.`}
 				<p>Since ${tex`x \perp v`}, the product ${tex`xv`} is imaginary and orthogonal to both, so it is again tangent at ${tex`x`}, and ${tex`J_x(J_x v) = x(xv) = x^2 v = -v`}. This is the complex structure of the Riemann sphere, and the <a href="${BASE}timeline/#s6">timeline thumbnail</a> animates it. Replace ${tex`\mathbb{H}`} by ${tex`\mathbb{O}`} and the same formula works on ${tex`S^6 \subset \R^7`}; ${tex`x(xv) = x^2 v`} still holds because the octonions are alternative. That gives ${tex`S^6`} an almost complex structure, invariant under ${tex`G_2`}.</p>
-				<p>No other sphere has one. Kirchhoff (1947) showed that an almost complex structure on ${tex`S^n`} would make ${tex`S^{n+1}`} parallelizable, which by Bott–Milnor and Kervaire (1958) leaves only ${tex`n + 1 \in \{1, 3, 7\}`}. Borel and Serre (1953) had already reached the conclusion with characteristic classes; here is a version of their argument with Bott's later integrality theorem:</p>
+				<p>No other sphere has one. Kirchhoff (1947) showed that an almost complex structure on ${tex`S^n`} would make ${tex`S^{n+1}`} parallelizable, which by Bott–Milnor and Kervaire (1958) leaves only ${tex`n + 1 \in \{1, 3, 7\}`}. Borel and Serre (announced 1951, published 1953) had already reached the conclusion with Steenrod's reduced powers; here is a version of their argument with Bott's later integrality theorem:</p>
 				<div id="fig-sieve"></div>
 			</section>
 
@@ -92,7 +94,7 @@ app.innerHTML = `
 				<h2><small>5</small>Holomorphic spheres inside S⁶</h2>
 				<p>The octonionic ${tex`J`} contains the quaternionic one. Each line of the Fano plane spans a copy of ${tex`\operatorname{Im}\mathbb{H}`} in ${tex`\operatorname{Im}\mathbb{O}`}, and on the 2-sphere it cuts out of ${tex`S^6`} the octonionic ${tex`J`} is the quaternionic one: these spheres are <b>holomorphic curves</b> in ${tex`S^6`}. A generic 3-space does not work that way.</p>
 				<div id="fig-curves"></div>
-				<p>The 3-spaces closed under the cross product are called <b>associative</b>, and ${tex`G_2`} moves them around transitively: they are the images of ${tex`\operatorname{Im}\mathbb{H}`} under octonion automorphisms. The space of them is the 8-dimensional homogeneous space ${tex`G_2/\mathrm{SO}(4)`}. Bryant (1982) showed that ${tex`S^6`} also contains holomorphic curves of every genus: every compact Riemann surface embeds in ${tex`S^6`} as a holomorphic curve, far from these round ones.</p>
+				<p>The 3-spaces closed under the cross product are called <b>associative</b>, and ${tex`G_2`} moves them around transitively: they are the images of ${tex`\operatorname{Im}\mathbb{H}`} under octonion automorphisms. The space of them is the 8-dimensional homogeneous space ${tex`G_2/\mathrm{SO}(4)`}. Bryant (1982) showed that ${tex`S^6`} also contains holomorphic curves of every genus: every compact Riemann surface admits a nonconstant holomorphic map into ${tex`S^6`}, possibly with branch points, far from these round ones.</p>
 			</section>
 
 			<section id="nijenhuis">
@@ -114,12 +116,14 @@ app.innerHTML = `
 					<tr><td>1843–45</td><td>Graves, Cayley: the octonions</td><td class="bound">classical</td></tr>
 					<tr><td>1898</td><td>Hurwitz: normed division algebras exist only in dimensions 1, 2, 4, 8</td><td class="bound">proved</td></tr>
 					<tr><td>1947–48</td><td>Kirchhoff: ${tex`S^n`} almost complex ⇒ ${tex`S^{n+1}`} parallelizable. Ehresmann, Hopf: ${tex`S^4`} is not almost complex</td><td class="bound">proved</td></tr>
+					<tr><td>1951</td><td>Eckmann–Frölicher; Ehresmann–Libermann: the octonionic ${tex`J`} on ${tex`S^6`} is not integrable</td><td class="bound">proved</td></tr>
 					<tr><td>1953</td><td>Borel–Serre: only ${tex`S^2`} and ${tex`S^6`} are almost complex</td><td class="bound">proved</td></tr>
+					<tr><td>1953</td><td>Blanchard: no complex structure on ${tex`S^6`} compatible with the round metric</td><td class="bound">proved</td></tr>
 					<tr><td>1957</td><td>Newlander–Nirenberg: ${tex`N_J = 0`} ⇔ integrable</td><td class="bound">proved</td></tr>
 					<tr><td>1958</td><td>Bott–Milnor, Kervaire: only ${tex`S^1, S^3, S^7`} are parallelizable</td><td class="bound">proved</td></tr>
-					<tr><td>1987</td><td>LeBrun: no orthogonal complex structure on round ${tex`S^6`}</td><td class="bound">proved</td></tr>
-					<tr><td>2004</td><td>Chern: an unfinished argument for non-existence, analysed by Bryant (2014)</td><td class="bound">incomplete</td></tr>
-					<tr><td>2015</td><td>Etesi: claimed existence</td><td class="bound">not accepted</td></tr>
+					<tr><td>1987</td><td>LeBrun: no orthogonal complex structure on round ${tex`S^6`}, rediscovering Blanchard's theorem by a different argument (the Gauss map to a Kähler Grassmannian)</td><td class="bound">proved</td></tr>
+					<tr><td>2003</td><td>Chern: an unfinished argument for non-existence, analysed by Bryant (2014)</td><td class="bound">incomplete</td></tr>
+					<tr><td>2005–15</td><td>Etesi: claimed existence, in a series of papers</td><td class="bound">not accepted</td></tr>
 					<tr><td>2016</td><td>Atiyah: ${ext(ATIYAH, 'claimed non-existence')}</td><td class="bound">not accepted</td></tr>
 					<tr class="now"><td>2026</td><td>${entry.who}: claimed existence</td><td class="bound">announced, unverified</td></tr>
 				</table>
@@ -155,10 +159,11 @@ app.innerHTML = `
 					<li>The 2026 claim: ${ext(WIKI_AI, 'list of mathematical results obtained with AI assistance')}, as recorded in this site's timeline.</li>
 					<li>A. Newlander, L. Nirenberg, Complex analytic coordinates in almost complex manifolds, Ann. of Math. 65 (1957).</li>
 					<li>A. Borel, J.-P. Serre, Groupes de Lie et puissances réduites de Steenrod, Amer. J. Math. 75 (1953). A. Kirchhoff, C. R. Acad. Sci. Paris 225 (1947).</li>
-					<li>C. LeBrun, Orthogonal complex structures on ${tex`S^6`}, Proc. AMS 101 (1987).</li>
-					<li>R. L. Bryant, Submanifolds and special structures on the octonians, J. Differential Geom. 17 (1982). R. L. Bryant, ${ext(BRYANT, 'S.-S. Chern’s study of almost-complex structures on the six-sphere')} (2014).</li>
+					<li>C. LeBrun, ${ext(LEBRUN, `Orthogonal complex structures on ${tex`S^6`}`)}, Proc. AMS 101 (1987), free at the AMS and pinned by checksum. A. Blanchard, Recherche de structures analytiques complexes sur certaines variétés, C. R. Acad. Sci. Paris 236 (1953).</li>
+					<li>R. L. Bryant, Submanifolds and special structures on the octonians, J. Differential Geom. 17 (1982). R. L. Bryant, ${ext(BRYANT, 'S.-S. Chern’s study of almost-complex structures on the six-sphere')} (2014; pinned at arXiv:1405.3405v2, 2021).</li>
+					<li>I. Agricola, G. Bazzoni, O. Goertsches, P. Konstantis, S. Rollenske, ${ext(HISTORY, 'On the history of the Hopf problem')}, Differential Geom. Appl. 57 (2018), pinned at arXiv:1708.01068v1: the source for the dates in section 7, including Hopf's 1948 paper, Kirchhoff, the 1951 non-integrability proofs and Blanchard's priority over LeBrun.</li>
 					<li>J. C. Baez, The octonions, Bull. AMS 39 (2002). J. H. Conway, D. A. Smith, <i>On Quaternions and Octonions</i> (2003).</li>
-					<li>M. Atiyah, ${ext(ATIYAH, 'The non-existent complex 6-sphere')}, arXiv:1610.09366. G. Etesi, Complex structure on the six dimensional sphere from a spontaneous symmetry breaking, J. Math. Phys. 56 (2015).</li>
+					<li>M. Atiyah, ${ext(ATIYAH, 'The non-existent complex 6-sphere')}, arXiv:1610.09366v2. G. Etesi, Complex structure on the six dimensional sphere from a spontaneous symmetry breaking, J. Math. Phys. 56 (2015).</li>
 					<li>R. Bott, J. Milnor, On the parallelizability of the spheres, Bull. AMS 64 (1958). M. Kervaire, Non-parallelizability of the n-sphere for n > 7, PNAS 44 (1958).</li>
 				</ol>
 				<p style="color:var(--dim);font-size:13px">Checks run in the page and in <code>npm run test:s6</code>: the Cayley–Dickson laws on random integer vectors; the Fano table is antisymmetric, alternative and normed; derivations of ${tex`\mathbb{H}`} and ${tex`\mathbb{O}`} have dimensions 3 and 14 (Bareiss rank); ${tex`J^2 = -1`} on both spheres; the closed formula for ${tex`N_J`} agrees with the bracket definition by finite differences, vanishes on ${tex`S^2`}, and has ${tex`|N(e, f)| = 4`} at every sampled point of ${tex`S^6`}.</p>

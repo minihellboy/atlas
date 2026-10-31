@@ -34,7 +34,7 @@ app.innerHTML = `
 			<a href="${BASE}deep/localsmoothing/#question"><b>Account for every scale</b><span>Focusing → logarithms → regularity → Fourier analysis</span></a>
 			<a href="${BASE}deep/eth/#web"><b>Track the size of a reduction</b><span>Counting → encodings → which speedups transfer</span></a>
 		</div>
-		<p class="study-scope">Eight primary PDFs fetched at pinned versions. Selected statements and proof mechanisms cross-checked; this is an exposition, with no independent full proof audit or Lean rebuild. Each deep dive links its original sources.</p>
+		<p class="study-scope">Fifteen primary PDFs fetched at pinned versions. Selected statements and proof mechanisms cross-checked; this is an exposition, with no independent full proof audit or Lean rebuild. Each deep dive links its original sources.</p>
 	</section>
 	<main class="deep-list"></main>
 	<section class="foundations-head" hidden>

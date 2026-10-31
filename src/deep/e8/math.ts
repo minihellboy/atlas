@@ -581,40 +581,60 @@ export interface Sporadic {
 export const SPORADICS: Sporadic[] = [
 	{ name: 'M11', family: 'Mathieu', factors: [[2, 4], [3, 2], [5, 1], [11, 1]], order: '7920', found: 'Mathieu 1861', lives: 'stabiliser of a point in M12' },
 	{ name: 'M12', family: 'Mathieu', factors: [[2, 6], [3, 3], [5, 1], [11, 1]], order: '95040', found: 'Mathieu 1861', lives: 'sharply 5-transitive on 12 points; 2·M12 is the automorphism group of the ternary Golay code' },
-	{ name: 'M22', family: 'Mathieu', factors: [[2, 7], [3, 2], [5, 1], [7, 1], [11, 1]], order: '443520', found: 'Mathieu 1873', lives: 'fixes two of the 24 points in M24' },
-	{ name: 'M23', family: 'Mathieu', factors: [[2, 7], [3, 2], [5, 1], [7, 1], [11, 1], [23, 1]], order: '10200960', found: 'Mathieu 1873', lives: 'fixes one of the 24 points in M24' },
-	{ name: 'M24', family: 'Mathieu', factors: [[2, 10], [3, 3], [5, 1], [7, 1], [11, 1], [23, 1]], order: '244823040', found: 'Mathieu 1873', lives: 'automorphisms of the binary Golay code and of S(5, 8, 24)' },
+	{ name: 'M22', family: 'Mathieu', factors: [[2, 7], [3, 2], [5, 1], [7, 1], [11, 1]], order: '443520', found: 'Mathieu 1861–73', lives: 'fixes two of the 24 points in M24' },
+	{ name: 'M23', family: 'Mathieu', factors: [[2, 7], [3, 2], [5, 1], [7, 1], [11, 1], [23, 1]], order: '10200960', found: 'Mathieu 1861–73', lives: 'fixes one of the 24 points in M24' },
+	{ name: 'M24', family: 'Mathieu', factors: [[2, 10], [3, 3], [5, 1], [7, 1], [11, 1], [23, 1]], order: '244823040', found: 'Mathieu 1861–73', lives: 'automorphisms of the binary Golay code and of S(5, 8, 24)' },
 	{ name: 'Co1', family: 'Leech', factors: [[2, 21], [3, 9], [5, 4], [7, 2], [11, 1], [13, 1], [23, 1]], order: '4157776806543360000', found: 'Conway 1968', lives: 'automorphisms of the Leech lattice modulo ±1' },
 	{ name: 'Co2', family: 'Leech', factors: [[2, 18], [3, 6], [5, 3], [7, 1], [11, 1], [23, 1]], order: '42305421312000', found: 'Conway 1968', lives: 'fixes a Leech vector of norm 4 (type 2)' },
 	{ name: 'Co3', family: 'Leech', factors: [[2, 10], [3, 7], [5, 3], [7, 1], [11, 1], [23, 1]], order: '495766656000', found: 'Conway 1968', lives: 'fixes a Leech vector of norm 6 (type 3)' },
 	{ name: 'HS', family: 'Leech', factors: [[2, 9], [3, 2], [5, 3], [7, 1], [11, 1]], order: '44352000', found: 'Higman–Sims 1968', lives: 'fixes a 2-3-3 triangle in the Leech lattice' },
 	{ name: 'McL', family: 'Leech', factors: [[2, 7], [3, 6], [5, 3], [7, 1], [11, 1]], order: '898128000', found: 'McLaughlin 1969', lives: 'fixes a 2-2-3 triangle in the Leech lattice' },
 	{ name: 'Suz', family: 'Leech', factors: [[2, 13], [3, 7], [5, 2], [7, 1], [11, 1], [13, 1]], order: '448345497600', found: 'Suzuki 1969', lives: '6·Suz acts on the Leech lattice viewed over the Eisenstein integers' },
-	{ name: 'J2', family: 'Leech', factors: [[2, 7], [3, 3], [5, 2], [7, 1]], order: '604800', found: 'Hall–Janko 1968', lives: 'a rank-3 graph on 100 vertices; J2 ⊂ G₂(4) ⊂ Suz ⊂ Co1 (the Suzuki chain)' },
+	{ name: 'J2', family: 'Leech', factors: [[2, 7], [3, 3], [5, 2], [7, 1]], order: '604800', found: 'Hall–Janko 1968', lives: 'a rank-3 graph on 100 vertices; J2 ⊂ G₂(4) ⊂ Suz (the Suzuki chain), and (A₅ × J2):2 is a maximal subgroup of Co1' },
 	{ name: 'M', family: 'Monster', factors: [[2, 46], [3, 20], [5, 9], [7, 6], [11, 2], [13, 3], [17, 1], [19, 1], [23, 1], [29, 1], [31, 1], [41, 1], [47, 1], [59, 1], [71, 1]], order: '808017424794512875886459904961710757005754368000000000', found: 'Fischer, Griess 1973; constructed by Griess 1982', lives: 'automorphisms of the 196884-dim Griess algebra and of the moonshine module' },
 	{ name: 'B', family: 'Monster', factors: [[2, 41], [3, 13], [5, 6], [7, 2], [11, 1], [13, 1], [17, 1], [19, 1], [23, 1], [31, 1], [47, 1]], order: '4154781481226426191177580544000000', found: 'Fischer 1973; Leon–Sims 1977', lives: 'centraliser of an involution in M is 2·B' },
-	{ name: 'Fi24′', family: 'Monster', factors: [[2, 21], [3, 16], [5, 2], [7, 3], [11, 1], [13, 1], [17, 1], [23, 1], [29, 1]], order: '1255205709190661721292800', found: 'Fischer 1971', lives: 'centraliser of an element of order 3 in M involves 3·Fi24′' },
+	{ name: 'Fi24′', family: 'Monster', factors: [[2, 21], [3, 16], [5, 2], [7, 3], [11, 1], [13, 1], [17, 1], [23, 1], [29, 1]], order: '1255205709190661721292800', found: 'Fischer 1971', lives: 'centraliser of an element of order 3 (class 3A) in M is 3·Fi24′' },
 	{ name: 'Fi23', family: 'Monster', factors: [[2, 18], [3, 13], [5, 2], [7, 1], [11, 1], [13, 1], [17, 1], [23, 1]], order: '4089470473293004800', found: 'Fischer 1971', lives: '3-transposition group, inside B' },
-	{ name: 'Fi22', family: 'Monster', factors: [[2, 17], [3, 9], [5, 2], [7, 1], [11, 1], [13, 1]], order: '64561751654400', found: 'Fischer 1971', lives: '3-transposition group, inside 2·²E₆(2) ⊂ B' },
+	{ name: 'Fi22', family: 'Monster', factors: [[2, 17], [3, 9], [5, 2], [7, 1], [11, 1], [13, 1]], order: '64561751654400', found: 'Fischer 1971', lives: '3-transposition group, inside ²E₆(2); S₃ × Fi22:2 is a maximal subgroup of B' },
 	{ name: 'Th', family: 'Monster', factors: [[2, 15], [3, 10], [5, 3], [7, 2], [13, 1], [19, 1], [31, 1]], order: '90745943887872000', found: 'Thompson 1976; Smith', lives: 'centraliser of an element of order 3 in M is 3 × Th' },
 	{ name: 'HN', family: 'Monster', factors: [[2, 14], [3, 6], [5, 6], [7, 1], [11, 1], [19, 1]], order: '273030912000000', found: 'Harada–Norton 1976', lives: 'centraliser of an element of order 5 in M is 5 × HN' },
 	{ name: 'He', family: 'Monster', factors: [[2, 10], [3, 3], [5, 2], [7, 3], [17, 1]], order: '4030387200', found: 'Held 1969', lives: 'centraliser of an element of order 7 in M is 7 × He' },
 	{ name: 'J1', family: 'Pariah', factors: [[2, 3], [3, 1], [5, 1], [7, 1], [11, 1], [19, 1]], order: '175560', found: 'Janko 1965', lives: 'inside G₂(11); the first new sporadic group since Mathieu' },
 	{ name: 'J3', family: 'Pariah', factors: [[2, 7], [3, 5], [5, 1], [17, 1], [19, 1]], order: '50232960', found: 'Janko 1968; Higman–McKay 1969', lives: 'its triple cover has a 9-dim representation over GF(4)' },
 	{ name: 'J4', family: 'Pariah', factors: [[2, 21], [3, 3], [5, 1], [7, 1], [11, 3], [23, 1], [29, 1], [31, 1], [37, 1], [43, 1]], order: '86775571046077562880', found: 'Janko 1976', lives: 'a 112-dim representation over GF(2)' },
-	{ name: 'O′N', family: 'Pariah', factors: [[2, 9], [3, 4], [5, 1], [7, 3], [11, 1], [19, 1], [31, 1]], order: '460815505920', found: 'O’Nan 1976', lives: 'predicted from an involution centraliser 4·L₃(4):2; constructed by Sims' },
+	{ name: 'O′N', family: 'Pariah', factors: [[2, 9], [3, 4], [5, 1], [7, 3], [11, 1], [19, 1], [31, 1]], order: '460815505920', found: 'O’Nan 1976', lives: 'predicted from its involution centraliser 4·L₃(4):2' },
 	{ name: 'Ru', family: 'Pariah', factors: [[2, 14], [3, 3], [5, 3], [7, 1], [13, 1], [29, 1]], order: '145926144000', found: 'Rudvalis 1972; Conway–Wales 1973', lives: '2·Ru acts on a 28-dim lattice over the Gaussian integers' },
-	{ name: 'Ly', family: 'Pariah', factors: [[2, 8], [3, 7], [5, 6], [7, 1], [11, 1], [31, 1], [37, 1], [67, 1]], order: '51765179004000000', found: 'Lyons 1972; Sims 1973', lives: 'a 111-dim representation over GF(5); constructed by Sims by computer' },
+	{ name: 'Ly', family: 'Pariah', factors: [[2, 8], [3, 7], [5, 6], [7, 1], [11, 1], [31, 1], [37, 1], [67, 1]], order: '51765179004000000', found: 'Lyons 1972; Sims 1973', lives: 'existence proved by Sims by computer; smallest faithful representation 111-dim over GF(5)' },
 ];
 
 export const orderFromFactors = (f: [number, number][]): bigint => f.reduce((s, [p, e]) => s * BigInt(p) ** BigInt(e), 1n);
 
-// Dimensions of the smallest irreducible representations of the Monster (ATLAS)
-export const MONSTER_DIMS = [1n, 196883n, 21296876n, 842609326n];
+// Dimensions of the smallest irreducible representations of the Monster,
+// χ₁ … χ₆ (ATLAS; OEIS A001379)
+export const MONSTER_DIMS = [1n, 196883n, 21296876n, 842609326n, 18538750076n, 19360062527n];
 
-// McKay–Thompson: the first coefficients of j − 744 as sums of Monster dimensions
+// The graded pieces V_n of the moonshine module, n = 1 … 4, as sums of Monster
+// irreducibles: parts are [multiplicity, index into MONSTER_DIMS]. These are
+// the actual module decompositions (Conway–Norton 1979; McKay–Strauss 1990,
+// tabulated in OEIS A055791), not just some way of writing the number: from
+// q⁴ on, the dimensions satisfy relations such as χ₁ − χ₃ + χ₄ + χ₅ − χ₆ = 0,
+// so the coefficient alone does not determine the decomposition.
 export const MOONSHINE: { n: number; parts: [number, number][] }[] = [
 	{ n: 1, parts: [[1, 0], [1, 1]] },
 	{ n: 2, parts: [[1, 0], [1, 1], [1, 2]] },
 	{ n: 3, parts: [[2, 0], [2, 1], [1, 2], [1, 3]] },
+	{ n: 4, parts: [[2, 0], [3, 1], [2, 2], [1, 3], [1, 5]] },
 ];
+
+// Greedy split of a coefficient into the dimensions above, largest first: what
+// the number alone suggests. It agrees with the module up to q³ and fails at q⁴.
+export function greedyParts(c: bigint, dims: bigint[] = MONSTER_DIMS.slice(0, 5)): [number, number][] {
+	const out: [number, number][] = [];
+	let r = c;
+	for (let k = dims.length - 1; k >= 0; k--) {
+		const m = r / dims[k];
+		if (m > 0n) out.unshift([Number(m), k]);
+		r -= m * dims[k];
+	}
+	return out;
+}
