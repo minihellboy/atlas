@@ -66,6 +66,18 @@ export const demos: DemoMeta[] = [
 		load: scene('belt'),
 	},
 	{
+		name: 'clifford',
+		label: 'Clifford',
+		title: 'Rotors and Clifford algebras',
+		topic: 'Algebra',
+		blurb: 'Planes as bivectors, rotations as R v R̃ with R = exp(−Bθ/2): the even half of Cl(3) is ℍ, and the algebras repeat mod 8.',
+		status: 'classical',
+		context: 'Clifford 1878, Bott 1959',
+		info: 'Rotors &mdash; a plane is a bivector B with B² = −1; R = e<sup>−Bθ/2</sup> rotates by v ↦ R v R̃, and 360° gives R = −1',
+		section: 'lab',
+		load: scene('clifford'),
+	},
+	{
 		name: 'symplectic',
 		label: 'Standard map',
 		title: 'Chirikov standard map',

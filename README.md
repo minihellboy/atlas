@@ -77,6 +77,9 @@ Demos (registry in `src/demos.ts`):
 - `#kakeya` – Kakeya needle turning in a disk, deltoid and Perron tree; unit tubes in R³
 - `#vortex` – vortex filament dynamics (regularized Biot–Savart): rings, leapfrogging, a trefoil
 - `#condorcet` – Condorcet cycles, the octahedron of pairwise statements and a Möbius band
+- `#clifford` – rotors in Cl(3,0): a plane as an oriented bivector disc, R = e^(−Bθ/2) and v ↦ R v R̃ checked against
+  q v q̄ with i = e₃e₂, j = e₁e₃, k = e₂e₁, R = −1 at 360°, composing two rotors into one plane, and a computed table
+  of Cl(0,n), Cl(n,0) whose centre and I² follow (p − q) mod 8; `npm run test:clifford`
 - `#symplectic` – the Chirikov standard map on the torus with Lyapunov colouring
 
 Timeline demos (section `timeline`):
