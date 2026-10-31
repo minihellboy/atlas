@@ -8,9 +8,15 @@ export interface DeepMeta {
 	question: string; // the one question the page answers
 	blurb: string;
 	date: string; // of the main entry, for ordering
-	entries: string[]; // timeline entry ids; the first is the main one
+	entries: string[]; // timeline entry ids; the first is the main one (empty for foundations)
 	thumb: string;
 	thread?: string; // several entries telling one story share a thread name
+	// Foundations pages explain classical background rather than a 2026
+	// result: they have no timeline entry, no status ladder, an area of their
+	// own and may name lab demos directly
+	kind?: 'foundations';
+	area?: string;
+	demos?: string[];
 }
 
 export const deeps: DeepMeta[] = [

@@ -1,4 +1,4 @@
-import { deepEntry, deeps, demoThumb, results, thumbs } from '../content';
+import { deepEntry, deeps, demoThumb, results, thumbs, type DeepMeta } from '../content';
 import { findDemo, sectionDemos, statusLabel, type DemoMeta } from '../demos';
 import { mountNav } from '../nav';
 import { ladderHtml } from '../deep/page';
@@ -66,7 +66,9 @@ const animate = (card: Element, host: HTMLElement, name: string): void => {
 // --- Deep dives ------------------------------------------------------------------
 
 const band = app.querySelector<HTMLElement>('.deep-band')!;
-for (const deep of [...deeps].sort((a, b) => b.date.localeCompare(a.date))) {
+// Dated deep dives newest first, then the foundations pages
+const byDate = (a: DeepMeta, b: DeepMeta): number => Number(!!a.kind) - Number(!!b.kind) || b.date.localeCompare(a.date);
+for (const deep of [...deeps].sort(byDate)) {
 	const card = document.createElement('a');
 	card.className = 'card deep';
 	card.href = `${BASE}deep/${deep.name}/`;

@@ -117,6 +117,7 @@ a {
 .rung.on.r1 { background: #2b5a49; color: #c8f2e0; }
 .rung.on.r2 { background: #27476d; color: #cfe4fb; }
 .rung.on.r3 { background: #6a5626; color: #fbe9b8; }
+.rung.on.foundations { background: #4a3260; color: #ecd9fb; }
 
 .hero-thumb {
   aspect-ratio: 16 / 9;

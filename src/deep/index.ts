@@ -36,13 +36,20 @@ app.innerHTML = `
 		</div>
 		<p class="study-scope">Eight primary PDFs fetched at pinned versions. Selected statements and proof mechanisms cross-checked; this is an exposition, with no independent full proof audit or Lean rebuild. Each deep dive links its original sources.</p>
 	</section>
-	<main class="deep-list"></main>`;
+	<main class="deep-list"></main>
+	<section class="foundations-head" hidden>
+		<h2>Foundations</h2>
+		<p>Classical mathematics that several of the 2026 results stand on, written the same way: figures that compute it.</p>
+	</section>
+	<main class="deep-list foundations-list"></main>`;
 
 const list = app.querySelector<HTMLElement>('.deep-list')!;
+const foundations = app.querySelector<HTMLElement>('.foundations-list')!;
 const running: Running[] = [];
 
 for (const deep of [...deeps].sort((a, b) => b.date.localeCompare(a.date))) {
 	const entry = deepEntry(deep);
+	const eyebrow = entry ? `${kindLabel[entry.kind]} · ${entry.area} · ${longDate(deep.date)}` : `Foundations · ${deep.area ?? 'Background'}`;
 	const cards = deep.entries.map((id) => findEntry(id)!).sort((a, b) => a.date.localeCompare(b.date));
 	const demos = deepDemos(deep);
 	const row = document.createElement('article');
@@ -50,7 +57,7 @@ for (const deep of [...deeps].sort((a, b) => b.date.localeCompare(a.date))) {
 	row.innerHTML = `
 		<a class="thumb" href="${BASE}deep/${deep.name}/" aria-label="${deep.title}"></a>
 		<div class="text">
-			<p class="eyebrow">${kindLabel[entry.kind]} · ${entry.area} · ${longDate(deep.date)}</p>
+			<p class="eyebrow">${eyebrow}</p>
 			<h2><a href="${BASE}deep/${deep.name}/">${deep.title}</a></h2>
 			<p class="question">${deep.question}</p>
 			<p class="blurb">${deep.blurb}</p>
@@ -61,7 +68,11 @@ for (const deep of [...deeps].sort((a, b) => b.date.localeCompare(a.date))) {
 				${demos.map((d) => `<a href="${BASE}lab/#${d.name}">Lab: ${d.title}</a>`).join('')}
 			</div>
 		</div>`;
-	list.appendChild(row);
+	if (entry) list.appendChild(row);
+	else {
+		foundations.appendChild(row);
+		app.querySelector<HTMLElement>('.foundations-head')!.hidden = false;
+	}
 	try {
 		running.push({ card: row, update: thumbs[deep.thumb](row.querySelector<HTMLElement>('.thumb')!) });
 	} catch (error) {

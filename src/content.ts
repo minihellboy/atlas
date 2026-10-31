@@ -36,11 +36,13 @@ export const entryDemos = (e: Entry): DemoMeta[] => (e.demos ?? []).map((name) =
 
 export const demoEntries = (demoName: string): Entry[] => entries.filter((e) => e.demos?.includes(demoName));
 
-// The main entry of a deep dive carries its status ladder
-export const deepEntry = (deep: DeepMeta): Entry => findEntry(deep.entries[0])!;
+// The main entry of a deep dive carries its status ladder; foundations pages have none
+export const deepEntry = (deep: DeepMeta): Entry | undefined => (deep.entries.length ? findEntry(deep.entries[0]) : undefined);
 
-// Demos linked to a deep dive through its entries, without repeats
-export const deepDemos = (deep: DeepMeta): DemoMeta[] => [...new Set(deep.entries.flatMap((id) => entryDemos(findEntry(id)!)))];
+// Demos linked to a deep dive through its entries or named directly, without repeats
+export const deepDemos = (deep: DeepMeta): DemoMeta[] => [
+	...new Set([...deep.entries.flatMap((id) => entryDemos(findEntry(id)!)), ...(deep.demos ?? []).map((name) => findDemo(name)!).filter(Boolean)]),
+];
 
 // Entries that are results (asides comment on a thread and are not counted)
 export const results = entries.filter((e) => !e.aside);

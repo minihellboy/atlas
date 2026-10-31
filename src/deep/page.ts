@@ -17,8 +17,10 @@ const RUNGS: [keyof Entry['ladder'], string][] = [
 	['published', 'published'],
 ];
 
-export const ladderHtml = (entry: Entry): string =>
-	`<div class="ladder">${RUNGS.map(([k, label], i) => `<span class="rung r${i} ${entry.ladder[k] ? 'on' : ''}">${label}</span>`).join('')}</div>`;
+export const ladderHtml = (entry: Entry | undefined): string =>
+	!entry
+		? '<div class="ladder"><span class="rung foundations on">foundations</span></div>'
+		: `<div class="ladder">${RUNGS.map(([k, label], i) => `<span class="rung r${i} ${entry.ladder[k] ? 'on' : ''}">${label}</span>`).join('')}</div>`;
 
 export const tocHtml = (sections: Sections): string =>
 	`<nav class="toc"><p>Contents</p><ol>${sections.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>`;
@@ -45,6 +47,7 @@ export function footHtml(name: string): string {
 	return `
 	<footer class="deep-foot">
 		<div class="related">
+			${deep.kind === 'foundations' ? col('Foundations', [`<span>${deep.area ?? 'Background'}: classical mathematics behind the 2026 results</span>`]) : ''}
 			${col(deep.thread ? `Timeline · ${deep.thread}` : 'Timeline', cards.map((e) => `<a href="${BASE}timeline/#${e.id}">${e.title}</a>`))}
 			${col('In the lab', demos.map((d) => `<a href="${BASE}lab/#${d.name}">${d.title}</a>`))}
 			${col('Other deep dives', others.map((d) => `<a href="${BASE}deep/${d.name}/">${d.title}</a>`))}
