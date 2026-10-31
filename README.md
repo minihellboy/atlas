@@ -59,6 +59,10 @@ Interactive three.js playground for quaternions and some of the mathematics arou
     Clifford translations, (q_L, q_R) factored from a Haar-random 4×4 matrix, Λ² = Λ²₊ ⊕ Λ²₋ by the Hodge star and
     the quaternionic instanton, the D₄ triality map as a pair of Hurwitz units, g(xy) = g₁(x)g₂(y) solved by
     Moufang's identity, the triple algebra of dimension 28 and g₂ of dimension 14 by exact rank); `npm run test:spin`
+  - `/deep/primegaps/` – large gaps between primes, Erdős problem 4 (record gaps from a segmented sieve in a worker
+    checked against OEIS, factorial and primorial runs, covering [1, y] by residue classes with a BigInt CRT
+    certificate, j(P_k) by exact search against A048670, Ψ, Dickman's ρ and Rankin's trick, the large-prime stage,
+    the 2026 tilted residue law against Monte Carlo, the bounds in iterated logarithms); `npm run test:primegaps`
 
   Each is `deep/<name>/index.html` (picked up by `vite.config.ts` automatically) plus
   `src/deep/<name>/`; shared styles, figure helpers (`figure.ts`) and page scaffolding (`page.ts`) are in
