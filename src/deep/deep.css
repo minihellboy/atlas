@@ -583,3 +583,20 @@ footer.deep-foot .back {
     min-width: var(--fig-min, 720px);
   }
 }
+
+/* History tables on phones: tighter cells, and status words may wrap */
+@media (max-width: 760px) {
+  .history td,
+  .history th {
+    padding: 6px 6px;
+  }
+
+  .history td.bound {
+    white-space: normal;
+  }
+
+  .history td:first-child {
+    width: auto;
+    font-size: 12px;
+  }
+}
