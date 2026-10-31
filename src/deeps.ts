@@ -153,7 +153,7 @@ export const deeps: DeepMeta[] = [
 		thumb: 'spin',
 		kind: 'foundations',
 		area: 'Geometry',
-		demos: ['slerp', 'belt', 'clifford', 'hopf'],
+		demos: ['slerp', 'belt', 'clifford', 'hopf', 'hopf8'],
 	},
 	{
 		name: 'flt',

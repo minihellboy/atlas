@@ -41,7 +41,10 @@ export function sporadicFigure(host: HTMLElement): void {
 	}
 	const arrow = (x1: number, y1: number, x2: number, y2: number, label: string): void => {
 		el('path', { d: `M${x1},${y1} L${x2},${y2}`, stroke: ink.muted, 'stroke-width': 1.2, fill: 'none', 'marker-end': 'url(#e8arrow)' }, svg);
-		text(svg, (x1 + x2) / 2, Math.min(y1, y2) + (y1 === y2 ? 18 : (Math.abs(y1 - y2) / 2) - 8), label, { 'font-size': 11, 'text-anchor': 'middle', fill: ink.muted });
+		// Labels run along the arrow, 6 px above it, so they never cross the line or a box
+		const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+		const deg = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+		text(svg, mx, my - 6, label, { 'font-size': 11, 'text-anchor': 'middle', fill: ink.muted, transform: `rotate(${deg.toFixed(1)} ${mx} ${my})` });
 	};
 	const defs = el('defs', {}, svg);
 	const mk = el('marker', { id: 'e8arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs);
