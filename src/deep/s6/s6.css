@@ -47,3 +47,137 @@
 .s6-sieve td.dim {
   color: var(--dim);
 }
+
+/* Complex forms: the (p, q) diamond beside its formulas, and the (0,2) check */
+
+.s6-cf {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.s6-cf-out {
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.s6-cf-out p {
+  margin: 0 0 10px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.s6-cf-out p.dim,
+.s6-cf-note {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.s6-cf-head {
+  color: var(--muted);
+  font: 13px var(--mono);
+}
+
+.s6-cf-dot {
+  margin-right: 6px;
+  font-size: 11px;
+}
+
+.s6-cf-sub {
+  margin-top: 16px !important;
+  color: var(--muted);
+}
+
+.s6-cf-ids {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s6-cf-ids li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 3px 8px;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.s6-cf-ids .s6-cf-shift {
+  min-width: 52px;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+
+.s6-cf-ids li.on {
+  background: #2b1715;
+}
+
+.s6-zt-head,
+.s6-zt-sub {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.s6-zt-table table {
+  border-collapse: collapse;
+  font: 12.5px/1.5 var(--mono);
+  color: var(--text);
+}
+
+.s6-zt-table th,
+.s6-zt-table td {
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: pre;
+}
+
+.s6-zt-table thead th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.s6-zt-empty {
+  max-width: 720px;
+  color: var(--text);
+}
+
+.s6-zt-bars {
+  margin-top: 16px;
+}
+
+.s6-zt-bar {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) 90px;
+  gap: 10px;
+  align-items: center;
+  margin: 5px 0;
+  font: 12.5px var(--mono);
+  color: var(--text);
+}
+
+.s6-zt-bar i {
+  display: block;
+  height: 12px;
+  border-radius: 2px;
+}
+
+@media (max-width: 760px) {
+  .s6-cf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .s6-zt-bar {
+    grid-template-columns: 96px minmax(0, 1fr) 70px;
+  }
+
+  .s6-zt-table th,
+  .s6-zt-table td {
+    padding: 4px 5px;
+    font-size: 11px;
+  }
+}
