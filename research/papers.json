@@ -73,6 +73,69 @@
       "source": "https://arxiv.org/abs/2609.07996v1",
       "pdf": "https://arxiv.org/pdf/2609.07996v1",
       "sha256": "c0e3b7805d43243740f2643f791eaa1dbe9ae22dd61777b0e4c3d8bb1e8ab6ae"
+    },
+    {
+      "id": "e8-viazovska",
+      "title": "The sphere packing problem in dimension 8",
+      "study": "E8",
+      "version": "1603.04246v2",
+      "source": "https://arxiv.org/abs/1603.04246v2",
+      "pdf": "https://arxiv.org/pdf/1603.04246v2",
+      "sha256": "f9f3a16da44702bb812d8db28ef5cb53bd4904fc6815a9be9ea80b653e341ac7"
+    },
+    {
+      "id": "e8-ckmrv",
+      "title": "The sphere packing problem in dimension 24",
+      "study": "E8",
+      "version": "1603.06518v4",
+      "source": "https://arxiv.org/abs/1603.06518v4",
+      "pdf": "https://arxiv.org/pdf/1603.06518v4",
+      "sha256": "d89ce08365eb2d4720ad332d36c6fb890b742b6e12e519ccf5b5e9cd0b3b283a"
+    },
+    {
+      "id": "e8-cohn-elkies",
+      "title": "New upper bounds on sphere packings I",
+      "study": "E8",
+      "version": "math/0110009v3",
+      "source": "https://arxiv.org/abs/math/0110009v3",
+      "pdf": "https://arxiv.org/pdf/math/0110009v3",
+      "sha256": "bb0c97f2de33b0dd50a29fa379001d358e59c6ef303ff28aad3c2c5c703b79ce"
+    },
+    {
+      "id": "s6-lebrun",
+      "title": "Orthogonal complex structures on S^6",
+      "study": "S6",
+      "version": "Proc. Amer. Math. Soc. 101 (1987), 136–138",
+      "source": "https://doi.org/10.1090/S0002-9939-1987-0897084-7",
+      "pdf": "https://www.ams.org/journals/proc/1987-101-01/S0002-9939-1987-0897084-7/S0002-9939-1987-0897084-7.pdf",
+      "sha256": "2ab2bacd3ff343977899136875ca5e2c9757434396abc39f0856d235bc39d304"
+    },
+    {
+      "id": "s6-bryant",
+      "title": "S.-S. Chern's study of almost-complex structures on the six-sphere",
+      "study": "S6",
+      "version": "1405.3405v2",
+      "source": "https://arxiv.org/abs/1405.3405v2",
+      "pdf": "https://arxiv.org/pdf/1405.3405v2",
+      "sha256": "1a089d46c999ad79dc880e2c443344b6262a067d146ed0b38a87b29df9248cc1"
+    },
+    {
+      "id": "s6-atiyah",
+      "title": "The Non-Existent Complex 6-Sphere",
+      "study": "S6",
+      "version": "1610.09366v2",
+      "source": "https://arxiv.org/abs/1610.09366v2",
+      "pdf": "https://arxiv.org/pdf/1610.09366v2",
+      "sha256": "de3f95db8648a44c550bc658763a514a7a0eafbe9e4e932f0c0e8d480fdf4b3d"
+    },
+    {
+      "id": "s6-history",
+      "title": "On the history of the Hopf problem",
+      "study": "S6",
+      "version": "1708.01068v1",
+      "source": "https://arxiv.org/abs/1708.01068v1",
+      "pdf": "https://arxiv.org/pdf/1708.01068v1",
+      "sha256": "359e755520be6077a988a5b7d87e2913fed1eec058be9a01da488adb7d610485"
     }
   ]
 }

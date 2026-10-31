@@ -79,3 +79,11 @@
 .study-table:has(.e8-theta) table {
   min-width: 0;
 }
+
+.e8-moon .e8-greedy td {
+  max-width: 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: left;
+  white-space: normal;
+}

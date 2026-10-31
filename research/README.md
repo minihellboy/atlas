@@ -1,7 +1,8 @@
 # Research snapshot — 29 October 2026
 
-`papers.json` records eight primary papers, their versions, and SHA-256 hashes.
-GitHub manuscripts are pinned to repository commits; arXiv papers to versioned URLs.
+`papers.json` records fifteen primary papers, their versions, and SHA-256 hashes.
+GitHub manuscripts are pinned to repository commits; arXiv papers to versioned URLs;
+LeBrun's 1987 paper to the AMS's free PDF, checked by hash like the rest.
 Run `npm run research:fetch` to download them into `research/papers/` (ignored by git),
 or `npm run research:fetch -- threesum kls-bkl` for a subset. The script rejects
 changed files and non-PDF responses. Use `pdftotext -layout` locally to search a paper.
@@ -25,7 +26,9 @@ also involves derivatives. These are exposition corrections, not newly discovere
 gaps in the papers.
 
 Unit-distance and Köthe papers are fetched for the existing studies; this snapshot
-does not claim to audit their full constructions. The Navier–Stokes, Jacobian and
+does not claim to audit their full constructions.
+The E8 and S6 papers (`e8-*`, `s6-*`) back the history and statement checks on those
+pages; `s6-history` (Agricola et al.) is the source for the S6 timeline's dates. The Navier–Stokes, Jacobian and
 Yang–Mills pages are outside the four expanded studies in this review series.
 
 Design discipline: use an exactly checkable finite mechanism, derive the quantity

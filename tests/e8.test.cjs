@@ -95,11 +95,29 @@ test('theta series: θ_E8 = E4 and the Leech series has no roots', () => {
 });
 
 test('moonshine: j coefficients are sums of Monster dimensions', () => {
-  const j = m.jCoefficients(5);
+  const j = m.jCoefficients(6);
+  assert.equal(j[5], 20245856256n);
+  assert.deepEqual(m.MOONSHINE.map((x) => x.n), [1, 2, 3, 4]);
   for (const { n, parts } of m.MOONSHINE) {
     const s = parts.reduce((acc, [mult, k]) => acc + BigInt(mult) * m.MONSTER_DIMS[k], 0n);
     assert.equal(s, j[n + 1]);
   }
+  // OEIS A001379 (ATLAS): the six smallest irreducible degrees of the Monster
+  assert.deepEqual(m.MONSTER_DIMS, [1n, 196883n, 21296876n, 842609326n, 18538750076n, 19360062527n]);
+  // Multiplicities of χ₁ … χ₇ in V₁ … V₄, OEIS A055791 (McKay–Strauss 1990)
+  const rows = m.MOONSHINE.map(({ parts }) => {
+    const r = new Array(6).fill(0);
+    for (const [mult, k] of parts) r[k] += mult;
+    return r;
+  });
+  assert.deepEqual(rows, [[1, 1, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0], [2, 2, 1, 1, 0, 0], [2, 3, 2, 1, 0, 1]]);
+  // From q⁴ on the number alone does not fix the decomposition: χ₁ − χ₃ + χ₄ + χ₅ − χ₆ = 0
+  const d = m.MONSTER_DIMS;
+  assert.equal(d[0] - d[2] + d[3] + d[4] - d[5], 0n);
+  assert.equal(3n * d[0] + 3n * d[1] + d[2] + 2n * d[3] + d[4], j[5]);
+  // The greedy split agrees with the module through q³ and fails at q⁴
+  for (const { n, parts } of m.MOONSHINE.slice(0, 3)) assert.deepEqual(m.greedyParts(j[n + 1]), parts);
+  assert.deepEqual(m.greedyParts(j[5]), [[3, 0], [3, 1], [1, 2], [2, 3], [1, 4]]);
 });
 
 test('Golay code from the icosahedron: weights 1, 759, 2576, 759, 1 and S(5,8,24)', () => {
