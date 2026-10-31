@@ -11,6 +11,7 @@
     "test:navierstokes": "node --test tests/navierstokes.test.cjs",
     "test:studies": "node --test tests/proofstudies.test.cjs",
     "test:e8": "node --test tests/e8.test.cjs",
+    "test:s6": "node --test tests/s6.test.cjs",
     "research:fetch": "python3 scripts/fetch-papers.py",
     "three:dev": "npm --prefix ../three.js run build && npm i ../three.js",
     "three:release": "npm i -E three@latest",

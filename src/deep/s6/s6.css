@@ -1,0 +1,49 @@
+/* Page styles for the S⁶ deep dive (on top of ../deep.css and ../study.css) */
+
+.s6-ladder table,
+.s6-sieve table {
+  border-collapse: collapse;
+  font: 12.5px/1.5 var(--mono);
+  color: var(--text);
+}
+
+.s6-ladder th,
+.s6-ladder td,
+.s6-sieve th,
+.s6-sieve td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.s6-ladder thead th,
+.s6-sieve thead th {
+  color: var(--muted);
+  font-weight: 400;
+  vertical-align: bottom;
+}
+
+.s6-ladder small {
+  color: var(--dim);
+}
+
+.s6-ladder tbody th,
+.s6-sieve tbody th {
+  text-align: left;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.s6-sieve th.win {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.s6-sieve td.win {
+  background: #2a2412;
+}
+
+.s6-sieve td.dim {
+  color: var(--dim);
+}

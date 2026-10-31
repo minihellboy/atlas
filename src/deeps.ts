@@ -25,6 +25,16 @@ export const deeps: DeepMeta[] = [
 		thumb: 'e8',
 	},
 	{
+		name: 's6',
+		title: 'Is the 6-sphere complex?',
+		label: 'S⁶',
+		question: 'Which spheres can be complex manifolds, why do the octonions give S<sup>6</sup> a structure that is almost but not quite complex, and what was claimed in August 2026?',
+		blurb: 'The Cayley–Dickson ladder, the Fano plane and G₂, J(v) = x × v on S² and S⁶, holomorphic spheres, and the Nijenhuis tensor computed at a point.',
+		date: '2026-08-24',
+		entries: ['s6'],
+		thumb: 's6',
+	},
+	{
 		name: 'unitdistance',
 		title: 'The unit distance conjecture falls',
 		label: 'Unit distance',
