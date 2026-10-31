@@ -1,6 +1,5 @@
 // Exact arithmetic behind the E8 deep dive: the golden ring Z[φ], Hurwitz
-// units and icosians, the E8 lattice built from icosians, the binary
-// icosahedral character table and its McKay graph, theta series and
+// units and icosians, the E8 lattice built from icosians, theta series and
 // modular forms with BigInt coefficients, the Golay code from the
 // icosahedron, Leech lattice minimal vectors and the sporadic group orders.
 // Kept free of DOM imports so the Node tests can compile it on its own.
@@ -165,102 +164,6 @@ export function order(u: GQ): number {
 		p = gqmul(p, u);
 	}
 	return Infinity;
-}
-
-// Conjugacy classes {g u g⁻¹}, ordered by element order then by real part
-export function conjugacyClasses(units: GQ[]): GQ[][] {
-	const keys = units.map(gqkey);
-	const index = new Map(keys.map((k, i) => [k, i]));
-	const seen = new Uint8Array(units.length);
-	const classes: GQ[][] = [];
-	for (let i = 0; i < units.length; i++) {
-		if (seen[i]) continue;
-		const cls: GQ[] = [];
-		for (const g of units) {
-			const c = gqmul(gqmul(g, units[i]), gqconj(g));
-			const j = index.get(gqkey(c))!;
-			if (!seen[j]) {
-				seen[j] = 1;
-				cls.push(units[j]);
-			}
-		}
-		classes.push(cls);
-	}
-	return classes.sort((a, b) => order(a[0]) - order(b[0]) || gval(b[0][0]) - gval(a[0][0]));
-}
-
-// --- Characters and the McKay graph ------------------------------------------------
-
-export interface McKay {
-	classes: { size: number; order: number; re: Gold }[];
-	irreps: { dim: number; chi: number[]; from: string }[]; // characters on the classes
-	adjacency: number[][]; // V ⊗ ρ_i = ⊕ A_ij ρ_j for the defining 2-dim representation V
-	sumSquares: number;
-}
-
-// Character of the (n+1)-dim irreducible representation Sym^n of SU(2) at an
-// element with real part w = cos θ: sin((n+1)θ)/sin θ
-export function su2Character(n: number, w: number): number {
-	if (Math.abs(w - 1) < 1e-12) return n + 1;
-	if (Math.abs(w + 1) < 1e-12) return (n % 2 ? -1 : 1) * (n + 1);
-	const t = Math.acos(Math.max(-1, Math.min(1, w)));
-	return Math.sin((n + 1) * t) / Math.sin(t);
-}
-
-// The irreducible characters of a finite subgroup of SU(2) whose characters are
-// real (true for 2I), found McKay's way: restrict Sym^n for n = 0, 1, 2, …,
-// remove the irreducibles already found, and keep what is new. A remainder of
-// norm 2 is two new irreducibles at once; it is split later, when one of its
-// halves turns up on its own.
-export function mckay(units: GQ[], maxN = 40): McKay {
-	const classes = conjugacyClasses(units).map((c) => ({ size: c.length, order: order(c[0]), re: c[0][0] }));
-	const G = units.length;
-	const ip = (a: number[], b: number[]): number => classes.reduce((s, c, k) => s + c.size * a[k] * b[k], 0) / G;
-	const irreps: { dim: number; chi: number[]; from: string }[] = [];
-	let pending: { chi: number[]; from: string }[] = [];
-	const reduce = (chi: number[]): number[] => {
-		let r = chi.slice();
-		for (const ir of irreps) {
-			const m = Math.round(ip(r, ir.chi));
-			if (m) r = r.map((x, k) => x - m * ir.chi[k]);
-		}
-		return r;
-	};
-	const add = (chi: number[], from: string): void => {
-		irreps.push({ dim: Math.round(chi[0]), chi: chi.map((x) => (Math.abs(x) < 1e-9 ? 0 : x)), from });
-		// Pending norm-2 remainders may now split
-		const still: typeof pending = [];
-		const freed: typeof pending = [];
-		for (const p of pending) {
-			const r = reduce(p.chi);
-			const n = Math.round(ip(r, r));
-			if (n === 1) freed.push({ chi: r, from: p.from });
-			else if (n > 1) still.push({ chi: r, from: p.from });
-		}
-		pending = still;
-		for (const f of freed) add(f.chi, f.from);
-	};
-	const total = classes.length;
-	for (let n = 0; n <= maxN && irreps.length < total; n++) {
-		const chi = classes.map((c) => su2Character(n, gval(c.re)));
-		const r = reduce(chi);
-		const norm = Math.round(ip(r, r));
-		if (norm === 1) add(r, `Sym${n}`);
-		else if (norm >= 2) pending.push({ chi: r, from: `Sym${n}` });
-	}
-	const V = classes.map((c) => 2 * gval(c.re));
-	const adjacency = irreps.map((a) => irreps.map((b) => Math.round(ip(a.chi.map((x, k) => x * V[k]), b.chi)) + 0));
-	return { classes, irreps, adjacency, sumSquares: irreps.reduce((s, r) => s + r.dim * r.dim, 0) };
-}
-
-// Write x as a + bφ with small integers or halves, for printing characters
-export function goldenForm(x: number): string {
-	for (let d = 1; d <= 2; d++)
-		for (let b = -8; b <= 8; b++) {
-			const a = Math.round((x - (b * PHI) / d) * d);
-			if (Math.abs(a / d + (b * PHI) / d - x) < 1e-9) return gstr(gold(a * (2 / d), b * (2 / d), 1));
-		}
-	return x.toFixed(3);
 }
 
 // --- E8 from the icosians -----------------------------------------------------------

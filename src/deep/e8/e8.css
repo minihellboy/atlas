@@ -43,6 +43,29 @@
   background: #2a2412;
 }
 
+.e8-chars .col-on {
+  background: #14243a;
+  color: var(--text);
+}
+
+.e8-chars tr.on .col-on {
+  background: #2c3a2a;
+}
+
+.e8-chars .e8-dim {
+  color: var(--accent);
+}
+
+.e8-chars .e8-fs {
+  color: var(--muted);
+  text-align: center;
+}
+
+.e8-mckay-note {
+  margin: 4px 0 10px;
+  font: 12px/1.6 var(--mono);
+}
+
 .e8-moon {
   margin-top: 14px;
 }
