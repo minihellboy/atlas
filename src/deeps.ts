@@ -51,6 +51,16 @@ export const deeps: DeepMeta[] = [
 		thumb: 'unitdistance',
 	},
 	{
+		name: 'borsuk',
+		title: 'Sixty-four pieces are not enough',
+		label: 'Borsuk',
+		question: 'Why can a set in ℝ<sup>63</sup> need 65 pieces of smaller diameter, and how did one extra point lower the record from 64?',
+		blurb: 'Pál’s hexagon, diameter graphs, x ⊗ x and Frankl–Wilson, exact record counts, the G₂(4) graph built from PG(2, 16), and the 321st point in ℚ(√222).',
+		date: '2026-05-26',
+		entries: ['borsuk'],
+		thumb: 'borsuk',
+	},
+	{
 		name: 'jacobian',
 		title: 'The Jacobian conjecture fails in dimension 3',
 		label: 'Jacobian',
