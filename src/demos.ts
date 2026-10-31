@@ -78,6 +78,18 @@ export const demos: DemoMeta[] = [
 		load: scene('symplectic'),
 	},
 	{
+		name: 'forms',
+		label: 'Forms',
+		title: 'Differential forms and Stokes',
+		topic: 'Differential geometry',
+		blurb: 'Forms as numbers on edges and faces: Stokes holds edge by edge, dθ is closed but not exact, and the Hopf monopole hides 2π.',
+		status: 'classical',
+		context: 'Stokes, Cartan, de Rham',
+		info: 'Differential forms &mdash; a 1-form is its integral along every edge, dα its sum around every face; click the surface to move the region',
+		section: 'lab',
+		load: scene('forms'),
+	},
+	{
 		name: 'zeta',
 		label: 'Zeta',
 		title: 'Riemann zeta strip',

@@ -64,6 +64,10 @@ Demos (registry in `src/demos.ts`):
   shadow on S² (inset)
 - `#belt` – the belt (Dirac) trick: π₁(SO(3)) = Z/2, a 720° twist untwists, a 360° one can't;
   rotation-ball inset with antipodal identification
+- `#forms` – differential forms as cochains on a triangulated hill, torus and sphere: d∘d = 0 on integer incidences,
+  V − E + F, Stokes on a clickable region (exact, edge by edge, against the smooth flux), dθ closed but not exact on
+  the torus, the Hopf bundle's connection ½(1 − cos θ) dφ whose 2π hides on the Dirac string, ∫ df along a path;
+  `npm run test:forms`
 - `#zeta` – Riemann ζ over the critical strip (height log|ζ|, hue arg ζ), zeros via Hardy Z(t),
   and the proven vs *claimed* (Oct 2026) zero-free bands
 - `#percolation` – bond/site percolation on Z³ with union-find clusters and the θ_L(p) curve near p_c
