@@ -44,6 +44,11 @@ Interactive three.js playground for quaternions and some of the mathematics arou
     threshold, growth calculator for the Lean and paper bounds, the paper's three costs, a toy swap-polynomial
     construction, disjoint sparsification, Beigel–Tarui parity, the eight-square identity, the reduction web,
     the Lean statement line by line)
+  - `/deep/spin/` – foundations: Spin(4) = S³ × S³ and triality (the double cover S³ → SO(3) and the jump of any
+    matrix-to-quaternion formula, the 24-cell/tesseract/16-cell under v ↦ q_L v q̄_R with the angles θ_L ± θ_R and
+    Clifford translations, (q_L, q_R) factored from a Haar-random 4×4 matrix, Λ² = Λ²₊ ⊕ Λ²₋ by the Hodge star and
+    the quaternionic instanton, the D₄ triality map as a pair of Hurwitz units, g(xy) = g₁(x)g₂(y) solved by
+    Moufang's identity, the triple algebra of dimension 28 and g₂ of dimension 14 by exact rank); `npm run test:spin`
 
   Each is `deep/<name>/index.html` (picked up by `vite.config.ts` automatically) plus
   `src/deep/<name>/`; shared styles, figure helpers (`figure.ts`) and page scaffolding (`page.ts`) are in

@@ -132,4 +132,17 @@ export const deeps: DeepMeta[] = [
 		entries: ['yangmills'],
 		thumb: 'yangmills',
 	},
+	{
+		name: 'spin',
+		title: 'Spin(4) = S³ × S³ and triality',
+		label: 'Spin(4)',
+		question: 'Why is every rotation of four-space a pair of unit quaternions, and why does Spin(8) have three different 8-dimensional representations that a symmetry permutes?',
+		blurb: 'The double cover S³ → SO(3), v ↦ q_L v q̄_R factored from a random matrix, two angles and Clifford translations, self-dual 2-forms and the instanton, the D₄ diagram turning, and g(xy) = g₁(x) g₂(y) solved live.',
+		date: '2026-10-31',
+		entries: [],
+		thumb: 'spin',
+		kind: 'foundations',
+		area: 'Geometry',
+		demos: ['slerp', 'belt', 'clifford', 'hopf'],
+	},
 ];
