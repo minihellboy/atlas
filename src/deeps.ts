@@ -41,6 +41,16 @@ export const deeps: DeepMeta[] = [
 		thumb: 's6',
 	},
 	{
+		name: 'elliptic',
+		title: 'Elliptic curves of rank ≥ 31',
+		label: 'Rank 31',
+		question: 'How do you prove that 31 rational points on a cubic curve are independent, and why is proving there are no more so much harder?',
+		blurb: 'The chord-and-tangent law, heights, Mazur’s fifteen torsion groups, E(𝔽ₚ) and Sato–Tate, every rank record re-certified by characters mod p, 2-Selmer groups and Ш, Mestre–Nagao sums.',
+		date: '2026-08-23',
+		entries: ['elliptic'],
+		thumb: 'elliptic',
+	},
+	{
 		name: 'unitdistance',
 		title: 'The unit distance conjecture falls',
 		label: 'Unit distance',

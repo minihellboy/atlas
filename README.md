@@ -30,6 +30,10 @@ Interactive three.js playground for quaternions and some of the mathematics arou
     reduction to primes, the Frey curve's exact discriminant, semistability and prime-by-prime level lowering on near
     misses, a_p from point counts against η-product coefficients for eight curves, the genus of X₀(N) for N ≤ 100 with
     S₂(Γ₀(2)) = 0, and a dependency graph marking what the formalization proves); `npm run test:flt`
+  - `/deep/elliptic/` – elliptic curves of rank ≥ 31 (exact BigInt group law and associativity, heights of nP, Mazur's
+    fifteen torsion groups with Nagell–Lutz and a gcd N_p bound, E(F_p) grids, Hasse and Sato–Tate up to 10⁵ by
+    baby-step giant-step, every public rank record from 12 to 32 checked point by point and certified independent by
+    characters mod p, 2-Selmer groups of congruent-number curves with Tunnell, Mestre–Nagao sums); `npm run test:elliptic`
   - `/deep/unitdistance/` – the unit distance disproof (Erdős's grid, Gaussian unit circle, ℚ(ζ₈) in ℂ² = ℍ with
     q_L v q_R double rotations, the shadow of a lattice, pigeonholing ideal classes, the 6.24·10⁻³⁸ exponent)
   - `/deep/borsuk/` – Borsuk's problem down to dimension 63 (diameter graphs on the triangular lattice and Pál's
