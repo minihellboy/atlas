@@ -64,6 +64,11 @@ Demos (registry in `src/demos.ts`):
   rotating ẑ onto it. Fibers are stereographically projected to R³ (nested linked tori),
   with a 4D view rotation and a slerp tracer that follows a great-circle arc in S³ and its
   shadow on S² (inset)
+- `#hopf8` – Hopf fibrations S^(d−1) → S^(2d−1) → S^d over ℂ, ℍ, 𝕆 via (a, b) ↦ (2 ā b, |a|² − |b|²): a 3-sphere slice
+  where the fibres over a 2-sphere Σ are exact circles, one fibre drawn whole and tilted off Σ (principal angles to the
+  slice), Gauss linking and a transverse-disc certificate for lk = ±1, the octonionic line {(α, α s)} against the
+  drifting orbit {(ua, ub)} (also exactly, in integers), frames x ↦ x eᵢ on S¹, S³, S⁷, and Radon–Hurwitz fields built
+  from Clifford matrices; `npm run test:hopf8`
 - `#belt` – the belt (Dirac) trick: π₁(SO(3)) = Z/2, a 720° twist untwists, a 360° one can't;
   rotation-ball inset with antipodal identification
 - `#forms` – differential forms as cochains on a triangulated hill, torus and sphere: d∘d = 0 on integer incidences,

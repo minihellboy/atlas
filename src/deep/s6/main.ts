@@ -77,6 +77,7 @@ app.innerHTML = `
 				<p>The construction starts with the quaternions, then goes one step further. Cayley and Dickson's doubling turns ${tex`\mathbb{R}`} into ${tex`\mathbb{C}`}, ${tex`\mathbb{C}`} into Hamilton's ${tex`\mathbb{H}`}, ${tex`\mathbb{H}`} into the octonions ${tex`\mathbb{O}`} (Graves and Cayley, 1843–45), and ${tex`\mathbb{O}`} into the 16-dimensional sedenions. Each doubling loses something.</p>
 				<div id="fig-ladder"></div>
 				<p>The octonions are the last algebra in the sequence where the norm is multiplicative, ${tex`|xy| = |x||y|`}, so there are no zero divisors and every nonzero element has an inverse. They are not associative, but they are <b>alternative</b>: any two elements generate an associative subalgebra (Artin), so ${tex`x(xy) = (xx)y`}, and that is enough to make most computations work. A second way past ${tex`\mathbb{H}`} keeps associativity and gives up division instead: Clifford algebras, in which ${tex`\mathbb{H}`} is the even part of the algebra of ${tex`\R^3`} and planes act as rotations. The lab's <a href="${BASE}lab/#clifford">rotor demo</a> shows that side, including the period-8 pattern of the whole family.</p>
+				<p>Alternativity is also what makes the octonionic Hopf fibration work: the lab's <a href="${BASE}lab/#hopf8">Hopf fibrations demo</a> shows S¹⁵ splitting into octonionic lines {(α, α s)}, 7-spheres over the points of S⁸, while the naive orbits {(u a, u b)} drift across them.</p>
 			</section>
 
 			<section id="octonions">
