@@ -1,0 +1,81 @@
+/* Page styles for the E8 deep dive (on top of ../deep.css and ../study.css) */
+
+.e8-chars {
+  margin-top: 8px;
+}
+
+.e8-chars table,
+.e8-theta,
+.e8-moon table {
+  border-collapse: collapse;
+  font: 12px/1.5 var(--mono);
+  color: var(--text);
+}
+
+.e8-chars th,
+.e8-chars td,
+.e8-theta th,
+.e8-theta td,
+.e8-moon th,
+.e8-moon td {
+  padding: 4px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.e8-chars thead th {
+  vertical-align: bottom;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.e8-chars small {
+  color: var(--dim);
+}
+
+.e8-chars tbody th {
+  color: var(--accent);
+}
+
+.e8-chars tr.on td,
+.e8-chars tr.on th {
+  background: #2a2412;
+}
+
+.e8-moon {
+  margin-top: 14px;
+}
+
+.e8-moon td:nth-child(3) {
+  text-align: left;
+  white-space: normal;
+}
+
+.e8-group {
+  min-height: 72px;
+  margin: 6px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 13px/1.7 var(--mono);
+  color: var(--text);
+}
+
+.e8-num {
+  word-break: break-all;
+  font-family: var(--mono);
+}
+
+.e8-group .dim {
+  color: var(--muted);
+}
+
+.e8-theta th,
+.e8-theta td {
+  padding: 4px 6px;
+}
+
+.study-table:has(.e8-theta) table {
+  min-width: 0;
+}

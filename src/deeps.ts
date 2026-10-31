@@ -15,6 +15,16 @@ export interface DeepMeta {
 
 export const deeps: DeepMeta[] = [
 	{
+		name: 'e8',
+		title: 'Why E₈?',
+		label: 'E₈',
+		question: 'Why do E<sub>8</sub> and the Leech lattice pack spheres best, and what do 120 golden quaternions and the Monster have to do with it?',
+		blurb: 'Hurwitz integers and icosians, the 600-cell, the McKay graph, E₈ from 240 icosians, theta series and the magic function, the Golay code, the Leech lattice and moonshine.',
+		date: '2026-03-15',
+		entries: ['e8'],
+		thumb: 'e8',
+	},
+	{
 		name: 'unitdistance',
 		title: 'The unit distance conjecture falls',
 		label: 'Unit distance',
