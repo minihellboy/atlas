@@ -25,3 +25,28 @@ canvas {
   top: 44px !important;
   max-height: calc(100% - 52px) !important;
 }
+
+/* Phones: the panel spans most of the width, so the demo title goes below
+   its (collapsed) header instead of underneath it */
+@media (max-width: 700px) {
+  #info {
+    top: 78px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    font-size: 12px;
+  }
+}
+
+/* Phones: the bottom-left stats/chart overlays several demos build with a
+   fixed pixel width (and fixed-size canvases inside) shrink to the screen */
+@media (max-width: 700px) {
+  body > div[style*='left: 12px'][style*='bottom: 12px'] {
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box;
+  }
+
+  body > div[style*='left: 12px'][style*='bottom: 12px'] canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}

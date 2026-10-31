@@ -316,3 +316,15 @@ a.card:hover {
 .tl-link:hover {
   text-decoration: underline;
 }
+
+@media (max-width: 600px) {
+  header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  header .legend {
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+}

@@ -518,3 +518,87 @@ footer {
   color: #5c5c6c;
   font-size: 12px;
 }
+
+/* --- Phones ------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 28px 16px 20px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .ladder-legend {
+    margin-left: 0;
+  }
+
+  .ribbon {
+    padding: 10px 16px 0;
+  }
+
+  /* The filter row keeps its height (the ribbon is sticky at a fixed
+     height) and scrolls sideways instead of wrapping */
+  .filters {
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filters button {
+    flex: none;
+  }
+
+  .filters .toggles {
+    margin-left: 0;
+  }
+
+  .spine {
+    padding: 8px 12px 32px;
+  }
+
+  .spine::before {
+    left: calc(12px + 50px);
+  }
+
+  .month-head {
+    margin-left: 64px;
+    font-size: 22px;
+  }
+
+  .entry {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .when {
+    padding-right: 16px;
+  }
+
+  .when time {
+    font-size: 10px;
+  }
+
+  .when .node {
+    right: 0;
+  }
+
+  .body,
+  .body.has-thumb {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  .body .ladder .rung {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 2px 4px;
+  }
+}

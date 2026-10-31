@@ -43,6 +43,9 @@ window.addEventListener('resize', () => {
 const { setup } = await current.load();
 const demo = setup({ renderer, scene, camera, controls, gui });
 
+// On phones the panel would cover most of the scene: start it collapsed
+if (innerWidth < 700) gui.close();
+
 const timer = new THREE.Timer();
 
 renderer.setAnimationLoop((timestamp) => {
