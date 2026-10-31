@@ -26,6 +26,10 @@ Interactive three.js playground for quaternions and some of the mathematics arou
     totally real 2-spheres, the Nijenhuis tensor at a point checked against Lie brackets); `npm run test:s6`
   - `/deep/unitdistance/` – the unit distance disproof (Erdős's grid, Gaussian unit circle, ℚ(ζ₈) in ℂ² = ℍ with
     q_L v q_R double rotations, the shadow of a lattice, pigeonholing ideal classes, the 6.24·10⁻³⁸ exponent)
+  - `/deep/borsuk/` – Borsuk's problem down to dimension 63 (diameter graphs on the triangular lattice and Pál's
+    hexagon, the sphere needing n + 1, x ⊗ x and the Frankl–Wilson polynomials mod 3, BigInt record counts, the G₂(4)
+    graph built from PG(2, 16) with ω = 5 checked on all 249,600 triangles, Gram ranks 65/64/63, the 321st point
+    in ℚ(√222)); `npm run test:borsuk`
   - `/deep/jacobian/` – the dimension-3 Jacobian counterexample (exact BigInt checks of det J ≡ −2 and the
     collision, the fibre cubic Q·x³ + (4 − 3bc)x − 2c, real preimage counts, preimages escaping through Q = 0)
   - `/deep/koethe/` – the Köthe counterexample (nilpotent shears, weighted shifts on a staircase, Lemma 2.3,
