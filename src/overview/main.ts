@@ -1,5 +1,5 @@
 import { deepEntry, deeps, demoThumb, results, thumbs, type DeepMeta } from '../content';
-import { findDemo, sectionDemos, statusLabel, type DemoMeta } from '../demos';
+import { findDemo, labHref, sectionDemos, statusLabel, type DemoMeta } from '../demos';
 import { mountNav } from '../nav';
 import { ladderHtml } from '../deep/page';
 import { runThumbs, type Running } from './runner';
@@ -12,7 +12,8 @@ const BASE = import.meta.env.BASE_URL;
 
 // Old links pointed at /#name before the lab moved to /lab/
 const legacy = location.hash.slice(1);
-if (findDemo(legacy)) location.replace(`${BASE}lab/#${legacy}`);
+const legacyDemo = findDemo(legacy);
+if (legacyDemo) location.replace(labHref(legacyDemo));
 
 mountNav('overview');
 
@@ -88,7 +89,7 @@ for (const deep of [...deeps].sort(byDate)) {
 function demoCard(demo: DemoMeta): HTMLElement {
 	const card = document.createElement('a');
 	card.className = 'card';
-	card.href = `${BASE}lab/#${demo.name}`;
+	card.href = labHref(demo);
 	card.innerHTML = `
 		<div class="thumb"></div>
 		<div class="meta">
@@ -107,7 +108,7 @@ const about = document.createElement('div');
 about.className = 'card about';
 about.innerHTML = `
 	<h2>About this lab</h2>
-	<p>Every demo runs in one shared three.js renderer at <code>/lab/#name</code>; the Lab menu on top lists them all.</p>
+	<p>Every demo has its own page at <code>/lab/name/</code>: the scene as a stage, a legend for the picture, Try cards that run short scripted scenes, notes with the mathematics, and connections to the rest of the site. The Lab menu on top lists them all.</p>
 	<p>The key math of each demo is checked numerically (zeros of ζ against mpmath, colorings re-validated, exact lattice counts, …).</p>
 	<p><span class="badge classical">classical</span> textbook mathematics ·
 	<span class="badge preprint">preprint</span> recent, not yet peer reviewed ·

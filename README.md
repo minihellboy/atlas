@@ -7,7 +7,36 @@ Interactive three.js playground for quaternions and some of the mathematics arou
   animate only while visible and respect `prefers-reduced-motion`.
 - Nav bar (`src/nav.ts`), the same on every page: Overview · Timeline · Deep dives ▾ · Lab ▾, then a
   strip for the current context (the section's demos in the lab, the deep dives on a deep page).
-- `/lab/#name` – the lab: one shared renderer. Old `/#name` links redirect here.
+- `/lab/<name>/` – every lab demo has a page of its own (`lab/<name>/index.html`); old `/#name` and
+  `/lab/#name` links redirect there. Shared layout in `src/lab/lab.css`. Three kinds:
+  - `/lab/hopf/`, `/lab/slerp/` and `/lab/forms/` have stages written for them (`src/lab/<name>/stage.ts`): two linked
+    views with their own controls. Hopf: the fibres in S³ next to a clickable base S², eight Try
+    cards, five figures (roll, stereographic projection, tori, linking, holonomy); `npm run test:hopf`.
+    Slerp: an object turning between two poses next to the same path in the ball of rotations
+    (θ·axis, radius π), four interpolation methods (slerp, nlerp, lerp, Euler), five Try cards and four
+    figures (chord and arc, angular velocity, the double cover, squad through keyframes);
+    `src/lab/slerp/math.ts`, `npm run test:slerp`.
+    Forms: one triangulated surface (a disc, sphere, torus or genus-two surface) and a 1-form on it next to
+    the chain complex Ω⁰ → Ω¹ → Ω² drawn as bars split by Hodge theory; Stokes on a region, the Hodge
+    decomposition ω = dα + δβ + h as particle flows, Needham's stacks, Poincaré–Hopf zeros, tree–cotree
+    generators, closed forms drawn by hand as dual loops, and a "solids" switch that embeds the 3D scene
+    (`#forms3d`, which has no page of its own); nine Try cards and three figures (the torus's conformal
+    modulus from its harmonic forms, cotan against barycentric star; three counts of χ; Whitney forms);
+    `src/lab/forms/dec.ts`, `npm run test:forms`.
+  - The other eighteen are built by `src/lab/shell.ts` from a content module `src/lab/pages/<name>.ts`:
+    the formula under the title, a legend for the picture, what the controls do, Try cards, notes,
+    optional computed figures (`src/lab/figures/`) and connections; the status ladder and sources of
+    any timeline entry the demo belongs to are added automatically. The scene itself
+    (`src/scenes/<name>.ts`, unchanged) runs embedded as the stage: `/lab/?embed=1#name` is the old
+    shared renderer without nav or caption and with the control panel in the site's style.
+  - Try cards (`src/lab/tries.ts`) script a stage with captions. For embedded scenes they go through
+    `window.__lab` (`src/lab/bridge.ts`): set a control by its label, press a button, move the camera.
+    A script names controls by their on-screen labels, so renaming a control in a scene breaks the
+    Try that uses it; the bridge logs a warning when a name is not found.
+  - Figures so far beyond Hopf and slerp: belt (a loop sliding off a sphere; the 720° interference
+    pattern), clifford (two mirrors make a rotation; drift of matrices against rotors in single
+    precision), hopf8 (orbits against fibres over ℂ, ℍ, 𝕆), crouzeix (the elliptical range theorem
+    for 2 × 2 matrices), sendov (ten thousand random polynomials against the bound).
 - `/timeline/` – 2026 in proofs: a dated list of recent results, each with a status ladder
   (announced → checked → Lean → published), human vs AI-assisted, sources, a live thumbnail and
   links to its lab demos and deep dive. Several entries telling one story (the Navier–Stokes saga)
@@ -92,11 +121,10 @@ Demos (registry in `src/demos.ts`):
   from Clifford matrices; `npm run test:hopf8`
 - `#belt` – the belt (Dirac) trick: π₁(SO(3)) = Z/2, a 720° twist untwists, a 360° one can't;
   rotation-ball inset with antipodal identification
-- `#forms` – differential forms as cochains on a triangulated hill, torus and sphere: d∘d = 0 on integer incidences,
-  V − E + F, Stokes on a clickable region (exact, edge by edge, against the smooth flux), dθ closed but not exact on
-  the torus, the Hopf bundle's connection ½(1 − cos θ) dφ whose 2π hides on the Dirac string, ∫ df along a path;
-  `npm run test:forms`
-- `#forms3d` – the de Rham chain on tetrahedral (Kuhn) meshes of a cube, the 3-torus T³ and a cube with a tunnel:
+- `#forms` – now its own page, `/lab/forms/` (see above): Stokes edge by edge on a hill, sphere, torus and genus-two
+  surface, the Hodge decomposition with barycentric and cotan stars, tree–cotree homology, drawn closed forms,
+  Poincaré–Hopf indices, the monopole's Dirac string in two gauges, ∫ df along a path; `npm run test:forms`
+- `#forms3d` – the "solids" switch of `/lab/forms/` (`/lab/forms/#solid`): the de Rham chain on tetrahedral (Kuhn) meshes of a cube, the 3-torus T³ and a cube with a tunnel:
   d₀ = grad, d₁ = curl, d₂ = div as integer incidences, d∘d = 0, V − E + F − T and Betti numbers (1,0,0,0), (1,3,3,1),
   (1,1,0,0) from exact ranks over ℚ; polynomial fields sampled by exact rational quadrature, so the divergence theorem,
   Stokes on a planar patch, ∫ df along a path and d R = R d hold as rational identities; Hodge decomposition with a

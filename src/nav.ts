@@ -1,5 +1,5 @@
 import { deeps } from './deeps';
-import { findDemo, sectionDemos } from './demos';
+import { findDemo, labHref, sectionDemos } from './demos';
 import './nav.css';
 
 // One-line top bar shared by every page: brand, Overview, Timeline, the Deep
@@ -57,7 +57,7 @@ export function mountNav(page: Page, current: string | null = null, note = ''): 
 		for (const [section, label] of [['lab', 'Classical'], ['timeline', '2026']] as const) {
 			const col = document.createElement('div');
 			heading(col, label);
-			for (const d of sectionDemos(section)) link(col, `${BASE}lab/#${d.name}`, d.title, page === 'lab' && d.name === current);
+			for (const d of sectionDemos(section)) link(col, labHref(d), d.title, page === 'lab' && d.name === current);
 			drop.appendChild(col);
 		}
 	});
@@ -67,7 +67,7 @@ export function mountNav(page: Page, current: string | null = null, note = ''): 
 	links.className = 'links';
 	if (page === 'lab' && current) {
 		for (const demo of sectionDemos(findDemo(current)?.section ?? 'lab')) {
-			link(links, `${BASE}lab/#${demo.name}`, demo.label, demo.name === current).title = demo.title;
+			link(links, labHref(demo), demo.label, demo.name === current).title = demo.title;
 		}
 	} else if (page === 'deep') {
 		for (const d of deeps) link(links, `${BASE}deep/${d.name}/`, d.label, d.name === current).title = d.title;

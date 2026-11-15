@@ -16,7 +16,7 @@ const scene = (name: string) => (): Promise<{ setup: DemoSetup }> => {
 };
 
 export interface DemoMeta {
-	name: string; // URL hash in /lab/#name
+	name: string; // URL hash in /lab/#name, or the folder of its own page lab/<name>/
 	label: string; // short nav label
 	title: string;
 	topic: string;
@@ -25,7 +25,16 @@ export interface DemoMeta {
 	context: string; // what the status refers to
 	info: string; // HTML line shown on top of the lab view
 	section: Section; // lab: the original grid; timeline: demos for the 2026 timeline
-	load: () => Promise<{ setup: DemoSetup }>;
+	// Every demo has a page at lab/<name>/ and the shared lab redirects #name
+	// there. Most pages are built by src/lab/shell.ts and embed the scene
+	// module below as their stage; hopf, slerp and forms have stages of their
+	// own and no scene module.
+	page?: boolean;
+	// A scene that is part of another demo's page (forms3d is the "solids"
+	// switch of forms): it has no page or card of its own, and links to it
+	// open that page at lab/<partOf>/#solid
+	partOf?: string;
+	load?: () => Promise<{ setup: DemoSetup }>;
 }
 
 export const demos: DemoMeta[] = [
@@ -39,7 +48,7 @@ export const demos: DemoMeta[] = [
 		context: 'Shoemake 1985',
 		info: 'Quaternion slerp &mdash; drag to orbit, tweak in the panel',
 		section: 'lab',
-		load: scene('slerp'),
+		page: true,
 	},
 	{
 		name: 'hopf',
@@ -51,7 +60,7 @@ export const demos: DemoMeta[] = [
 		context: 'Hopf 1931',
 		info: 'Hopf fibration &mdash; each circle is the set of unit quaternions that rotate ẑ to one point of S²; the same formula over ℍ and 𝕆 in <a href="#hopf8" style="pointer-events:auto;color:#6fb3f2">#hopf8</a>',
 		section: 'lab',
-		load: scene('hopf'),
+		page: true,
 	},
 	{
 		name: 'hopf8',
@@ -63,6 +72,7 @@ export const demos: DemoMeta[] = [
 		context: 'Hopf 1931, Adams 1960',
 		info: 'Hopf fibrations over ℂ, ℍ, 𝕆 &mdash; (a, b) ↦ (2 ā b, |a|² − |b|²); the fibre over a point is the line {(α, α s)}, a great S<sup>d−1</sup>',
 		section: 'lab',
+		page: true,
 		load: scene('hopf8'),
 	},
 	{
@@ -75,6 +85,7 @@ export const demos: DemoMeta[] = [
 		context: 'Dirac',
 		info: 'Belt trick &mdash; π₁(SO(3)) = Z/2: a 360° twist cannot be undone with the object held fixed, a 720° twist can',
 		section: 'lab',
+		page: true,
 		load: scene('belt'),
 	},
 	{
@@ -87,6 +98,7 @@ export const demos: DemoMeta[] = [
 		context: 'Clifford 1878, Bott 1959',
 		info: 'Rotors &mdash; a plane is a bivector B with B² = −1; R = e<sup>−Bθ/2</sup> rotates by v ↦ R v R̃, and 360° gives R = −1',
 		section: 'lab',
+		page: true,
 		load: scene('clifford'),
 	},
 	{
@@ -99,6 +111,7 @@ export const demos: DemoMeta[] = [
 		context: 'Chirikov, Greene',
 		info: 'Chirikov standard map &mdash; an area-preserving (symplectic) map of the torus; click the surface to add an orbit',
 		section: 'lab',
+		page: true,
 		load: scene('symplectic'),
 	},
 	{
@@ -106,12 +119,12 @@ export const demos: DemoMeta[] = [
 		label: 'Forms',
 		title: 'Differential forms and Stokes',
 		topic: 'Differential geometry',
-		blurb: 'Forms as numbers on edges and faces: Stokes holds edge by edge, dθ is closed but not exact, and the Hopf monopole hides 2π.',
+		blurb: 'Forms as numbers on edges and faces: Stokes edge by edge, the Hodge decomposition as three flows, harmonic fields on a genus-two surface, and grad, curl, div in 3D.',
 		status: 'classical',
-		context: 'Stokes, Cartan, de Rham',
-		info: 'Differential forms &mdash; a 1-form is its integral along every edge, dα its sum around every face; click the surface to move the region',
+		context: 'Stokes, Cartan, de Rham, Hodge',
+		info: 'Differential forms &mdash; Stokes, the Hodge decomposition and cohomology on triangulated surfaces and solids',
 		section: 'lab',
-		load: scene('forms'),
+		page: true,
 	},
 	{
 		name: 'forms3d',
@@ -123,6 +136,8 @@ export const demos: DemoMeta[] = [
 		context: 'Whitney 1957, Dodziuk 1976',
 		info: 'Forms in 3D &mdash; grad, curl, div as integer matrices on tetrahedra',
 		section: 'lab',
+		page: true,
+		partOf: 'forms',
 		load: scene('forms3d'),
 	},
 	{
@@ -135,6 +150,7 @@ export const demos: DemoMeta[] = [
 		context: 'quasi-RH claimed Oct 2026',
 		info: 'Riemann zeta over the critical strip &mdash; height log|&zeta;(s)|, hue arg &zeta;(s); white dots are zeros on Re s = &frac12;',
 		section: 'lab',
+		page: true,
 		load: scene('zeta'),
 	},
 	{
@@ -147,6 +163,7 @@ export const demos: DemoMeta[] = [
 		context: 'disproof claimed May 2026',
 		info: 'Erdős unit distance problem &mdash; lattices rescaled so their most popular distance √m is 1; pairs counted exactly',
 		section: 'lab',
+		page: true,
 		load: scene('unitdistance'),
 	},
 	{
@@ -159,6 +176,7 @@ export const demos: DemoMeta[] = [
 		context: 'Wang–Zahl 2025, Fields 2026',
 		info: 'Kakeya needle problem &mdash; turning a unit needle in ever smaller area, and Kakeya sets in R³',
 		section: 'lab',
+		page: true,
 		load: scene('kakeya'),
 	},
 	{
@@ -171,6 +189,7 @@ export const demos: DemoMeta[] = [
 		context: 'new proof, arXiv 2026',
 		info: 'Four-coloring a map on the sphere &mdash; greedy + Kempe chain swaps on a spherical Voronoi map',
 		section: 'lab',
+		page: true,
 		load: scene('fourcolor'),
 	},
 	{
@@ -183,6 +202,7 @@ export const demos: DemoMeta[] = [
 		context: 'sharpness, arXiv 2026',
 		info: 'Percolation on Z³ &mdash; open edges in an L³ box, largest cluster in gold; θ<sub>L</sub>(p) jumps near p<sub>c</sub> (≈ 0.2488 bond, 0.3116 site)',
 		section: 'lab',
+		page: true,
 		load: scene('percolation'),
 	},
 	{
@@ -195,6 +215,7 @@ export const demos: DemoMeta[] = [
 		context: 'blowup preprints & claims 2026',
 		info: 'Vortex filaments &mdash; regularized Biot&ndash;Savart dynamics of concentrated vorticity (an illustration, not a blowup simulation)',
 		section: 'lab',
+		page: true,
 		load: scene('vortex'),
 	},
 	{
@@ -207,6 +228,7 @@ export const demos: DemoMeta[] = [
 		context: 'arXiv 2601.07283',
 		info: "Condorcet's paradox &mdash; transitive voters, cyclic majority; click stacks to add voters (shift+click removes)",
 		section: 'lab',
+		page: true,
 		load: scene('condorcet'),
 	},
 	// --- 2026 timeline -------------------------------------------------------
@@ -220,6 +242,7 @@ export const demos: DemoMeta[] = [
 		context: 'Sauermann–Pham, Feb 2026',
 		info: "Graham's rearrangement conjecture &mdash; every set of nonzero residues mod p has an ordering with distinct partial sums (proved for large p)",
 		section: 'timeline',
+		page: true,
 		load: scene('graham'),
 	},
 	{
@@ -232,6 +255,7 @@ export const demos: DemoMeta[] = [
 		context: 'OpenAI, Jul 2026, Lean',
 		info: 'Cycle double cover &mdash; a list of cycles that uses every edge of a bridgeless graph exactly twice',
 		section: 'timeline',
+		page: true,
 		load: scene('cycles'),
 	},
 	{
@@ -244,6 +268,7 @@ export const demos: DemoMeta[] = [
 		context: 'Deng–Hani–Ma, Fields 2026',
 		info: 'Hard-sphere gas &mdash; reversible collisions, irreversible statistics: the speed histogram relaxes to the Maxwell&ndash;Boltzmann law',
 		section: 'timeline',
+		page: true,
 		load: scene('boltzmann'),
 	},
 	{
@@ -256,6 +281,7 @@ export const demos: DemoMeta[] = [
 		context: 'S. Jin, Jul 2026',
 		info: "Crouzeix's conjecture &mdash; the numerical range W(A) controls every polynomial in A up to the factor 2",
 		section: 'timeline',
+		page: true,
 		load: scene('crouzeix'),
 	},
 	{
@@ -268,6 +294,7 @@ export const demos: DemoMeta[] = [
 		context: 'upper bound, Aug 2026, Lean',
 		info: "Ehrhart's volume conjecture &mdash; a convex body whose centroid is its only interior lattice point has volume at most (n+1)<sup>n</sup>/n!",
 		section: 'timeline',
+		page: true,
 		load: scene('ehrhart'),
 	},
 	{
@@ -280,6 +307,7 @@ export const demos: DemoMeta[] = [
 		context: 'Aug 2026, Lean; Tao',
 		info: "Sendov's conjecture &mdash; if all roots of p lie in |z| &le; 1, every root has a root of p&prime; within distance 1. Drag the roots",
 		section: 'timeline',
+		page: true,
 		load: scene('sendov'),
 	},
 	{
@@ -292,11 +320,12 @@ export const demos: DemoMeta[] = [
 		context: 'Montgomery–Behague–Iľkovič',
 		info: 'Sandwich conjecture &mdash; G(n,p<sub>1</sub>) &sube; G<sub>n,d</sub> &sube; G(n,p<sub>2</sub>), coupled edge by edge',
 		section: 'timeline',
+		page: true,
 		load: scene('sandwich'),
 	},
 ];
 
-export const sectionDemos = (section: Section): DemoMeta[] => demos.filter((d) => d.section === section);
+export const sectionDemos = (section: Section): DemoMeta[] => demos.filter((d) => d.section === section && !d.partOf);
 
 export const findDemo = (name: string): DemoMeta | undefined => demos.find((d) => d.name === name);
 
@@ -305,3 +334,9 @@ export const statusLabel: Record<Status, string> = {
 	preprint: 'preprint',
 	claim: 'claim',
 };
+
+const BASE = import.meta.env.BASE_URL;
+
+// Where a demo lives: its own page, a switch on another demo's page, or the shared lab renderer
+export const labHref = (demo: DemoMeta): string =>
+	demo.partOf ? `${BASE}lab/${demo.partOf}/#solid` : demo.page ? `${BASE}lab/${demo.name}/` : `${BASE}lab/#${demo.name}`;
