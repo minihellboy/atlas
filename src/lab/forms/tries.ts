@@ -158,6 +158,7 @@ export const TRIES: Try<FormsStage>[] = [
 			stage.resetView();
 			stage.set({ surface: 'sphere', form: 'monopole', mode: 'stokes', grow: false });
 			stage.centre([0, 0, 1]);
+			say(`The connection ${tex`A`} of the Hopf bundle on the sphere. A cap grows from the north pole; the panel compares the sum of ${tex`dA`} inside with the circulation of ${tex`A`} round its edge.`);
 			await tween(9, (t) => stage.set({ radius: 0.05 + 2 * t }));
 			say(`From the north pole down, the circulation around the cap grows towards ${tex`2\pi`}. Over the whole sphere every edge cancels and the sum is ${tex`0`}. The missing ${tex`2\pi`} is in the triangles at the south pole, where ${tex`A`} is singular: the Dirac string.`);
 			await wait(7);
@@ -170,29 +171,30 @@ export const TRIES: Try<FormsStage>[] = [
 		title: 'd twice is zero, in 3D',
 		text: 'Apply d to a function and get its gradient. Apply d again and get the curl of a gradient: zero on every face.',
 		async run(stage, { say, wait }) {
-			const scene = await stage.solid();
-			scene.press('reset to the sampled field');
-			say(`Starting from a sampled field. One application of ${tex`d`} moves it up one degree: vertices to edges, edges to faces, faces to tetrahedra.`);
-			await wait(4);
-			scene.press('apply d  (grad → curl → div)');
+			stage.resetView();
+			stage.set3({ region: 'cube', degree: 0, field: 'bump', grow: false });
+			say(`A function on the vertices of a meshed cube, cut open at the slice. One application of ${tex`d`} moves it up one degree: vertices to edges, edges to faces, faces to tetrahedra.`);
 			await wait(5);
-			scene.press('apply d  (grad → curl → div)');
-			say(`Twice gives exactly zero, not approximately: ${tex`\mathrm{curl}\,\mathrm{grad} = 0`} and ${tex`\mathrm{div}\,\mathrm{curl} = 0`} say that the boundary of a boundary is empty, written as a product of two integer matrices.`);
-			await wait(8);
-			scene.press('reset to the sampled field');
+			stage.applyD();
+			say(`${tex`d_0 f`}: the gradient, as a number on every edge. The arrows are the field it interpolates.`);
+			await wait(5);
+			stage.applyD();
+			say(`${tex`d_1 d_0 f`}: the curl of a gradient. Every entry is exactly 0, as rationals, not approximately: the boundary of a boundary is empty, written as a product of two integer matrices.`);
+			await wait(9);
+			stage.reset3();
 		},
 	},
 	{
 		title: 'What a tunnel adds',
-		text: 'Decompose a 1-form on a cube with a tunnel. A harmonic part appears that the solid cube cannot have.',
+		text: 'Split a swirling 1-form on a cube with a tunnel. A harmonic part appears that the solid cube cannot have.',
 		async run(stage, { say, wait }) {
-			const scene = await stage.solid();
-			scene.set('region', 'cube with a tunnel');
-			scene.set('show H₁ loops', true);
-			await wait(2);
-			scene.press('Hodge decompose ω = dα + δβ + h');
-			say(`The same three parts in a solid: gradient, curl and a <b>harmonic</b> part with neither divergence nor curl. On a region without holes it is zero. Here there is one, circulating around the tunnel: the first Betti number is 1, as the panel shows.`);
-			await wait(12);
+			stage.resetView();
+			stage.set3({ region: 'cube', degree: 1, field: 'rotation', part: 'harmonic', loops: true, grow: false });
+			say(`On the solid cube the swirl splits into a gradient and a curl part. The harmonic part is 0: ${tex`b_1 = 0`}, every closed form is exact.`);
+			await wait(6);
+			stage.set3({ region: 'tunnel', degree: 1, field: 'rotation', part: 'harmonic' });
+			say(`Drill a tunnel and the same split has a third part: a harmonic field with neither divergence nor curl, circulating round the tunnel. ${tex`b_1 = 1`}, the gold sliver in the panel's ${tex`\Omega^1`} bar.`);
+			await wait(10);
 		},
 	},
 ];

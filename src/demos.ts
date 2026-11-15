@@ -138,7 +138,6 @@ export const demos: DemoMeta[] = [
 		section: 'lab',
 		page: true,
 		partOf: 'forms',
-		load: scene('forms3d'),
 	},
 	{
 		name: 'zeta',
