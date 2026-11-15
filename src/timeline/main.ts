@@ -1,4 +1,5 @@
 import { deepFor, deeps, entryDemos, findEntry, results, thumbs } from '../content';
+import { labHref } from '../demos';
 import { mountNav } from '../nav';
 import { runThumbs, type Running } from '../overview/runner';
 import { entries, kindLabel, originLabel, type Area, type Entry, type Ladder, type Origin } from './entries';
@@ -111,7 +112,7 @@ function renderEntry(e: Entry): HTMLElement {
 	article.id = e.id;
 
 	// The thumbnail opens the deep dive if there is one, else the first lab demo
-	const href = deep ? `${BASE}deep/${deep.name}/` : demos.length ? `${BASE}lab/#${demos[0].name}` : '';
+	const href = deep ? `${BASE}deep/${deep.name}/` : demos.length ? labHref(demos[0]) : '';
 	const thumb = e.thumb ? thumbs[e.thumb] : undefined;
 	const ladder = RUNGS.map(([key, label, help], i) => `<span class="rung r${i} ${e.ladder[key] ? 'on' : ''}" title="${help}">${label}</span>`).join('');
 
@@ -129,7 +130,7 @@ function renderEntry(e: Entry): HTMLElement {
 				${e.caveat ? `<p class="caveat">${texify(e.caveat)}</p>` : ''}
 				<div class="links">
 					${deep ? `<a class="open" href="${BASE}deep/${deep.name}/">Deep dive →</a>` : ''}
-					${demos.map((d) => `<a class="open" href="${BASE}lab/#${d.name}">Open demo: ${d.title} →</a>`).join('')}
+					${demos.map((d) => `<a class="open" href="${labHref(d)}">Open demo: ${d.title} →</a>`).join('')}
 					${e.sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a>`).join('')}
 				</div>
 			</div>

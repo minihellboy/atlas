@@ -1,4 +1,5 @@
 import { deepDemos, deepEntry, deeps, findEntry, thumbs } from '../content';
+import { labHref } from '../demos';
 import { mountNav } from '../nav';
 import { runThumbs, type Running } from '../overview/runner';
 import { kindLabel } from '../timeline/entries';
@@ -65,7 +66,7 @@ for (const deep of [...deeps].sort((a, b) => b.date.localeCompare(a.date))) {
 			<div class="links">
 				<a class="open" href="${BASE}deep/${deep.name}/">Read →</a>
 				${cards.map((e) => `<a href="${BASE}timeline/#${e.id}">Timeline: ${e.title}</a>`).join('')}
-				${demos.map((d) => `<a href="${BASE}lab/#${d.name}">Lab: ${d.title}</a>`).join('')}
+				${demos.map((d) => `<a href="${labHref(d)}">Lab: ${d.title}</a>`).join('')}
 			</div>
 		</div>`;
 	if (entry) list.appendChild(row);

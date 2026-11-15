@@ -1,4 +1,5 @@
 import type { Thumb } from '../overview/thumbs/svg';
+import { labHref } from '../demos';
 import { deepDemos, deeps, findDeep, findEntry } from '../content';
 import type { Entry } from '../timeline/entries';
 import { gluePunctuation } from '../tex';
@@ -49,7 +50,7 @@ export function footHtml(name: string): string {
 		<div class="related">
 			${deep.kind === 'foundations' ? col('Foundations', [`<span>${deep.area ?? 'Background'}: classical mathematics behind the 2026 results</span>`]) : ''}
 			${col(deep.thread ? `Timeline · ${deep.thread}` : 'Timeline', cards.map((e) => `<a href="${BASE}timeline/#${e.id}">${e.title}</a>`))}
-			${col('In the lab', demos.map((d) => `<a href="${BASE}lab/#${d.name}">${d.title}</a>`))}
+			${col('In the lab', demos.map((d) => `<a href="${labHref(d)}">${d.title}</a>`))}
 			${col('Other deep dives', others.map((d) => `<a href="${BASE}deep/${d.name}/">${d.title}</a>`))}
 		</div>
 		<a class="back" href="${BASE}deep/">← All deep dives</a>

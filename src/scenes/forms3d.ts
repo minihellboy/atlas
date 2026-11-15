@@ -516,7 +516,6 @@ export const setup: DemoSetup = ({ scene, camera, controls, gui }) => {
 		}
 		if (notice) lines_.push(`<span style="color:#f07a6e">${notice}</span>`);
 		lines_.push(`<span style="color:#999">${note}</span>`);
-		lines_.push(`${MINOR}<span style="color:#999">The same calculus on surfaces, with the monopole on S²: <a href="#forms" style="pointer-events:auto;color:#6fb3f2">#forms</a></span>`);
 		caption.innerHTML = lines_.filter((l) => !(narrow && l.startsWith(MINOR))).map((l) => l.replace(MINOR, '')).join('<br>');
 	}
 

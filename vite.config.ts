@@ -20,6 +20,11 @@ export default defineConfig({
             .filter((d) => d.isDirectory())
             .map((d) => [`deep-${d.name}`, resolve(import.meta.dirname, 'deep', d.name, 'index.html')]),
         ),
+        ...Object.fromEntries(
+          readdirSync(resolve(import.meta.dirname, 'lab'), { withFileTypes: true })
+            .filter((d) => d.isDirectory())
+            .map((d) => [`lab-${d.name}`, resolve(import.meta.dirname, 'lab', d.name, 'index.html')]),
+        ),
       },
     },
   },

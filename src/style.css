@@ -50,3 +50,106 @@ canvas {
     height: auto !important;
   }
 }
+
+/* Embedded as the stage of a lab page (?embed): no caption, and the control
+   panel in the site's colours and type */
+body.embed #info {
+  display: none;
+}
+
+body.embed {
+  background: #0b0b0f;
+}
+
+.lil-gui {
+  --background-color: rgba(17, 17, 23, 0.94);
+  --text-color: #c8c8d4;
+  --title-background-color: #0e0e14;
+  --title-text-color: #e4e4ee;
+  --widget-color: #23232d;
+  --hover-color: #2c2c38;
+  --focus-color: #3a3a4a;
+  --number-color: #f2c14e;
+  --string-color: #5fd3a6;
+  --font-family: system-ui, sans-serif;
+  --font-family-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-size: 12px;
+  --input-font-size: 12px;
+  --widget-height: 22px;
+  --name-width: 46%;
+  --padding: 8px;
+  --spacing: 6px;
+  --widget-border-radius: 4px;
+  --slider-knob-width: 3px;
+  --checkbox-size: 16px;
+  --width: 272px;
+  border: 1px solid #23232d;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lil-gui.lil-root > .lil-title {
+  color: #8a8a9a;
+  font: 10px ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lil-gui .lil-gui > .lil-title {
+  color: #e4e4ee;
+  font: 13px Georgia, 'Iowan Old Style', serif;
+}
+
+.lil-gui .lil-controller.lil-number .lil-slider {
+  height: 6px;
+  align-self: center;
+  border-radius: 3px;
+  background: #2c2c38;
+}
+
+.lil-gui .lil-controller.lil-number .lil-fill {
+  background: #f2c14e;
+  border-right-color: #ffe2a0;
+  border-radius: 3px 0 0 3px;
+}
+
+.lil-gui .lil-controller button {
+  border: 1px solid #2c2c38;
+  border-radius: 11px;
+  background: transparent;
+  color: #c8c8d4;
+}
+
+.lil-gui .lil-controller button:hover {
+  border-color: #4a4a60;
+  background: transparent;
+  color: #fff;
+}
+
+.lil-gui input[type='checkbox'] {
+  border: 1px solid #3a3a4a;
+  background: transparent;
+}
+
+.lil-gui input[type='checkbox']:checked {
+  border-color: #f2c14e;
+  color: #f2c14e;
+}
+
+.lil-gui .lil-controller.lil-disabled {
+  opacity: 0.8;
+}
+
+body.embed .lil-gui.lil-auto-place,
+body.embed .lil-gui.autoPlace {
+  top: 8px !important;
+  right: 8px;
+  max-height: calc(100% - 16px) !important;
+}
+
+/* Scene overlays were placed below the nav bar; in the embedded stage there is none */
+body.embed > div[style*='top: 46px'],
+body.embed > div[style*='top: 48px'],
+body.embed > div[style*='top: 44px'] {
+  top: 8px !important;
+}

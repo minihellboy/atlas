@@ -1,0 +1,494 @@
+/* Lab pages with their own layout (lab/<name>/): a full-height stage of
+   linked views under the nav bar, notes below. Colours and the .controls row
+   come from deep/deep.css */
+
+.lab-page {
+  padding-top: 36px;
+}
+
+.lab-top {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 36px);
+  min-height: 560px;
+}
+
+.lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 12px 18px 10px;
+}
+
+.lab-head h1 {
+  margin: 0;
+  color: #f0f0f6;
+  font: 21px var(--serif);
+}
+
+.lab-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.lab-status {
+  margin-left: auto;
+  color: var(--dim);
+  font: 11px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 12px;
+  padding: 0 12px 12px;
+}
+
+.lab-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lab-panel.base {
+  overflow-y: auto;
+}
+
+.lab-panel-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lab-panel-head b {
+  color: var(--accent);
+  font-weight: normal;
+}
+
+.view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.view.square {
+  flex: none;
+  aspect-ratio: 1;
+}
+
+.view canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  touch-action: none;
+}
+
+.view .tag {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.view .tag b {
+  color: var(--accent);
+  font-weight: normal;
+}
+
+.lab-panel .controls {
+  padding: 8px 14px;
+}
+
+.lab-panel .controls input[type='range'] {
+  width: 110px;
+}
+
+.controls select {
+  padding: 3px 6px;
+  border: 1px solid #2c2c38;
+  border-radius: 6px;
+  background: #15151c;
+  color: #e4e4ee;
+  font: 12px system-ui, sans-serif;
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.controls [hidden] {
+  display: none;
+}
+
+/* Hover readout under the base sphere */
+.probe {
+  min-height: 92px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.probe .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.probe .row b {
+  color: #f0f0f6;
+  font-weight: 600;
+}
+
+.probe .swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #08080c;
+}
+
+.probe .note,
+.probe .hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend {
+  margin: 0;
+  padding: 10px 14px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* --- Sections below the stage ------------------------------------------------- */
+
+.lab-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 30px 30px 10px;
+}
+
+.lab-section h2 {
+  margin: 0 0 10px;
+  color: #f0f0f6;
+  font: 21px var(--serif);
+}
+
+.lab-section p,
+.lab-section li,
+.lab-section dd {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.lab-lead {
+  max-width: 760px;
+  margin: 0 0 16px;
+  color: var(--muted) !important;
+}
+
+.lab-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.lab-figures .fig {
+  max-width: none;
+}
+
+/* Try cards */
+.try-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.try-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.try-card h3 {
+  margin: 0;
+  color: #f0f0f6;
+  font: 16px var(--serif);
+}
+
+.try-card p {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.try-button {
+  align-self: flex-start;
+  padding: 5px 13px;
+  border: 1px solid #4a3f22;
+  border-radius: 14px;
+  background: rgba(242, 193, 78, 0.08);
+  color: var(--accent);
+  font: 12px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.try-button:hover {
+  background: rgba(242, 193, 78, 0.16);
+}
+
+.try-button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0b0f;
+}
+
+/* Caption over the main view while a Try runs */
+.try-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: min(600px, calc(100% - 24px));
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: rgba(11, 11, 16, 0.9);
+  border: 1px solid #2c2c38;
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.try-caption[hidden] {
+  display: none;
+}
+
+.try-caption b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.try-caption button {
+  flex: none;
+  padding: 2px 10px;
+  border: 1px solid #2c2c38;
+  border-radius: 12px;
+  background: transparent;
+  color: #c8c8d4;
+  font: 12px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* Connections */
+.connections dl {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 6px 20px;
+  margin: 0 0 50px;
+}
+
+.connections dt {
+  padding-top: 3px;
+  color: var(--accent);
+  font: 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.connections dd {
+  margin: 0 0 14px;
+}
+
+/* --- Phones and narrow windows ------------------------------------------------ */
+
+@media (max-width: 860px) {
+  .lab-top {
+    height: auto;
+    min-height: 0;
+  }
+
+  .lab-status {
+    margin-left: 0;
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-panel.total .view {
+    flex: none;
+    height: 62vh;
+    min-height: 320px;
+  }
+
+  .lab-panel.base {
+    overflow: visible;
+  }
+
+  .view.square {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .lab-section {
+    padding: 22px 16px 6px;
+  }
+
+  .lab-notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .connections dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .try-caption {
+    font-size: 12px;
+  }
+}
+
+/* --- Pages built by shell.ts: the scene embedded as the stage -------------------- */
+
+.view.frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0b0b0f;
+}
+
+.view.frame .tag {
+  max-width: calc(100% - 320px);
+  padding: 3px 8px;
+  background: rgba(11, 11, 16, 0.7);
+  border-radius: 6px;
+}
+
+.lab-panel .controls > span {
+  color: var(--dim);
+}
+
+.key {
+  margin: 0;
+  padding: 2px 14px 10px;
+  list-style: none;
+}
+
+.key li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 5px 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.key i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #08080c;
+  align-self: flex-start;
+}
+
+.legend.plain {
+  border-top: 0;
+  padding-top: 2px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.lab-results .lab-result {
+  max-width: 900px;
+  margin: 0 0 14px;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.lab-result h3 {
+  margin: 0 0 6px;
+  font: 17px var(--serif);
+}
+
+.lab-result h3 a {
+  color: #f0f0f6;
+  text-decoration: none;
+}
+
+.lab-result p {
+  margin: 0 0 8px;
+}
+
+.lab-result .who,
+.lab-result .links {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.lab-result .ladder {
+  margin: 8px 0;
+}
+
+@media (max-width: 860px) {
+  .view.frame {
+    flex: none;
+    height: 70vh;
+    min-height: 380px;
+  }
+
+  .view.frame .tag {
+    display: none;
+  }
+}
+
+/* In an embedded stage the scene keeps its own readouts along the bottom, so
+   the Try caption sits under the tag at the top left */
+.view.frame .try-caption {
+  top: 44px;
+  bottom: auto;
+  max-width: min(520px, calc(100% - 320px));
+}
+
+@media (max-width: 860px) {
+  .view.frame .try-caption {
+    top: 8px;
+    max-width: calc(100% - 24px);
+  }
+}
