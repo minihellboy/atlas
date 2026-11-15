@@ -273,14 +273,19 @@ export function mountStage(): SlerpStage {
 			rebuild();
 			dirty = false;
 		}
-		frame();
+		// The probe (KaTeX) and the axis line change only with the state
+		const key = `${state.a}|${state.b}|${state.method}|${state.t}|${state.shortWay}|${state.centred}|${state.compare}`;
+		if (key !== lastKey) {
+			frame();
+			lastKey = key;
+		}
 		for (const v of [left, right]) {
 			v.controls.update();
 			v.renderer.render(v.scene, v.camera);
 		}
 		requestAnimationFrame(loop);
 	};
-	let last = performance.now(), direction = 1;
+	let last = performance.now(), direction = 1, lastKey = '';
 
 	// --- controls -----------------------------------------------------------------------
 	const oc = document.getElementById('object-controls')!, bc = document.getElementById('ball-controls')!;

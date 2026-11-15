@@ -2,28 +2,13 @@ import * as THREE from 'three';
 import { tex } from '../../tex';
 import { fromLatLon } from './fibration';
 import { torusOf } from './math';
+import { linear, type Try } from '../tries';
 import type { FiberGroup, Stage } from './stage';
 
 // "Try" cards: each runs a short script on the stage (adds and moves fibres,
-// highlights, turns the views) with a caption saying what to look at. Any
-// real input on the stage, another Try, or the caption's stop button ends the
-// running script and leaves the stage as it is.
+// highlights, turns the views) with a caption saying what to look at. They
+// run through the shared runner in src/lab/tries.ts.
 
-interface Ctx {
-	say(html: string): void;
-	wait(seconds: number): Promise<void>;
-	tween(seconds: number, f: (t: number) => void, ease?: (t: number) => number): Promise<void>;
-}
-
-interface Try {
-	title: string;
-	text: string;
-	run(stage: Stage, ctx: Ctx): Promise<void>;
-}
-
-const CANCEL = Symbol('cancel');
-const smooth = (t: number): number => t * t * (3 - 2 * t);
-const linear = (t: number): number => t;
 const rad = THREE.MathUtils.degToRad;
 const ll = (latDeg: number, lonDeg: number): THREE.Vector3 => fromLatLon(latDeg, rad(lonDeg));
 
@@ -35,7 +20,7 @@ function latitudeRing(latDeg: number, n: number, lon0 = 0): { points: THREE.Vect
 	};
 }
 
-const TRIES: Try[] = [
+const TRIES: Try<Stage>[] = [
 	{
 		title: 'One point, one circle',
 		text: 'All the rotations that point the z axis at one spot form a circle. Watch it grow as the spot climbs to the north pole.',
@@ -211,87 +196,4 @@ const TRIES: Try[] = [
 	},
 ];
 
-export function mountTries(stage: Stage, host: HTMLElement): void {
-	let token = 0;
-	let active: HTMLButtonElement | null = null;
-	const setActive = (b: HTMLButtonElement | null): void => {
-		if (active) {
-			active.classList.remove('on');
-			active.textContent = '▶ Try';
-		}
-		active = b;
-		if (b) {
-			b.classList.add('on');
-			b.textContent = '■ Stop';
-		}
-	};
-	const stop = (): void => {
-		token++;
-		stage.caption(null);
-		setActive(null);
-	};
-	stage.onUser(stop);
-
-	async function start(t: Try, b: HTMLButtonElement): Promise<void> {
-		const my = ++token;
-		setActive(b);
-		const top = stage.root.getBoundingClientRect().top;
-		if (top < -40 || top > innerHeight * 0.5) scrollTo({ top: 0, behavior: 'smooth' });
-
-		const check = (): void => {
-			if (my !== token) throw CANCEL;
-		};
-		const ctx: Ctx = {
-			say(html) {
-				check();
-				stage.caption(`<b>${t.title}</b> · ${html}`, stop);
-			},
-			wait: (seconds) =>
-				new Promise((resolve, reject) => {
-					setTimeout(() => (my === token ? resolve() : reject(CANCEL)), seconds * 1000);
-				}),
-			tween: (seconds, f, ease = smooth) =>
-				new Promise((resolve, reject) => {
-					const t0 = performance.now();
-					const step = (now: number): void => {
-						if (my !== token) return reject(CANCEL);
-						const u = Math.min(1, (now - t0) / (seconds * 1000));
-						f(ease(u));
-						if (u < 1) requestAnimationFrame(step);
-						else resolve();
-					};
-					requestAnimationFrame(step);
-				}),
-		};
-
-		try {
-			await t.run(stage, ctx);
-			if (my !== token) return;
-			setActive(null);
-			// Leave the last caption up for a moment
-			await ctx.wait(6);
-			stage.caption(null);
-		} catch (error) {
-			if (error !== CANCEL) {
-				console.error(error);
-				if (my === token) stop();
-			}
-		}
-	}
-
-	for (const t of TRIES) {
-		const card = document.createElement('article');
-		card.className = 'try-card';
-		card.innerHTML = `<h3>${t.title}</h3><p>${t.text}</p>`;
-		const b = document.createElement('button');
-		b.type = 'button';
-		b.className = 'try-button';
-		b.textContent = '▶ Try';
-		b.addEventListener('click', () => {
-			if (active === b) stop();
-			else void start(t, b);
-		});
-		card.appendChild(b);
-		host.appendChild(card);
-	}
-}
+export const HOPF_TRIES = TRIES;

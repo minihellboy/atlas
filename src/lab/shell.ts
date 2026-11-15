@@ -106,11 +106,13 @@ const frame = view.querySelector('iframe')!;
 const users: (() => void)[] = [];
 const bridge = (): LabBridge | undefined => (frame.contentWindow as (Window & { __lab?: LabBridge }) | null)?.__lab;
 // The scene sets window.__lab once it is running; a reload replaces it
+// Bridges of documents that a reset is unloading
+const stale = new WeakSet<LabBridge>();
 function lab(): Promise<LabBridge> {
 	return new Promise((resolve) => {
 		const poll = (): void => {
 			const b = bridge();
-			if (b) {
+			if (b && !stale.has(b)) {
 				if (!hooked.has(b)) {
 					hooked.add(b);
 					b.onUser(() => users.forEach((f) => f()));
@@ -128,10 +130,15 @@ const stage: FrameStage = { root: view, caption: captionBox(view), onUser: (f) =
 
 app.querySelector('#frame-reset')!.addEventListener('click', () => {
 	users.forEach((f) => f());
+	const old = bridge();
+	if (old) stale.add(old);
 	frame.contentWindow?.location.reload();
 	void lab();
 });
-app.querySelector('#frame-full')!.addEventListener('click', () => void frame.requestFullscreen());
+// Not every browser lets an element go full screen (iPhone Safari does not)
+const full = app.querySelector<HTMLButtonElement>('#frame-full')!;
+if (typeof frame.requestFullscreen !== 'function') full.hidden = true;
+else full.addEventListener('click', () => void frame.requestFullscreen().catch(() => {}));
 
 if (page.tries?.length) mountTries(stage, app.querySelector<HTMLElement>('.try-grid')!, page.tries);
 for (const [id, mount] of page.figures ?? []) mountFigure(id, mount);

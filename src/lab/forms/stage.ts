@@ -715,7 +715,8 @@ export function mountStage(): FormsStage {
 			root = nearestVertex(h.p, h.t);
 			tc = D.treeCotree(mesh, root);
 			basis = null;
-			draw();
+			if (params.form.startsWith('h:')) compute();
+			else draw();
 		}
 	});
 	function updateStroke(): void {

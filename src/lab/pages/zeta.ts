@@ -45,10 +45,9 @@ export const page: LabPage = {
 			<p>The picture is a <b>domain colouring</b>. A zero of a holomorphic function is a point where ${tex`\log|f| \to -\infty`} and around which the phase winds once, so it shows as a pit with a full colour wheel around it. Counting the windings of the phase around a rectangle counts the zeros inside: the argument principle.</p>`],
 		['Why the position of the zeros matters', `
 			<p>The explicit formula writes the count of primes up to ${tex`x`} as a main term minus a sum of oscillations ${tex`x^{\rho}`}, one for each zero ${tex`\rho`}. A zero with real part ${tex`\beta`} contributes an error of size ${tex`x^{\beta}`}. So the prime number theorem is the statement that no zero has real part 1; the Riemann hypothesis, all real parts ${tex`\tfrac12`}, is the best possible error ${tex`\sqrt x`}; and a zero-free strip ${tex`\operatorname{Re} s > 1 - a`} gives an error ${tex`x^{1-a}`}.</p>
-			<p>Two different questions are on the timeline. One is a <b>zero-free strip</b>, the subject of ${deep('quasirh', 'the quasi-RH deep dive')}. The other is the <b>proportion of zeros on the line</b>: Hardy showed in 1914 that infinitely many are, Selberg a positive proportion, Levinson more than a third; the 2026 result raises the proven share from about 41.6% to 67.25%.</p>`],
+			<p>Two different questions are on the timeline. One is a <b>zero-free strip</b>: no zeros with real part beyond some fixed bound. The other is the <b>proportion of zeros on the line</b>: Hardy showed in 1914 that infinitely many are, Selberg a positive proportion, Levinson more than a third; the 2026 result raises the proven share from about 41.6% to 67.25%.</p>`],
 	],
 	connections: [
-		['The proofs', `${deep('quasirh', 'The quasi-Riemann hypothesis')} follows the two 2026 arguments and the scope of their Lean statements.`],
 		['Primes', `${deep('primegaps', 'Large gaps between primes')} sieves for stretches without primes; ${deep('elliptic', 'the rank 31 page')} uses the zeta functions of curves.`],
 		['Landscapes of analytic functions', `${lab('sendov')} and ${lab('crouzeix')} draw ${tex`\log|p|`} and ${tex`|p|`} for polynomials in the same way.`],
 	],

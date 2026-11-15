@@ -1,7 +1,7 @@
 // "Try" cards for lab pages: each runs a short script on the page's stage with
 // a caption saying what to look at. Any real input on the stage, another Try,
 // or the caption's stop button ends the running script and leaves the stage as
-// it is. (The Hopf page has its own copy of this runner, written first.)
+// it is.
 
 export interface TryStage {
 	root: HTMLElement;
@@ -55,8 +55,8 @@ export function mountTries<S extends TryStage>(stage: S, host: HTMLElement, trie
 			b.textContent = '■ Stop';
 		}
 	};
+	// Also after a script has finished, while its last caption is still up
 	const stop = (): void => {
-		if (!active) return;
 		token++;
 		stage.caption(null);
 		setActive(null);
@@ -71,6 +71,19 @@ export function mountTries<S extends TryStage>(stage: S, host: HTMLElement, trie
 		const check = (): void => {
 			if (my !== token) throw CANCEL;
 		};
+		// The stage as the script sees it: anything it awaits on the stage (the
+		// embedded scene's bridge, say) checks on resolving that this Try is still
+		// the running one, so a script stopped while waiting does not go on
+		const guarded = new Proxy(stage, {
+			get(target, key, receiver) {
+				const v = Reflect.get(target, key, receiver);
+				if (typeof v !== 'function') return v;
+				return (...args: unknown[]) => {
+					const r = v.apply(target, args);
+					return r instanceof Promise ? r.then((x) => (check(), x)) : r;
+				};
+			},
+		});
 		const ctx: TryCtx = {
 			say(html) {
 				check();
@@ -94,7 +107,7 @@ export function mountTries<S extends TryStage>(stage: S, host: HTMLElement, trie
 				}),
 		};
 		try {
-			await t.run(stage, ctx);
+			await t.run(guarded, ctx);
 			if (my !== token) return;
 			setActive(null);
 			await ctx.wait(6); // leave the last caption up for a moment

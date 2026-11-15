@@ -783,6 +783,9 @@ export function mountStage(): Stage {
 		root: document.querySelector<HTMLElement>('.stage')!,
 		clear() {
 			userGroups.length = 0;
+			this.setTracer(false);
+			this.setRotate(false);
+			this.setAngle(0);
 			this.setPreset('empty');
 		},
 		setPreset(preset, opts = {}) {

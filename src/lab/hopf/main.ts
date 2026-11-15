@@ -9,7 +9,8 @@ import { rollFigure } from './figures/roll';
 import { stereoFigure } from './figures/stereo';
 import { toriFigure } from './figures/tori';
 import { mountStage } from './stage';
-import { mountTries } from './tries';
+import { mountTries } from '../tries';
+import { HOPF_TRIES } from './tries';
 import '../../deep/deep.css';
 import '../lab.css';
 
@@ -94,7 +95,7 @@ app.innerHTML = `
 	</div>`;
 
 const stage = mountStage();
-mountTries(stage, app.querySelector<HTMLElement>('.try-grid')!);
+mountTries(stage, app.querySelector<HTMLElement>('.try-grid')!, HOPF_TRIES);
 mountFigure('fig-roll', rollFigure);
 mountFigure('fig-stereo', stereoFigure);
 mountFigure('fig-tori', toriFigure);

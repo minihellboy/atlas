@@ -14,8 +14,9 @@ const embed = new URLSearchParams(location.search).has('embed');
 const current = findDemo(location.hash.slice(1)) ?? demos[0];
 
 // Demos with their own page keep their old #name links working
-if (current.page && !embed) {
-	location.replace(labHref(current));
+// (and a demo without a scene module has nothing to embed)
+if ((current.page && !embed) || !current.load) {
+	(embed ? window.top ?? window : window).location.replace(labHref(current));
 	await new Promise(() => {}); // build nothing while the browser navigates away
 }
 
@@ -52,7 +53,7 @@ window.addEventListener('resize', () => {
 
 // --- Load demo and run loop --------------------------------------------------
 
-const { setup } = await current.load!();
+const { setup } = await current.load!(); // demos without one were sent to their page above
 const demo = setup({ renderer, scene, camera, controls, gui });
 
 // On phones the panel would cover most of the scene: start it collapsed
