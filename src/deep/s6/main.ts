@@ -82,7 +82,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#s6">Timeline 2026</a> · Deep dive · Geometry · 24 August 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#s6">Timeline</a> · Deep dive · Geometry · 24 August 2026</p>
 			<h1>Is the 6-sphere complex?</h1>
 			<p class="dek">Only two spheres can turn every tangent vector by a right angle in a consistent way: ${tex`S^2`}, using quaternions, and ${tex`S^6`}, using octonions. On ${tex`S^2`} that rotation comes from complex coordinates. Whether ${tex`S^6`} has complex coordinates at all is a question Heinz Hopf asked in the 1940s. In August 2026 a construction answered yes, by a route that never touches the octonions. The first half of this page builds the octonionic structure and computes the tensor that keeps it from being complex. The second half follows the new construction step by step, an elliptic surface turned into a threefold fibred by tori, and redoes its integer computations.</p>
 			<dl class="facts">

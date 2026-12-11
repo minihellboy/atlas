@@ -53,7 +53,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#flt">Timeline 2026</a> · Deep dive · Number theory · 4 September 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#flt">Timeline</a> · Deep dive · Number theory · 4 September 2026</p>
 			<h1>Fermat’s Last Theorem, end to end</h1>
 			<p class="dek">Fermat’s claim is about whole numbers. Its proof, completed by Wiles and Taylor in 1994, goes through elliptic curves, Galois representations and modular forms. In September 2026 that proof was announced as completely machine-checked in Lean. This page walks the architecture of the argument, computing a working example of every step, and then says exactly what the formalization covers.</p>
 			<dl class="facts">

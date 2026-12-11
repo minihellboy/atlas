@@ -21,8 +21,15 @@ const month = (date: string): number => Number(date.slice(5, 7)) - 1;
 const day = (date: string): number => Number(date.slice(8, 10));
 const dateLabel = (e: Entry): string => (e.approx ? MONTHS[month(e.date)].slice(0, 3) : `${MONTHS[month(e.date)].slice(0, 3)} ${day(e.date)}`);
 
-// Position in the year, 0..1, for the ribbon
-const yearPos = (date: string): number => (month(date) + (day(date) - 0.5) / 31) / 12;
+// The ribbon covers whole years, from the first entry's year to the last's;
+// with one year it is January to December as before
+const Y0 = Number(sorted[0].date.slice(0, 4));
+const NYEARS = Number(sorted[sorted.length - 1].date.slice(0, 4)) - Y0 + 1;
+const MULTI = NYEARS > 1;
+
+// Position on the ribbon, 0..1
+const yearPos = (date: string): number => ((Number(date.slice(0, 4)) - Y0) * 12 + month(date) + (day(date) - 0.5) / 31) / (12 * NYEARS);
+const onRibbon = (date: string): boolean => yearPos(date) >= 0 && yearPos(date) <= 1;
 
 const RUNGS: [keyof Ladder, string, string][] = [
 	['announced', 'announced', 'preprint, announcement or public post'],
@@ -38,13 +45,21 @@ const ORIGINS: Origin[] = ['human', 'ai-assisted', 'ai'];
 
 const count = (pred: (e: Entry) => boolean): number => results.filter(pred).length;
 
+// "January – October 2026", or "November 2026 – February 2027" across years
+const year = (date: string): string => date.slice(0, 4);
+const first = sorted[0].date, last = sorted[sorted.length - 1].date;
+const span = year(first) === year(last)
+	? `${MONTHS[month(first)]} – ${MONTHS[month(last)]} ${year(last)}`
+	: `${MONTHS[month(first)]} ${year(first)} – ${MONTHS[month(last)]} ${year(last)}`;
+const years = year(first) === year(last) ? year(first) : `${year(first)}–${year(last)}`;
+
 const app = document.getElementById('app')!;
 app.innerHTML = `
 	<header class="hero">
 		<div class="hero-text">
-			<p class="eyebrow">Timeline · January – October 2026</p>
-			<h1>A year of proofs</h1>
-			<p class="lede">${results.length} results from 2026, each with where it stands: announced, checked by experts, machine-checked in Lean, or published.
+			<p class="eyebrow">Timeline · ${span}</p>
+			<h1>Recent proofs</h1>
+			<p class="lede">${results.length} results from ${years}, each with where it stands: announced, checked by experts, machine-checked in Lean, or published.
 			${count((e) => !!e.demos?.length)} have an interactive demo in the lab, ${count((e) => deepsFor(e.id).length > 0)} a <a href="${BASE}deep/">deep dive</a>. ${count((e) => e.origin !== 'human')} involved AI.</p>
 		</div>
 		<div class="ladder-legend">
@@ -53,8 +68,12 @@ app.innerHTML = `
 	</header>
 	<div class="ribbon">
 		<div class="track">
-			${MONTHS.map((m, i) => `<span class="month" style="left:${(i / 12) * 100}%">${m.slice(0, 3)}</span>`).join('')}
-			${TODAY.startsWith('2026') ? `<span class="today" style="left:${yearPos(TODAY) * 100}%" title="today, ${TODAY}"></span>` : ''}
+			${Array.from({ length: 12 * NYEARS }, (_, i) => i)
+				// with several years, label January (with its year) and every third month
+				.filter((i) => !MULTI || i % 3 === 0)
+				.map((i) => `<span class="month" style="left:${(i / (12 * NYEARS)) * 100}%">${MULTI && i % 12 === 0 ? `${MONTHS[0].slice(0, 3)} ${Y0 + i / 12}` : MONTHS[i % 12].slice(0, 3)}</span>`)
+				.join('')}
+			${onRibbon(TODAY) ? `<span class="today" style="left:${yearPos(TODAY) * 100}%" title="today, ${TODAY}"></span>` : ''}
 			<span class="cursor"></span>
 		</div>
 		<div class="filters">
@@ -76,14 +95,14 @@ const cards = new Map<string, HTMLElement>();
 // Entries on the same day sit side by side in the ribbon
 const sameDay = new Map<string, number>();
 
-let currentMonth = -1;
+let currentMonth = '';
 for (const e of sorted) {
 	const m = month(e.date);
-	if (m !== currentMonth) {
-		currentMonth = m;
+	if (e.date.slice(0, 7) !== currentMonth) {
+		currentMonth = e.date.slice(0, 7);
 		const h = document.createElement('h2');
 		h.className = 'month-head';
-		h.innerHTML = `<span>${MONTHS[m]}</span>`;
+		h.innerHTML = `<span>${MONTHS[m]}${MULTI ? ` ${e.date.slice(0, 4)}` : ''}</span>`;
 		h.dataset.month = String(m);
 		spine.appendChild(h);
 	}

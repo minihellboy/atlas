@@ -183,7 +183,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#localsmoothing">Timeline 2026</a> · Deep dive · Analysis · 26 October 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#localsmoothing">Timeline</a> · Deep dive · Analysis · 26 October 2026</p>
 			<h1>Local smoothing in every dimension</h1>
 			<p class="dek">Send a wave inwards from a sphere and it piles up at the centre: at the instant of focus its ${tex`L^p`} norm can be far larger than it was. Averaged over a stretch of time the damage is smaller, and in 1991 Christopher Sogge conjectured exactly how much smaller. On 26 October 2026 OpenAI announced a 59-page proof in every dimension, from which the Bochner–Riesz and Kakeya conjectures and most of Fourier restriction follow. Six headline statements are checked in Lean; the paper has not been refereed.</p>
 			<dl class="facts">

@@ -26,7 +26,7 @@ const app = document.getElementById('app')!;
 app.innerHTML = `
 	<header>
 		<h1>Atlas</h1>
-		<p>${deeps.length} deep dives, ${classical.length + recent.length} interactive three.js demos and a timeline of ${results.length} results from 2026: from rotations and the Hopf fibration to this year's research news.</p>
+		<p>${deeps.length} deep dives, ${classical.length + recent.length} interactive three.js demos and a timeline of ${results.length} recent results: from rotations and the Hopf fibration to current research news.</p>
 		<div class="legend">
 			<span class="badge classical">classical</span>
 			<span class="badge preprint">preprint</span>
@@ -42,12 +42,12 @@ app.innerHTML = `
 	<section id="demos">
 		<h2 class="band">Lab · classical<span>${classical.length} demos</span></h2>
 		<div class="grid classical"></div>
-		<h2 class="band">Lab · from the 2026 timeline<span>${recent.length} demos</span></h2>
+		<h2 class="band">Lab · from the timeline<span>${recent.length} demos</span></h2>
 		<div class="grid recent"></div>
 	</section>
 
 	<section id="timeline">
-		<h2 class="band"><a href="${BASE}timeline/">Timeline 2026</a><span>${results.length} results · ${results.filter((e) => e.origin !== 'human').length} involved AI</span></h2>
+		<h2 class="band"><a href="${BASE}timeline/">Timeline</a><span>${results.length} results · ${results.filter((e) => e.origin !== 'human').length} involved AI</span></h2>
 		<a class="strip" href="${BASE}timeline/">
 			${MONTHS.map((m, i) => `<span class="month" style="left:${(i / 12) * 100}%">${m}</span>`).join('')}
 		</a>

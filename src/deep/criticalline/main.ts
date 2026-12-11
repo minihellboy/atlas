@@ -71,7 +71,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#zeros">Timeline 2026</a> · Deep dive · Number theory · August 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#zeros">Timeline</a> · Deep dive · Number theory · August 2026</p>
 			<h1>Two thirds of the zeros on the critical line</h1>
 			<p class="dek">The Riemann hypothesis says that every nontrivial zero of ${tex`\zeta(s)`} has real part exactly ${tex`\tfrac12`}. What can be proved is a proportion. From 1974 to 2020 the proportion was pushed from one third to just over five twelfths by Levinson's mollifier method. In August 2026 a different route, Montgomery's 1973 pair-correlation argument, was made to work without assuming the Riemann hypothesis, and gave two thirds. The argument was found and first written by Claude; Levent Alpöge and Ralph Furman verified it and are the paper's authors. This page builds both methods from Hardy's function up and computes each step.</p>
 			<dl class="facts">

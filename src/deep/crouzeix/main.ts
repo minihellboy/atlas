@@ -65,7 +65,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#crouzeix">Timeline 2026</a> · Deep dive · Matrix analysis · July 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#crouzeix">Timeline</a> · Deep dive · Matrix analysis · July 2026</p>
 			<h1>Crouzeix’s conjecture: what the numerical range controls</h1>
 			<p class="dek">For a normal matrix the largest value of ${tex`|p|`} on the eigenvalues is exactly ${tex`\|p(A)\|`}. For a non-normal matrix the eigenvalues can say nothing at all: a nilpotent matrix has only the eigenvalue 0 and can still have powers of norm one. In 2004 Michel Crouzeix conjectured that the numerical range ${tex`W(A)`} always does the job, with a factor of at most 2. This page computes the regions involved (spectrum, pseudospectra, numerical range), shows what they predict for ${tex`e^{tA}`} and ${tex`A^k`}, and then follows the argument from Crouzeix and Palencia's ${tex`1 + \sqrt2`} to the two 2026 proofs of the constant 2.</p>
 			<dl class="facts">

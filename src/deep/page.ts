@@ -48,7 +48,7 @@ export function footHtml(name: string): string {
 	return `
 	<footer class="deep-foot">
 		<div class="related">
-			${deep.kind === 'foundations' ? col('Foundations', [`<span>${deep.area ?? 'Background'}: classical mathematics behind the 2026 results</span>`]) : ''}
+			${deep.kind === 'foundations' ? col('Foundations', [`<span>${deep.area ?? 'Background'}: classical mathematics behind the timeline’s results</span>`]) : ''}
 			${col(deep.thread ? `Timeline · ${deep.thread}` : 'Timeline', cards.map((e) => `<a href="${BASE}timeline/#${e.id}">${e.title}</a>`))}
 			${col('In the lab', demos.map((d) => `<a href="${labHref(d)}">${d.title}</a>`))}
 			${col('Other deep dives', others.map((d) => `<a href="${BASE}deep/${d.name}/">${d.title}</a>`))}

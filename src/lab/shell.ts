@@ -79,7 +79,7 @@ app.innerHTML = `
 
 		${entries.length ? `
 		<section class="lab-section lab-results">
-			<h2>On the 2026 timeline</h2>
+			<h2>On the timeline</h2>
 			${entries.map((e) => {
 				const dives = deepsFor(e.id);
 				return `<article class="lab-result">

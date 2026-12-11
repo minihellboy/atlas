@@ -53,7 +53,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#unitdistance">Timeline 2026</a> · Deep dive · Combinatorics · May 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#unitdistance">Timeline</a> · Deep dive · Combinatorics · May 2026</p>
 			<h1>The unit distance conjecture falls</h1>
 			<p class="dek">How many pairs among ${n} points in the plane can be exactly one apart? For eighty years the square grid, rescaled by a number with many representations as a sum of two squares, was believed to be essentially the best. In May 2026 a reasoning model at OpenAI found point sets that beat every grid by a fixed power of ${n}. They are shadows of lattices in number fields of ever larger degree.</p>
 			<dl class="facts">

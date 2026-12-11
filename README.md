@@ -40,7 +40,7 @@ Live at <https://minihellboy.github.io/atlas/>.
     pattern), clifford (two mirrors make a rotation; drift of matrices against rotors in single
     precision), hopf8 (orbits against fibres over ℂ, ℍ, 𝕆), crouzeix (the elliptical range theorem
     for 2 × 2 matrices), sendov (ten thousand random polynomials against the bound).
-- `/timeline/` – 2026 in proofs: a dated list of recent results, each with a status ladder
+- `/timeline/` – the timeline: a dated list of recent results, each with a status ladder
   (announced → checked → Lean → published), human vs AI-assisted, sources, a live thumbnail and
   links to its lab demos and deep dive. Several entries telling one story (the Navier–Stokes saga)
   form a thread; an `aside` comments on a thread and is not counted as a result. Data in

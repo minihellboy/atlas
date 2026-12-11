@@ -48,7 +48,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#e8">Timeline 2026</a> · Deep dive · Geometry &amp; algebra · March 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#e8">Timeline</a> · Deep dive · Geometry &amp; algebra · March 2026</p>
 			<h1>Why E₈?</h1>
 			<p class="dek">In 2016 Maryna Viazovska proved that the ${tex`E_8`} lattice packs spheres in eight dimensions as densely as anything can, and with Cohn, Kumar, Miller and Radchenko did the same for the Leech lattice in twenty-four. In 2026 both proofs were checked by machine. This page builds ${tex`E_8`} out of quaternions, finds it again in a group of 120 rotations, counts its points to get a modular form, and follows the Leech lattice to the Monster.</p>
 			<dl class="facts">

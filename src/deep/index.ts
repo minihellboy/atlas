@@ -20,9 +20,9 @@ const app = document.getElementById('app')!;
 app.innerHTML = `
 	<header class="deep-hero index-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/">Timeline 2026</a> · Deep dives</p>
+			<p class="eyebrow"><a href="${BASE}timeline/">Timeline</a> · Deep dives</p>
 			<h1>Deep dives</h1>
-			<p class="dek">Long pages on single results from the 2026 timeline, each built around figures that compute the mathematics in the browser: solvers, lattices, reductions and counterexamples, checked against what the papers predict. Each page says plainly what is proved, what is only claimed, and who has checked it.</p>
+			<p class="dek">Long pages on single results from the timeline, each built around figures that compute the mathematics in the browser: solvers, lattices, reductions and counterexamples, checked against what the papers predict. Each page says plainly what is proved, what is only claimed, and who has checked it.</p>
 		</div>
 	</header>
 	<section class="study-paths" aria-labelledby="study-paths-title">
@@ -41,7 +41,7 @@ app.innerHTML = `
 	<main class="deep-list"></main>
 	<section class="foundations-head" hidden>
 		<h2>Foundations</h2>
-		<p>Classical mathematics that several of the 2026 results stand on, written the same way: figures that compute it.</p>
+		<p>Classical mathematics that several of the timeline’s results stand on, written the same way: figures that compute it.</p>
 	</section>
 	<main class="deep-list foundations-list"></main>`;
 

@@ -44,7 +44,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#kothe">Timeline 2026</a> · Deep dive · Algebra · September 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#kothe">Timeline</a> · Deep dive · Algebra · September 2026</p>
 			<h1>Köthe’s conjecture is false</h1>
 			<p class="dek">An element is nil if some power of it is zero. In 1930 Gottfried Köthe asked whether two left ideals made only of such elements always add up to another one. For 96 years nobody found a ring where they don’t. In September 2026 two independent constructions did, one of them found by an AI model and checked in Lean, built from weighted shifts on an infinite staircase of matrices.</p>
 			<dl class="facts">

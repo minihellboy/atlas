@@ -73,7 +73,7 @@ app.innerHTML = `
 	<div class="progress" aria-hidden="true"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#navierstokes">Timeline 2026</a> · Deep dive · Physics &amp; PDE · 7–8 September 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#navierstokes">Timeline</a> · Deep dive · Physics &amp; PDE · 7–8 September 2026</p>
 			<h1>Finite-time blowup for <span style="white-space:nowrap">Navier–Stokes</span></h1>
 			<p class="dek">Can a smooth fluid flow become singular even when the force pushing it stays smooth? OpenAI's September 2026 paper claims yes for three-dimensional Navier–Stokes, starting from rest. It addresses Clay's forced breakdown alternatives (C) and (D). The unforced question remains open, and independent review of the paper is ongoing.</p>
 			<dl class="facts">

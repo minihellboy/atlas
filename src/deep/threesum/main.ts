@@ -39,7 +39,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#threesum">Timeline 2026</a> · Deep dive · Complexity · 5 October 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#threesum">Timeline</a> · Deep dive · Complexity · 5 October 2026</p>
 			<h1>Truly subquadratic 3SUM</h1>
 			<p class="dek">Two of the load-bearing conjectures of fine-grained complexity, that 3SUM needs ${tex`n^2`} time and shortest paths need ${tex`n^3`}, are false. The savings are tiny, about ${tex`n^{0.0008}`}, and enough to change what the field can assume.</p>
 			<dl class="facts">
