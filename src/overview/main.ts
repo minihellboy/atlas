@@ -2,6 +2,7 @@ import { deepEntry, deeps, demoThumb, results, thumbs, type DeepMeta } from '../
 import { findDemo, labHref, sectionDemos, statusLabel, type DemoMeta } from '../demos';
 import { mountNav } from '../nav';
 import { ladderHtml } from '../deep/page';
+import { ribbon } from '../timeline/ribbon';
 import { runThumbs, type Running } from './runner';
 import './overview.css';
 
@@ -19,8 +20,8 @@ mountNav('overview');
 
 const classical = sectionDemos('lab');
 const recent = sectionDemos('timeline');
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const yearPos = (date: string): number => (Number(date.slice(5, 7)) - 1 + (Number(date.slice(8, 10)) - 0.5) / 31) / 12;
+// The same time axis as the timeline's ribbon
+const axis = ribbon(results.map((e) => e.date));
 
 const app = document.getElementById('app')!;
 app.innerHTML = `
@@ -49,19 +50,14 @@ app.innerHTML = `
 	<section id="timeline">
 		<h2 class="band"><a href="${BASE}timeline/">Timeline</a><span>${results.length} results · ${results.filter((e) => e.origin !== 'human').length} involved AI</span></h2>
 		<a class="strip" href="${BASE}timeline/">
-			${MONTHS.map((m, i) => `<span class="month" style="left:${(i / 12) * 100}%">${m}</span>`).join('')}
+			${axis.ticks.map((t) => `<span class="month" style="left:${t.left * 100}%">${t.label}</span>`).join('')}
 		</a>
 	</section>`;
 
 const running: Running[] = [];
 const animate = (card: Element, host: HTMLElement, name: string): void => {
 	const thumb = thumbs[name];
-	if (!thumb) return;
-	try {
-		running.push({ card, update: thumb(host) });
-	} catch (error) {
-		console.error(`thumbnail ${name} failed`, error);
-	}
+	if (thumb) running.push({ card, make: () => thumb(host), label: name });
 };
 
 // --- Deep dives ------------------------------------------------------------------
@@ -127,7 +123,7 @@ for (const e of [...results].sort((a, b) => a.date.localeCompare(b.date))) {
 	stack.set(e.date, k + 1);
 	const dot = document.createElement('span');
 	dot.className = `dot k-${e.kind}`;
-	dot.style.left = `${yearPos(e.date) * 100}%`;
+	dot.style.left = `${axis.pos(e.date) * 100}%`;
 	dot.style.bottom = `${8 + k * 12}px`;
 	dot.title = `${e.date} · ${e.title}`;
 	strip.appendChild(dot);

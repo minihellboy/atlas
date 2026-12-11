@@ -75,11 +75,7 @@ for (const deep of [...deeps].sort((a, b) => b.date.localeCompare(a.date))) {
 		foundations.appendChild(row);
 		app.querySelector<HTMLElement>('.foundations-head')!.hidden = false;
 	}
-	try {
-		running.push({ card: row, update: thumbs[deep.thumb](row.querySelector<HTMLElement>('.thumb')!) });
-	} catch (error) {
-		console.error(`thumbnail ${deep.thumb} failed`, error);
-	}
+	running.push({ card: row, make: () => thumbs[deep.thumb](row.querySelector<HTMLElement>('.thumb')!), label: deep.thumb });
 }
 
 runThumbs(running);
