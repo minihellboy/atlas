@@ -42,7 +42,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#jacobian">Timeline 2026</a> · Deep dive · Algebra · 20 July 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#jacobian">Timeline</a> · Deep dive · Algebra · 20 July 2026</p>
 			<h1>The Jacobian conjecture fails in dimension 3</h1>
 			<p class="dek">A polynomial map whose Jacobian determinant is a non-zero constant can be inverted near every point. Since 1939 the question was whether it can be inverted everywhere. In July 2026 an explicit map of three-dimensional space answered it: its Jacobian determinant is ${tex`-2`} at every point, and it sends three different points to the same place.</p>
 			<dl class="facts">

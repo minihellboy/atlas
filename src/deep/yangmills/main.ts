@@ -51,7 +51,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#yangmills">Timeline 2026</a> · Deep dive · Physics &amp; PDE · 26 October 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#yangmills">Timeline</a> · Deep dive · Physics &amp; PDE · 26 October 2026</p>
 			<h1>Yang–Mills and QCD exist</h1>
 			<p class="dek">OpenAI says its models have proved that four-dimensional quantum Yang–Mills theory, and QCD with its quarks, exist as rigorous quantum field theories. The proofs run to 1,147 pages, a Lean formalization covers the pure Yang–Mills part, and none of it is public yet. The physicists shepherding it say the mass gap remains open.</p>
 			<dl class="facts">

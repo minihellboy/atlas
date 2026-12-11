@@ -32,6 +32,13 @@ export const findEntry = (id: string): Entry | undefined => entries.find((e) => 
 
 export const deepFor = (entryId: string): DeepMeta | undefined => deeps.find((d) => d.entries.includes(entryId));
 
+// Every deep dive an entry links to: the one it belongs to first, then the
+// foundations pages that explain its background
+export const deepsFor = (entryId: string): DeepMeta[] => {
+	const main = deepFor(entryId);
+	return [...(main ? [main] : []), ...deeps.filter((d) => d !== main && d.explains?.includes(entryId))];
+};
+
 export const entryDemos = (e: Entry): DemoMeta[] => (e.demos ?? []).map((name) => findDemo(name)!).filter(Boolean);
 
 export const demoEntries = (demoName: string): Entry[] => entries.filter((e) => e.demos?.includes(demoName));

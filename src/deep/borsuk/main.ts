@@ -59,7 +59,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#borsuk">Timeline 2026</a> · Deep dive · Geometry &amp; combinatorics · May 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#borsuk">Timeline</a> · Deep dive · Geometry &amp; combinatorics · May 2026</p>
 			<h1>Sixty-four pieces are not enough</h1>
 			<p class="dek">In 1933 Karol Borsuk asked whether every bounded set in ${tex`\R^n`} can be cut into ${tex`n+1`} pieces of smaller diameter. It is true in the plane and in space, and false in high dimensions. In May 2026 Max Grinsztajn, working with GPT-5.5 Pro, lowered the smallest dimension with a known finite counterexample from 64 to 63 by adding one point to a configuration that had been sitting there since 2014. This page builds the whole chain, from the hexagon in the plane to the 416-vertex graph behind the record, and recomputes every finite fact the proof uses.</p>
 			<dl class="facts">

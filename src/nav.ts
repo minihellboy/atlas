@@ -47,14 +47,14 @@ export function mountNav(page: Page, current: string | null = null, note = ''): 
 	const pages = document.createElement('div');
 	pages.className = 'pages';
 	link(pages, BASE, 'Overview', page === 'overview');
-	link(pages, `${BASE}timeline/`, 'Timeline 2026', page === 'timeline');
+	link(pages, `${BASE}timeline/`, 'Timeline', page === 'timeline');
 	menu(pages, `${BASE}deep/`, 'Deep dives', page === 'deep', (drop) => {
 		for (const d of deeps) link(drop, `${BASE}deep/${d.name}/`, d.title, page === 'deep' && d.name === current);
 		link(drop, `${BASE}deep/`, 'All deep dives →', page === 'deep' && !current, 'all');
 	});
 	menu(pages, `${BASE}#demos`, 'Lab', page === 'lab', (drop) => {
 		drop.classList.add('cols');
-		for (const [section, label] of [['lab', 'Classical'], ['timeline', '2026']] as const) {
+		for (const [section, label] of [['lab', 'Classical'], ['timeline', 'Timeline']] as const) {
 			const col = document.createElement('div');
 			heading(col, label);
 			for (const d of sectionDemos(section)) link(col, labHref(d), d.title, page === 'lab' && d.name === current);

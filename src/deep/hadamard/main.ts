@@ -48,7 +48,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#hadamard">Timeline 2026</a> · Deep dive · Combinatorics · 12 August 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#hadamard">Timeline</a> · Deep dive · Combinatorics · 12 August 2026</p>
 			<h1>Hadamard matrices of order 668 and eleven more</h1>
 			<p class="dek">A Hadamard matrix is a square array of ${tex`+1`}s and ${tex`-1`}s in which any two rows agree in exactly half their places. One is conjectured to exist whenever the size is a multiple of 4, and for twenty years the smallest size with no known example was 668. In August 2026 a string of 23,828 plus and minus signs was posted that encodes examples of that size and of the eleven other missing sizes below 2000. A claim like this needs no trust: this page rebuilds the matrix of order 668 from the signs and checks all 222,778 pairs of rows while you read.</p>
 			<dl class="facts">

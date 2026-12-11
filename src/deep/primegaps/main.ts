@@ -63,7 +63,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#primegaps">Timeline 2026</a> · Deep dive · Number theory · August 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#primegaps">Timeline</a> · Deep dive · Number theory · August 2026</p>
 			<h1>Large gaps between primes</h1>
 			<p class="dek">Near ${tex`X`} consecutive primes are ${tex`\log X`} apart on average, and some gaps are much longer. Every proof that they get longer than average works the same way: choose one residue class for each small prime so that the classes cover a long interval, then use the Chinese remainder theorem to move that interval onto integers that are all composite. In August 2026 GPT-5.6 Pro found a new way to choose the classes for the small and medium primes, the part of Rankin's 1938 procedure that every later proof had kept, and gained a factor of about ${tex`\log\log\log X`}. This page builds the method from the sieve of Eratosthenes up and computes every step.</p>
 			<dl class="facts">

@@ -120,7 +120,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#eth">Timeline 2026</a> · Deep dive · Complexity · Reviewed 15 November 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#eth">Timeline</a> · Deep dive · Complexity · Reviewed 15 November 2026</p>
 			<h1>The exponential-time frontier</h1>
 			<p class="dek">Two subexponential counting constructions, supplied Lean proofs, and reported checked bridges to a shared definition of ETH. Explore how the mathematics works, what the formal theorems establish, and why a faster asymptotic bound leaves so much to discover.</p>
 			<dl class="facts">

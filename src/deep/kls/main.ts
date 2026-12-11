@@ -58,7 +58,7 @@ app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#kls">Timeline 2026</a> · Deep dive · Geometry · 4 October 2026</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#kls">Timeline</a> · Deep dive · Geometry · 4 October 2026</p>
 			<h1>The KLS conjecture</h1>
 			<p class="dek">Cut a convex body in two so that the cut is as small as possible relative to the smaller piece. In 1995 Kannan, Lovász and Simonovits predicted that a flat cut is always nearly the best, by a factor that does not grow with the dimension. In October 2026 two groups proved it, both with heavy use of AI tools.</p>
 			<dl class="facts">

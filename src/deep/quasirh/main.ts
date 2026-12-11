@@ -36,7 +36,7 @@ app.innerHTML = `
 <div class="progress"></div>
 <header class="deep-hero">
   <div>
-    <p class="eyebrow"><a href="${BASE}timeline/#quasirh">Timeline 2026</a> · Deep dive · Number theory · October 2026</p>
+    <p class="eyebrow"><a href="${BASE}timeline/#quasirh">Timeline</a> · Deep dive · Number theory · October 2026</p>
     <h1>The quasi-Riemann hypothesis</h1>
     <p class="dek">A fixed gap from the edge of the critical strip, at every height. Follow the argument through Möbius cancellation, sixth-power amplification and cubic theta functions, then work through the analytic machinery, inspect the released Lean proof, and explore the current research frontier.</p>
     <dl class="facts">

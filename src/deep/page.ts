@@ -41,14 +41,14 @@ const BASE = import.meta.env.BASE_URL;
 // and the other deep dives
 export function footHtml(name: string): string {
 	const deep = findDeep(name)!;
-	const cards = [...deep.entries].map((id) => findEntry(id)!).sort((a, b) => a.date.localeCompare(b.date));
+	const cards = [...deep.entries, ...(deep.explains ?? [])].map((id) => findEntry(id)!).sort((a, b) => a.date.localeCompare(b.date));
 	const demos = deepDemos(deep);
 	const others = deeps.filter((d) => d !== deep);
 	const col = (title: string, items: string[]): string => (items.length ? `<div><p>${title}</p>${items.join('')}</div>` : '');
 	return `
 	<footer class="deep-foot">
 		<div class="related">
-			${deep.kind === 'foundations' ? col('Foundations', [`<span>${deep.area ?? 'Background'}: classical mathematics behind the 2026 results</span>`]) : ''}
+			${deep.kind === 'foundations' ? col('Foundations', [`<span>${deep.area ?? 'Background'}: classical mathematics behind the timeline’s results</span>`]) : ''}
 			${col(deep.thread ? `Timeline · ${deep.thread}` : 'Timeline', cards.map((e) => `<a href="${BASE}timeline/#${e.id}">${e.title}</a>`))}
 			${col('In the lab', demos.map((d) => `<a href="${labHref(d)}">${d.title}</a>`))}
 			${col('Other deep dives', others.map((d) => `<a href="${BASE}deep/${d.name}/">${d.title}</a>`))}
@@ -59,7 +59,9 @@ export function footHtml(name: string): string {
 
 export function heroThumb(host: HTMLElement, thumb: Thumb): void {
 	const update = thumb(host);
-	whenVisible(host, (t) => update(t));
+	// Reduced motion: one still frame, as on the overview and the timeline
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) update(3);
+	else whenVisible(host, (t) => update(t));
 }
 
 // Expects a .progress bar and a .toc built by tocHtml inside app; called last,

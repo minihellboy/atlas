@@ -1,7 +1,9 @@
 // Data for the 2026 timeline. Statuses were taken from public reporting
 // (Quanta, arXiv, the Wikipedia list of AI-assisted discoveries) as of
 // 2026-10-28; they are a snapshot, not a verdict on any proof.
-// The S⁶ entry was revised on 2026-11-15 from the primary sources (see research/README.md).
+// The S⁶ entry was revised on 2026-11-15 from the primary sources (see research/README.md),
+// the Crouzeix and zeta-zeros entries on 2026-12-11 (research/crouzeix-sources.md,
+// research/criticalline-sources.md).
 
 export type Origin = 'human' | 'ai-assisted' | 'ai';
 export type Kind = 'proof' | 'disproof' | 'partial' | 'record' | 'formalization' | 'prize' | 'claim';
@@ -191,12 +193,17 @@ export const entries: Entry[] = [
 		kind: 'proof',
 		origin: 'ai-assisted',
 		statement: 'For every square matrix $A$ and polynomial $p$, $\\|p(A)\\| \\le 2 \\max_{W(A)} |p|$, the maximum taken over the numerical range $W(A)$.',
-		story: 'The constant was known to lie between 2 and $1 + \\sqrt2$. Greenbaum, Townsend and Crouzeix himself reviewed the proof; a second AI-assisted proof appeared a week later.',
+		story: 'The constant was known to lie between 2 and $1 + \\sqrt2$. Jin, a neurosurgery resident, found the key step in a long autonomous GPT-5.6 Sol run; his repository includes a Lean formalization. Greenbaum, Townsend and Crouzeix himself checked the proof; Lorist and Schwenninger posted a second proof, also AI-assisted, eight days later.',
 		who: 'Shanmu Jin (GPT-5.6 Sol); also Lorist–Schwenninger',
-		ladder: L(true, true, false, false),
+		ladder: L(true, true, true, false),
 		demos: ['crouzeix'],
 		thumb: 'crouzeix',
-		sources: [WIKI_AI],
+		sources: [
+			{ label: 'Jin, Preprints.org 202607.1919', url: 'https://www.preprints.org/manuscript/202607.1919/v4' },
+			{ label: 'Lorist–Schwenninger, arXiv:2608.03841', url: 'https://arxiv.org/abs/2608.03841v2' },
+			{ label: 'Townsend–Greenbaum, SIAM News', url: 'https://alextownsend.net/essays/SIAMNews_CrouzeixConjecture.pdf' },
+			WIKI_AI,
+		],
 	},
 	{
 		id: 'ehrhart',
@@ -237,12 +244,17 @@ export const entries: Entry[] = [
 		kind: 'record',
 		origin: 'ai-assisted',
 		statement: 'More than 67.25% of the nontrivial zeros of $\\zeta(s)$ are simple and have real part $\\tfrac12$, up from 41.7%.',
-		story: 'Levinson\'s method had crept up by fractions of a percent since 1974. Youness Lamzouri reviewed the argument and posted a simpler proof.',
-		who: 'Jarred Sumner and Anthropic (unreleased Claude)',
-		ladder: L(true, true, false, false),
+		story: 'Levinson\'s mollifier method had crept up by fractions of a percent since 1974. The new proof uses no mollifier: it makes Montgomery\'s pair-correlation route unconditional with a rank–trace inequality, and comes with a Lean 4 formalization. Youness Lamzouri posted an independent, simpler proof three weeks later.',
+		who: 'Levent Alpöge, Ralph Furman; proof found by Claude (Anthropic) after Jarred Sumner posed the problem',
+		ladder: L(true, true, true, false),
 		demos: ['zeta'],
 		thumb: 'zerofraction',
-		sources: [WIKI_AI],
+		sources: [
+			{ label: 'Alpöge–Furman, arXiv:2608.13637', url: 'https://arxiv.org/abs/2608.13637v2' },
+			{ label: 'Lamzouri, arXiv:2609.02882', url: 'https://arxiv.org/abs/2609.02882v2' },
+			{ label: 'Anthropic', url: 'https://www.anthropic.com/research/riemann-zeta' },
+			WIKI_AI,
+		],
 	},
 	{
 		id: 'hadamard',
