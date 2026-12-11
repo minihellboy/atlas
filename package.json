@@ -2,6 +2,7 @@
   "name": "quaternions",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -36,10 +37,10 @@
   "dependencies": {
     "katex": "^0.16.47",
     "lil-gui": "0.21.0",
-    "three": "file:../three.js"
+    "three": "0.187.0"
   },
   "devDependencies": {
-    "@types/three": "0.186.0",
+    "@types/three": "0.187.0",
     "typescript": "7.0.2",
     "vite": "8.3.5"
   }
