@@ -18,7 +18,7 @@ def fetch(paper):
     expected = paper["sha256"]
     if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() == expected:
         return f"cached  {target.relative_to(ROOT)}"
-    request = urllib.request.Request(paper["pdf"], headers={"User-Agent": "Quaternions-research/1.0"})
+    request = urllib.request.Request(paper["pdf"], headers={"User-Agent": "Atlas-research/1.0"})
     with urllib.request.urlopen(request, timeout=60) as response:
         data = response.read()
     if not data.startswith(b"%PDF-"):

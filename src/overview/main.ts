@@ -25,7 +25,7 @@ const yearPos = (date: string): number => (Number(date.slice(5, 7)) - 1 + (Numbe
 const app = document.getElementById('app')!;
 app.innerHTML = `
 	<header>
-		<h1>Quaternions Lab</h1>
+		<h1>Atlas</h1>
 		<p>${deeps.length} deep dives, ${classical.length + recent.length} interactive three.js demos and a timeline of ${results.length} results from 2026: from rotations and the Hopf fibration to this year's research news.</p>
 		<div class="legend">
 			<span class="badge classical">classical</span>

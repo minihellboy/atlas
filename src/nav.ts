@@ -42,7 +42,7 @@ export function mountNav(page: Page, current: string | null = null, note = ''): 
 		parent.appendChild(h);
 	};
 
-	link(nav, BASE, '<b>Quaternions</b> Lab', false, 'brand');
+	link(nav, BASE, '<b>Atlas</b>', false, 'brand');
 
 	const pages = document.createElement('div');
 	pages.className = 'pages';

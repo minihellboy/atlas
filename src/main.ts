@@ -43,7 +43,7 @@ const gui = new GUI({ title: embed ? 'Controls' : current.title });
 window.addEventListener('hashchange', () => location.reload());
 
 document.getElementById('info')!.innerHTML = current.info;
-document.title = `${current.title} · Quaternions Lab`;
+document.title = `${current.title} · Atlas`;
 
 window.addEventListener('resize', () => {
 	camera.aspect = window.innerWidth / window.innerHeight;

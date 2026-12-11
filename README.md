@@ -1,6 +1,9 @@
-# Quaternions
+# Atlas
 
-Interactive three.js playground for quaternions and some of the mathematics around them.
+Interactive maps of mathematics, built with three.js. It has deep dives into recent proofs, a lab of
+live demos (quaternions and the Hopf fibration onward) and a timeline of results from 2026.
+
+Live at <https://minihellboy.github.io/atlas/>.
 
 - `/` – overview, the hub: the deep dives, every lab demo (classical and 2026) as a live, animated
   card, and a strip of the timeline. The SVG thumbnails reuse the demos' own math modules; they
@@ -205,7 +208,7 @@ from the repository name, and every internal link goes through `import.meta.env.
 renaming the repository needs no code change. To check a sub-path build locally:
 
 ```sh
-npx vite build --base=/quaternions/ && npx vite preview --base=/quaternions/
+npx vite build --base=/atlas/ && npx vite preview --base=/atlas/
 ```
 
 ## License
