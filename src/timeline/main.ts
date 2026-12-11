@@ -9,7 +9,7 @@ import './timeline.css';
 
 const BASE = import.meta.env.BASE_URL;
 // Statuses were last checked on SNAPSHOT; the ribbon's marker shows the real date
-const SNAPSHOT = '2026-10-29';
+const SNAPSHOT = '2026-12-11';
 const now = new Date();
 const TODAY = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
@@ -36,7 +36,7 @@ const RUNGS: [keyof Ladder, string, string][] = [
 ];
 
 const AREAS: Area[] = ['Number theory', 'Combinatorics', 'Geometry', 'Analysis', 'Probability', 'Physics & PDE', 'Algebra', 'Complexity'];
-const ORIGINS: Origin[] = ['human', 'ai-assisted', 'ai'];
+const ORIGINS: Origin[] = ['human', 'ai-assisted', 'ai', 'undisclosed'];
 
 // --- Page --------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ app.innerHTML = `
 			<p class="eyebrow">Timeline · ${span}</p>
 			<h1>Recent proofs</h1>
 			<p class="lede">${results.length} results from ${years}, each with where it stands: announced, checked by experts, machine-checked in Lean, or published.
-			${count((e) => !!e.demos?.length)} have an interactive demo in the lab, ${count((e) => deepsFor(e.id).length > 0)} a <a href="${BASE}deep/">deep dive</a>. ${count((e) => e.origin !== 'human')} involved AI.</p>
+			${count((e) => !!e.demos?.length)} have an interactive demo in the lab, ${count((e) => deepsFor(e.id).length > 0)} a <a href="${BASE}deep/">deep dive</a>. ${count((e) => e.origin === 'ai' || e.origin === 'ai-assisted')} involved AI.</p>
 		</div>
 		<div class="ladder-legend">
 			${RUNGS.map(([, label, help], i) => `<div><span class="rung on r${i}"></span><b>${label}</b><span>${help}</span></div>`).join('')}

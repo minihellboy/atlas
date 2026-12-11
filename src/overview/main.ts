@@ -48,7 +48,7 @@ app.innerHTML = `
 	</section>
 
 	<section id="timeline">
-		<h2 class="band"><a href="${BASE}timeline/">Timeline</a><span>${results.length} results · ${results.filter((e) => e.origin !== 'human').length} involved AI</span></h2>
+		<h2 class="band"><a href="${BASE}timeline/">Timeline</a><span>${results.length} results · ${results.filter((e) => e.origin === 'ai' || e.origin === 'ai-assisted').length} involved AI</span></h2>
 		<a class="strip" href="${BASE}timeline/">
 			${axis.ticks.map((t) => `<span class="month" style="left:${t.left * 100}%">${t.label}</span>`).join('')}
 		</a>
