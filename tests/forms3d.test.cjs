@@ -12,10 +12,10 @@ const { join, resolve } = require('node:path');
 const buildDir = mkdtempSync(join(tmpdir(), 'forms3d-'));
 after(() => rmSync(buildDir, { recursive: true, force: true }));
 execFileSync(resolve('node_modules/.bin/tsc'), [
-  '--ignoreConfig', 'src/scenes/forms3d/dec3.ts', '--module', 'commonjs', '--target', 'es2022',
-  '--skipLibCheck', '--rootDir', 'src/scenes', '--outDir', buildDir,
+  '--ignoreConfig', 'src/lab/forms/dec3.ts', '--module', 'commonjs', '--target', 'es2022',
+  '--skipLibCheck', '--rootDir', 'src/lab/forms', '--outDir', buildDir,
 ]);
-const m = require(join(buildDir, 'forms3d/dec3.js'));
+const m = require(join(buildDir, 'dec3.js'));
 const BETTI = { cube: [1, 0, 0, 0], torus: [1, 3, 3, 1], tunnel: [1, 1, 0, 0] };
 const CHI = { cube: 1, torus: 0, tunnel: 0 };
 

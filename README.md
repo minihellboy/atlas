@@ -19,8 +19,8 @@ Interactive three.js playground for quaternions and some of the mathematics arou
     Forms: one triangulated surface (a disc, sphere, torus or genus-two surface) and a 1-form on it next to
     the chain complex Ω⁰ → Ω¹ → Ω² drawn as bars split by Hodge theory; Stokes on a region, the Hodge
     decomposition ω = dα + δβ + h as particle flows, Needham's stacks, Poincaré–Hopf zeros, tree–cotree
-    generators, closed forms drawn by hand as dual loops, and a "solids" switch that embeds the 3D scene
-    (`#forms3d`, which has no page of its own); nine Try cards and three figures (the torus's conformal
+    generators, closed forms drawn by hand as dual loops, and a Solid tab with grad, curl and div on
+    tetrahedral meshes (`src/lab/forms/dec3.ts`), sharing one control bar and side panel; nine Try cards and three figures (the torus's conformal
     modulus from its harmonic forms, cotan against barycentric star; three counts of χ; Whitney forms);
     `src/lab/forms/dec.ts`, `npm run test:forms`.
   - The other eighteen are built by `src/lab/shell.ts` from a content module `src/lab/pages/<name>.ts`:
@@ -124,7 +124,7 @@ Demos (registry in `src/demos.ts`):
 - `#forms` – now its own page, `/lab/forms/` (see above): Stokes edge by edge on a hill, sphere, torus and genus-two
   surface, the Hodge decomposition with barycentric and cotan stars, tree–cotree homology, drawn closed forms,
   Poincaré–Hopf indices, the monopole's Dirac string in two gauges, ∫ df along a path; `npm run test:forms`
-- `#forms3d` – the "solids" switch of `/lab/forms/` (`/lab/forms/#solid`): the de Rham chain on tetrahedral (Kuhn) meshes of a cube, the 3-torus T³ and a cube with a tunnel:
+- `#forms3d` – the Solid tab of `/lab/forms/` (`/lab/forms/#solid`), no longer a scene of its own: the de Rham chain on tetrahedral (Kuhn) meshes of a cube, the 3-torus T³ and a cube with a tunnel:
   d₀ = grad, d₁ = curl, d₂ = div as integer incidences, d∘d = 0, V − E + F − T and Betti numbers (1,0,0,0), (1,3,3,1),
   (1,1,0,0) from exact ranks over ℚ; polynomial fields sampled by exact rational quadrature, so the divergence theorem,
   Stokes on a planar patch, ∫ df along a path and d R = R d hold as rational identities; Hodge decomposition with a

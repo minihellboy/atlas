@@ -1,70 +1,430 @@
-/* The forms page: the chain-complex panel, the numbers under it, the 3D
-   scene in its frame, and the brush cursor */
+/* The forms stage: a top bar (Surface | Solid, then the views of the current
+   world), the view, a control bar, and the side panel shared by both worlds */
 
-.forms-page .complex {
-  padding: 2px 10px 6px;
+.forms-page .lab-panel.total {
+  min-width: 0;
 }
 
-.forms-page .complex svg {
-  display: block;
-  width: 100%;
-  height: auto;
+/* --- Top bar and tabs ----------------------------------------------------------- */
+
+.fs-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
 }
 
-.forms-readout {
-  padding: 10px 14px;
-  border-top: 1px solid var(--line);
-  color: var(--text);
-  font: 12px/1.6 var(--mono, ui-monospace, monospace);
+.fs-world-tabs {
+  display: contents;
 }
 
-.forms-readout b {
-  color: #f0f0f6;
-}
-
-.forms-readout .note,
-.forms-page .probe .note {
-  display: block;
-  margin-top: 2px;
-  color: var(--muted);
-  font: 12px/1.5 system-ui, sans-serif;
-}
-
-.forms-readout .matrix {
-  display: inline-block;
-  margin: 4px 0 2px;
-  padding: 4px 8px;
-  border-left: 2px solid #f2c14e;
-  white-space: pre;
-}
-
-.forms-page .probe {
-  min-height: 0;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.forms-page .probe > div {
-  margin-bottom: 3px;
-}
-
-.forms-page .view.brush canvas {
-  cursor: crosshair;
-}
-
-.forms-page .solid-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.forms-page .solid-frame[hidden],
-.forms-page .view canvas[hidden] {
+.fs-world-tabs[hidden] {
   display: none;
 }
 
-.forms-page .view.frame .tag {
-  z-index: 1;
+.fs-tabs {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid #2c2c38;
+  border-radius: 8px;
+  background: #0d0d13;
+}
+
+.fs-tabs button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: 13px system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fs-tabs button:hover {
+  color: #fff;
+}
+
+.fs-tabs button[aria-selected='true'] {
+  background: #23232f;
+  color: #f0f0f6;
+  box-shadow: inset 0 0 0 1px #3a3a4c;
+}
+
+.fs-tabs button small {
+  color: var(--dim);
+  font-size: 11px;
+}
+
+/* The world switch reads as the first decision: gold when on */
+.fs-space button[aria-selected='true'] {
+  background: rgba(242, 193, 78, 0.14);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(242, 193, 78, 0.45);
+}
+
+.fs-space button[aria-selected='true'] small {
+  color: rgba(242, 193, 78, 0.7);
+}
+
+/* --- The view ------------------------------------------------------------------- */
+
+.forms-page .view .tag {
+  color: var(--dim);
+}
+
+.forms-page .view .tag b {
+  color: var(--accent);
+}
+
+.forms-page canvas.brush {
+  cursor: crosshair;
+}
+
+/* --- Control bar ------------------------------------------------------------------ */
+
+.fs-bar {
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--line);
+}
+
+.fs-world-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+}
+
+.fs-world-bar[hidden] {
+  display: none;
+}
+
+.fs-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+
+.fs-group:empty,
+.fs-group:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+.fs-pick,
+.fs-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.fs-pick[hidden],
+.fs-range[hidden],
+.fs-toggle[hidden],
+.fs-action[hidden] {
+  display: none;
+}
+
+.fs-pick select {
+  max-width: 230px;
+  padding: 4px 6px;
+  border: 1px solid #2c2c38;
+  border-radius: 6px;
+  background: #15151c;
+  color: #e4e4ee;
+  font: 12px system-ui, sans-serif;
+}
+
+.fs-range input {
+  width: 96px;
+  accent-color: var(--accent);
+}
+
+.fs-range output {
+  min-width: 2.2em;
+  color: #e4e4ee;
+  font: 12px var(--mono);
+}
+
+.fs-toggle,
+.fs-action {
+  padding: 4px 11px;
+  border: 1px solid #2c2c38;
+  border-radius: 14px;
+  background: transparent;
+  color: #c8c8d4;
+  font: 12px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.fs-toggle:hover,
+.fs-action:hover:not(:disabled) {
+  border-color: #4a4a60;
+  color: #fff;
+}
+
+.fs-toggle[aria-pressed='true'] {
+  border-color: #d6d6e0;
+  background: #d6d6e0;
+  color: #0b0b0f;
+}
+
+.fs-action:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.fs-action small {
+  color: var(--muted);
+}
+
+/* --- The side panel ------------------------------------------------------------------ */
+
+.forms-panel > section,
+.forms-panel > details {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.forms-panel h3 {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font: 15px var(--serif);
+}
+
+.forms-panel h4 {
+  margin: 0 0 4px;
+  color: #f0f0f6;
+  font: 600 12px system-ui, sans-serif;
+}
+
+.forms-panel p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.fp-bar {
+  display: flex;
+  height: 10px;
+  margin: 10px 0 8px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #1a1a22;
+}
+
+.fp-bar span {
+  cursor: pointer;
+}
+
+.fp-bar span + span {
+  border-left: 1px solid #0b0b0f;
+}
+
+.fp-chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fp-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 6px 8px;
+  border: 1px solid #2c2c38;
+  border-left: 3px solid var(--c);
+  border-radius: 6px;
+  background: #13131a;
+  color: var(--text);
+  font: 11px system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fp-chip b {
+  color: var(--c);
+  font: 600 13px var(--serif);
+}
+
+.fp-chip span {
+  color: var(--muted);
+}
+
+.fp-chip em {
+  color: #e4e4ee;
+  font: normal 12px var(--mono);
+}
+
+.fp-chip:hover {
+  border-color: #4a4a60;
+  border-left-color: var(--c);
+}
+
+.fp-chip.on {
+  background: color-mix(in srgb, var(--c) 16%, #13131a);
+  border-color: var(--c);
+}
+
+.fp-facts dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.fp-facts dt {
+  color: var(--muted);
+}
+
+.fp-facts dd {
+  margin: 0;
+  color: #f0f0f6;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.fp-facts dd.t-ok {
+  color: var(--green);
+}
+
+.fp-facts dd.t-bad {
+  color: var(--red);
+}
+
+.fp-facts dd.t-muted {
+  color: var(--dim);
+}
+
+.fp-facts dd.t-gold {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.fp-foot {
+  margin: 10px 0 0 !important;
+}
+
+.fp-matrix {
+  display: inline-block;
+  font: 12px/1.35 var(--mono);
+  text-align: left;
+  white-space: pre;
+}
+
+.fp-probe {
+  background: #14141c;
+}
+
+.fp-small {
+  font-size: 11.5px !important;
+}
+
+.fp-legend p {
+  margin: 0;
+}
+
+.fp-ramp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: var(--dim);
+  font: 11px var(--mono);
+}
+
+.fp-ramp i {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.fp-ramp.diverging i {
+  background: linear-gradient(90deg, #3d7bd9, #2c2c38, #e0683f);
+}
+
+.fp-ramp.sequential i {
+  background: linear-gradient(90deg, #2c2c38, #f2c14e);
+}
+
+.fp-complex summary {
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.fp-complex-body {
+  margin-top: 10px;
+}
+
+.fp-space {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.fp-space b {
+  color: #f0f0f6;
+  font: 14px var(--serif);
+}
+
+.fp-space span {
+  color: var(--muted);
+}
+
+.fp-dims {
+  display: flex;
+  height: 8px;
+  margin: 3px 0 2px;
+  overflow: hidden;
+  border-radius: 4px;
+  opacity: 0.85;
+}
+
+.fp-d {
+  margin: 0 0 4px;
+  padding-left: 4px;
+  color: var(--dim);
+  font: 11px var(--mono);
+}
+
+.fp-d span {
+  margin-left: 6px;
+}
+
+.fp-betti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+
+.fp-betti span {
+  padding: 2px 8px;
+  border: 1px solid #2c2c38;
+  border-radius: 10px;
+  color: var(--muted);
+  font: 11.5px system-ui, sans-serif;
+}
+
+.fp-betti span.on {
+  border-color: rgba(242, 193, 78, 0.5);
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .fp-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

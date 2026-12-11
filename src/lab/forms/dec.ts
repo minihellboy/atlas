@@ -338,7 +338,7 @@ export const FORMS: Record<string, OneForm> = {
 		name: 'x dy − y dx',
 		A: ([x, y]) => [-y, x, 0],
 		curl: () => [0, 0, 2],
-		note: 'dα = 2 dx∧dy: twice the area of the shadow on the xy-plane',
+		note: 'dω = 2 dx∧dy, twice the area of its shadow on the xy-plane',
 	},
 	wavy: {
 		name: 'a generic 1-form',
@@ -351,7 +351,7 @@ export const FORMS: Record<string, OneForm> = {
 		A: angleAbout(0),
 		curl: () => [0, 0, 0],
 		edge: swept(0), // the chord integral of dθ is the angle it sweeps, exactly
-		note: 'closed (dα = 0) but not exact: ∮ around the hole is 2π',
+		note: 'closed (dω = 0) but not exact: once round the hole it gives 2π',
 	},
 	mixed: {
 		name: 'generic + ½ dθ',

@@ -16,7 +16,7 @@ import './forms.css';
 
 // The differential forms page: a stage with one surface and one 1-form on it
 // (stage.ts), the chain complex beside it, Try cards (tries.ts), three
-// figures, and the 3D scene of grad, curl and div behind the "solids" switch.
+// figures, and grad, curl and div on a tetrahedral mesh behind the Solid tab.
 
 const BASE = import.meta.env.BASE_URL;
 const demo = findDemo('forms')!;
@@ -37,24 +37,19 @@ app.innerHTML = `
 			</header>
 			<section class="stage">
 				<div class="lab-panel total">
+					<div class="fs-top" id="forms-top"></div>
 					<div class="view" id="forms-view">
 						<div class="tag"></div>
 					</div>
-					<div class="controls" id="forms-controls"></div>
+					<div class="fs-bar" id="forms-bar"></div>
 				</div>
-				<aside class="lab-panel base">
-					<div class="lab-panel-head"><b>The chain complex</b><span>one bar per space of forms</span></div>
-					<div class="complex" id="complex"></div>
-					<div class="forms-readout" id="forms-readout"></div>
-					<div class="probe" id="probe"></div>
-					<p class="legend" id="forms-legend"></p>
-				</aside>
+				<aside class="lab-panel base forms-panel" id="forms-panel" aria-label="What the view shows"></aside>
 			</section>
 		</div>
 
 		<section class="lab-section" id="try">
 			<h2>Try it</h2>
-			<p class="lab-lead">Each card runs a short scene in the view above, with a caption saying what to look at. Touch the view or press stop to take over. The last two switch to the solids.</p>
+			<p class="lab-lead">Each card runs a short scene in the view above, with a caption saying what to look at. Touch the view or press stop to take over. The last two switch to the solid.</p>
 			<div class="try-grid"></div>
 		</section>
 
@@ -81,7 +76,7 @@ app.innerHTML = `
 		<section class="lab-section lab-notes">
 			<div>
 				<h2>In three dimensions</h2>
-				<p>The <b>solids</b> switch replaces the surface with a meshed region of space, where the complex has one more step: ${tex`0 \to \Omega^0 \xrightarrow{\ \mathrm{grad}\ } \Omega^1 \xrightarrow{\ \mathrm{curl}\ } \Omega^2 \xrightarrow{\ \mathrm{div}\ } \Omega^3 \to 0`}. A 1-form is a circulation along each edge, a 2-form a flux through each face, a 3-form an amount in each tetrahedron. The fundamental theorem for gradients, Stokes' theorem and the divergence theorem become the same statement, and polynomial fields are sampled exactly, so both sides are equal rational numbers. The Betti numbers come from exact ranks: ${tex`(1, 0, 0, 0)`} for the cube, ${tex`(1, 1, 0, 0)`} with a tunnel, ${tex`(1, 3, 3, 1)`} for the 3-torus.</p>
+				<p>The <b>Solid</b> tab replaces the surface with a meshed region of space, where the complex has one more step: ${tex`0 \to \Omega^0 \xrightarrow{\ \mathrm{grad}\ } \Omega^1 \xrightarrow{\ \mathrm{curl}\ } \Omega^2 \xrightarrow{\ \mathrm{div}\ } \Omega^3 \to 0`}. A 1-form is a circulation along each edge, a 2-form a flux through each face, a 3-form an amount in each tetrahedron. The fundamental theorem for gradients, Stokes' theorem and the divergence theorem become the same statement, and polynomial fields are sampled exactly, so both sides are equal rational numbers. The Betti numbers come from exact ranks: ${tex`(1, 0, 0, 0)`} for the cube, ${tex`(1, 1, 0, 0)`} with a tunnel, ${tex`(1, 3, 3, 1)`} for the 3-torus.</p>
 			</div>
 			<div>
 				<h2>How it is computed</h2>
