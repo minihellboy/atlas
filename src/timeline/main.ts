@@ -4,6 +4,7 @@ import { mountNav } from '../nav';
 import { runThumbs, type Running } from '../overview/runner';
 import { entries, kindLabel, originLabel, type Area, type Entry, type Ladder, type Origin } from './entries';
 import { gluePunctuation, texify } from '../tex';
+import { ribbon } from './ribbon';
 import './timeline.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -21,14 +22,10 @@ const month = (date: string): number => Number(date.slice(5, 7)) - 1;
 const day = (date: string): number => Number(date.slice(8, 10));
 const dateLabel = (e: Entry): string => (e.approx ? MONTHS[month(e.date)].slice(0, 3) : `${MONTHS[month(e.date)].slice(0, 3)} ${day(e.date)}`);
 
-// The ribbon covers whole years, from the first entry's year to the last's;
-// with one year it is January to December as before
-const Y0 = Number(sorted[0].date.slice(0, 4));
-const NYEARS = Number(sorted[sorted.length - 1].date.slice(0, 4)) - Y0 + 1;
-const MULTI = NYEARS > 1;
-
-// Position on the ribbon, 0..1
-const yearPos = (date: string): number => ((Number(date.slice(0, 4)) - Y0) * 12 + month(date) + (day(date) - 0.5) / 31) / (12 * NYEARS);
+// The ribbon's time axis (src/timeline/ribbon.ts): whole years, several once entries span them
+const axis = ribbon(sorted.map((e) => e.date));
+const MULTI = axis.years > 1;
+const yearPos = axis.pos;
 const onRibbon = (date: string): boolean => yearPos(date) >= 0 && yearPos(date) <= 1;
 
 const RUNGS: [keyof Ladder, string, string][] = [
@@ -68,11 +65,7 @@ app.innerHTML = `
 	</header>
 	<div class="ribbon">
 		<div class="track">
-			${Array.from({ length: 12 * NYEARS }, (_, i) => i)
-				// with several years, label January (with its year) and every third month
-				.filter((i) => !MULTI || i % 3 === 0)
-				.map((i) => `<span class="month" style="left:${(i / (12 * NYEARS)) * 100}%">${MULTI && i % 12 === 0 ? `${MONTHS[0].slice(0, 3)} ${Y0 + i / 12}` : MONTHS[i % 12].slice(0, 3)}</span>`)
-				.join('')}
+			${axis.ticks.map((t) => `<span class="month" style="left:${t.left * 100}%">${t.label}</span>`).join('')}
 			${onRibbon(TODAY) ? `<span class="today" style="left:${yearPos(TODAY) * 100}%" title="today, ${TODAY}"></span>` : ''}
 			<span class="cursor"></span>
 		</div>
@@ -154,16 +147,10 @@ function renderEntry(e: Entry): HTMLElement {
 					${e.sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a>`).join('')}
 				</div>
 			</div>
-			${thumb ? `<${href ? `a href="${href}"` : 'div'} class="thumb"></${href ? 'a' : 'div'}>` : ''}
+			${thumb ? `<${href ? `a href="${href}" aria-label="${dives.length ? `Deep dive: ${dives[0].title}` : `Demo: ${demos[0].title}`}"` : 'div'} class="thumb"></${href ? 'a' : 'div'}>` : ''}
 		</div>`;
 
-	if (thumb) {
-		try {
-			running.push({ card: article, update: thumb(article.querySelector<HTMLElement>('.thumb')!) });
-		} catch (error) {
-			console.error(`thumbnail ${e.thumb} failed`, error);
-		}
-	}
+	if (thumb) running.push({ card: article, make: () => thumb(article.querySelector<HTMLElement>('.thumb')!), label: e.thumb });
 	gluePunctuation(article);
 	return article;
 }
