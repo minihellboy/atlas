@@ -59,7 +59,9 @@ export function footHtml(name: string): string {
 
 export function heroThumb(host: HTMLElement, thumb: Thumb): void {
 	const update = thumb(host);
-	whenVisible(host, (t) => update(t));
+	// Reduced motion: one still frame, as on the overview and the timeline
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) update(3);
+	else whenVisible(host, (t) => update(t));
 }
 
 // Expects a .progress bar and a .toc built by tocHtml inside app; called last,

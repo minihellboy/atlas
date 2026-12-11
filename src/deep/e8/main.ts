@@ -29,7 +29,7 @@ const VIAZOVSKA = 'https://arxiv.org/abs/1603.04246v2';
 const CKMRV = 'https://arxiv.org/abs/1603.06518v4';
 const COHN_ELKIES = 'https://arxiv.org/abs/math/0110009v3';
 const COHN_NOTICES = 'https://www.ams.org/journals/notices/201702/rnoti-p102.pdf';
-const WIKI_AI = 'https://en.wikipedia.org/wiki/List_of_mathematical_results_obtained_with_AI_assistance';
+const WIKI_AI = 'https://en.wikipedia.org/wiki/List_of_mathematical_discoveries_made_with_artificial_intelligence';
 
 const SECTIONS: Sections = [
 	['result', 'Eight and twenty-four'],
