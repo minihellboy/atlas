@@ -187,12 +187,32 @@ npm run dev
 
 ## three.js source
 
-`three` currently points at the local dev clone (`file:../three.js`, r187dev).
+`three` is pinned to the npm release (0.187.0) with matching `@types/three`, so a fresh clone
+and the Pages build install it like any other dependency.
 
-- `npm run three:dev` – rebuild the clone and relink it (run after `git pull` in `../three.js`)
+- `npm run three:dev` – build a local dev clone in `../three.js` and link it, to try unreleased APIs
 - `npm run three:release` – switch back to the latest npm release
 
-`@types/three` tracks npm releases only, so typings may lag behind dev APIs.
+Commit only with a release in `package.json`. A `file:../three.js` dependency exists only on
+the machine that has the clone. `@types/three` tracks npm releases only, so with a dev clone the
+typings may lag behind the API.
+
+## Hosting
+
+`.github/workflows/pages.yml` runs the tests, builds and publishes the site to GitHub Pages on
+every push to `main`. The site is served under `/<repository name>/`. The build gets that base path
+from the repository name, and every internal link goes through `import.meta.env.BASE_URL`, so
+renaming the repository needs no code change. To check a sub-path build locally:
+
+```sh
+npx vite build --base=/quaternions/ && npx vite preview --base=/quaternions/
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party material keeps its own license. The ETH papers and Lean
+files in `public/research/eth/` and the Lean excerpts listed in `public/licenses/` are Apache-2.0,
+with the license texts next to them.
 
 ## Research review
 

@@ -1,8 +1,26 @@
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+
+// Pages that declare no icon get public/favicon.ico under the base path.
+// Without the link the browser asks for /favicon.ico at the host root, which
+// is not this site when it is served from a sub-path (GitHub Pages).
+function favicon(): Plugin {
+  let base = '/';
+  return {
+    name: 'favicon',
+    configResolved(config) {
+      base = config.base;
+    },
+    transformIndexHtml(html) {
+      if (/rel=["'](shortcut )?icon["']/.test(html)) return;
+      return [{ tag: 'link', attrs: { rel: 'icon', href: `${base}favicon.ico` }, injectTo: 'head' }];
+    },
+  };
+}
 
 export default defineConfig({
+  plugins: [favicon()],
   build: {
     // three.js alone is ~600 kB minified; raise the limit so the warning stays meaningful
     chunkSizeWarningLimit: 1000,
