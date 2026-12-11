@@ -17,6 +17,9 @@ export interface DeepMeta {
 	kind?: 'foundations';
 	area?: string;
 	demos?: string[];
+	// Timeline entries a foundations page gives the background for: their
+	// cards and the lab pages of their demos link here as well
+	explains?: string[];
 }
 
 export const deeps: DeepMeta[] = [
@@ -217,5 +220,53 @@ export const deeps: DeepMeta[] = [
 		date: '2026-08-26',
 		entries: ['primegaps'],
 		thumb: 'primegaps',
+	},
+	{
+		name: 'crouzeix',
+		title: 'Crouzeix’s conjecture: what the numerical range controls',
+		label: 'Crouzeix',
+		question: 'Why can a region of the plane bound every polynomial of a matrix when its eigenvalues cannot, and why is the constant 2?',
+		blurb: 'Spectrum, pseudospectra and numerical range computed for non-normal matrices; transient growth against Kreiss bounds; a two-variable model of transition to turbulence; the Crouzeix–Palencia argument and the Lorist–Schwenninger lemma evaluated on the boundary; a search for counterexamples; Taylor and GMRES error bounds.',
+		date: '2026-07-27',
+		entries: ['crouzeix'],
+		thumb: 'crouzeix',
+	},
+	{
+		name: 'criticalline',
+		title: 'Two thirds of the zeros on the critical line',
+		label: 'Critical line',
+		question: 'How do you prove that a fixed share of the zeros of ζ lie exactly on the critical line, and how did 2026 jump from 0.417 to 0.672?',
+		blurb: 'Hardy’s Z, Levinson’s mollifier and Conrey’s mean-value formula computed live; Montgomery’s pair correlation made unconditional in 2026.',
+		date: '2026-08-10',
+		entries: ['zeros'],
+		thumb: 'zerofraction',
+	},
+	{
+		name: 'kakeya',
+		title: 'Kakeya sets, from finite fields to three dimensions',
+		label: 'Kakeya',
+		question: 'How small can a set be that contains a segment in every direction, and why did three dimensions take until 2025?',
+		blurb: 'Perron trees with exact areas, Córdoba’s tube overlaps, bushes and hairbrushes, minimal Kakeya sets over finite fields, Dvir’s proof run in exact arithmetic, the Heisenberg set over 𝔽_{q²}, stickiness, and the 2025 Wang–Zahl theorem.',
+		date: '2026-12-11',
+		entries: [],
+		thumb: 'kakeya',
+		kind: 'foundations',
+		area: 'Analysis',
+		demos: ['kakeya'],
+		explains: ['fields', 'harmonic3d', 'localsmoothing'],
+	},
+	{
+		name: 'hilbert6',
+		title: 'From Newton to Navier–Stokes',
+		label: 'Hilbert’s sixth',
+		question: 'How do billiard balls obeying Newton’s laws turn into a gas obeying Boltzmann’s equation, and that into a fluid?',
+		blurb: 'One hard-disk gas seen as particles, a density and a fluid; the Boltzmann–Grad limit measured; DSMC against particles; collision trees and recollisions; Lanford’s radius; a measured shear viscosity against Enskog; and the Deng–Hani–Ma chain to the fluid equations.',
+		date: '2026-12-11',
+		entries: [],
+		thumb: 'boltzmann',
+		kind: 'foundations',
+		area: 'Physics & PDE',
+		demos: ['boltzmann', 'vortex'],
+		explains: ['fields'],
 	},
 ];

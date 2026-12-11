@@ -41,7 +41,7 @@ const BASE = import.meta.env.BASE_URL;
 // and the other deep dives
 export function footHtml(name: string): string {
 	const deep = findDeep(name)!;
-	const cards = [...deep.entries].map((id) => findEntry(id)!).sort((a, b) => a.date.localeCompare(b.date));
+	const cards = [...deep.entries, ...(deep.explains ?? [])].map((id) => findEntry(id)!).sort((a, b) => a.date.localeCompare(b.date));
 	const demos = deepDemos(deep);
 	const others = deeps.filter((d) => d !== deep);
 	const col = (title: string, items: string[]): string => (items.length ? `<div><p>${title}</p>${items.join('')}</div>` : '');

@@ -1,0 +1,93 @@
+/* Page styles for the critical-line deep dive (on top of ../deep.css and ../study.css) */
+
+.cl-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  image-rendering: auto;
+}
+
+.cl-grid3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.study-grid.cl-wide-left {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+
+.cl-kappa-info {
+  margin-top: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cl-table {
+  border-collapse: collapse;
+  font: 12px/1.5 var(--mono);
+  color: var(--text);
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.cl-table th,
+.cl-table td {
+  padding: 2px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cl-table th:first-child,
+.cl-table td:first-child {
+  text-align: left;
+}
+
+.cl-table th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.cl-records {
+  margin: 14px 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cl-records td:nth-child(3),
+.cl-records td:nth-child(4) {
+  white-space: normal;
+  text-align: left;
+}
+
+.cl-records td.cl-num {
+  color: var(--green);
+}
+
+@media (max-width: 1100px) {
+  .cl-grid3 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .cl-grid3 > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .cl-grid3,
+  .study-grid.cl-wide-left {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cl-kappa-info .cl-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.cl-kappa-info .cl-pub td:not(:first-child) {
+  white-space: nowrap;
+}

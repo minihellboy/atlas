@@ -1,0 +1,170 @@
+/* Page styles for the Crouzeix deep dive (on top of ../deep.css and ../study.css) */
+
+.cz-stage {
+  position: relative;
+  width: 100%;
+}
+
+.cz-stage > canvas {
+  position: absolute;
+  image-rendering: auto;
+}
+
+.cz-stage > svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.cz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.cz-grid.even {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.cz-side {
+  font: 13px/1.6 var(--mono);
+  color: var(--text);
+  min-width: 0;
+}
+
+.cz-side h3 {
+  margin: 0 0 10px;
+  font: 19px/1.3 var(--serif);
+  color: var(--text);
+}
+
+.cz-side dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 14px;
+  margin: 0 0 12px;
+}
+
+.cz-side dt {
+  color: var(--muted);
+}
+
+.cz-side dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cz-key {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+  font: 12.5px/1.55 system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.cz-key li {
+  margin: 2px 0;
+}
+
+.cz-key i {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 8px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.cz-key i.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.cz-status {
+  color: var(--muted);
+  font: 12px var(--mono);
+  min-height: 1.6em;
+}
+
+.cz-ok {
+  color: var(--green);
+}
+
+.cz-bad {
+  color: var(--red);
+}
+
+.cz-edit {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 74px;
+  margin: 6px 0;
+  padding: 6px 8px;
+  background: #15151d;
+  color: var(--text);
+  border: 1px solid #484857;
+  border-radius: 4px;
+  font: 13px/1.5 var(--mono);
+  resize: vertical;
+}
+
+.cz-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cz-table table {
+  border-collapse: collapse;
+  font: 12.5px/1.5 var(--mono);
+  color: var(--text);
+  width: 100%;
+}
+
+.cz-table th,
+.cz-table td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cz-table th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.cz-table td:first-child,
+.cz-table th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+.cz-table tr.cz-hl td {
+  color: var(--accent);
+}
+
+.cz-steps {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font: 13px/1.6 system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.cz-steps b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .cz-grid,
+  .cz-grid.even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cz-side {
+    font-size: 12px;
+  }
+}

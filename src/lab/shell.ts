@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { deepFor, demoEntries } from '../content';
+import { deepsFor, demoEntries } from '../content';
 import { ladderHtml, mountFigure } from '../deep/page';
 import { findDemo, statusLabel } from '../demos';
 import { mountNav } from '../nav';
@@ -81,13 +81,13 @@ app.innerHTML = `
 		<section class="lab-section lab-results">
 			<h2>On the 2026 timeline</h2>
 			${entries.map((e) => {
-				const dive = deepFor(e.id);
+				const dives = deepsFor(e.id);
 				return `<article class="lab-result">
 					<h3><a href="${BASE}timeline/#${e.id}">${e.title}</a></h3>
 					<p>${texify(e.statement)}</p>
 					<p class="who">${e.who}${e.caveat ? ` · ${texify(e.caveat)}` : ''}</p>
 					${ladderHtml(e)}
-					<p class="links">${dive ? `<a href="${BASE}deep/${dive.name}/">Deep dive: ${dive.title}</a> · ` : ''}${e.sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join(' · ')}</p>
+					<p class="links">${dives.map((d) => `<a href="${BASE}deep/${d.name}/">Deep dive: ${d.title}</a> · `).join('')}${e.sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join(' · ')}</p>
 				</article>`;
 			}).join('')}
 			<p class="lab-lead">The scene illustrates the statement. It does not reproduce the proof.</p>

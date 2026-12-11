@@ -55,6 +55,7 @@ export const page: LabPage = {
 			<p>The conjecture is tied to the deepest questions of Fourier analysis, because a wave packet is concentrated on a tube: restriction, Bochner–Riesz and local smoothing all imply it. Wang and Zahl proved it in ${tex`\R^3`} in 2025, and Hong Wang received a Fields Medal in 2026.</p>`],
 	],
 	connections: [
+		['Kakeya sets', `${deep('kakeya', 'Kakeya sets, from finite fields to three dimensions')} computes the Perron tree's area exactly, runs Dvir's finite-field proof and explains the Wang–Zahl theorem.`],
 		['Fourier analysis', `${deep('localsmoothing', 'Local smoothing in every dimension')} explains the chain from Kakeya to restriction and wave equations, and the 2026 claims about it.`],
 		['Fields Medals 2026', `${timeline('fields', 'The timeline entry')}; ${lab('boltzmann')} illustrates another of the four.`],
 		['Incidences', `${lab('unitdistance')} asks the discrete version: how often can circles of the same radius pass through the same points?`],

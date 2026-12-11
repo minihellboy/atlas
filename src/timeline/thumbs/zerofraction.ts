@@ -3,7 +3,7 @@ import { createSvg, el, smooth, text, type Thumb } from '../../overview/thumbs/s
 // Proven lower bounds for the proportion of nontrivial zeros of ζ on the
 // critical line: Selberg's positive proportion (1942), Levinson's method and
 // its refinements, then the 2026 jump to 67.25%. Values (all zeros counted
-// with multiplicity): Levinson 1974 0.3474, Conrey 1989 0.4088,
+// with multiplicity): Levinson 1974 0.3420, Conrey 1989 0.4088,
 // Bui–Conrey–Young 2011 0.4105, Pratt–Robles–Zaharescu–Zeindler 2020 0.417293.
 export const thumb: Thumb = (host) => {
 	const svg = createSvg(host);
@@ -23,7 +23,7 @@ export const thumb: Thumb = (host) => {
 	// Selberg: a positive but tiny proportion
 	const HIST: [number, number, string][] = [
 		[1942, 0.012, 'Selberg > 0'],
-		[1974, 0.3474, 'Levinson 34.7%'],
+		[1974, 0.342, 'Levinson 34.2%'],
 		[1989, 0.4088, 'Conrey 40.9%'],
 		[2011, 0.4105, 'Bui–Conrey–Young 41.05%'],
 		[2020, 0.417293, 'PRZZ 41.73%'],
@@ -37,7 +37,7 @@ export const thumb: Thumb = (host) => {
 	el('path', { d, fill: 'none', stroke: '#4d7ea8', 'stroke-width': 1.4 }, svg);
 	for (const [year, f] of HIST) el('circle', { cx: xOf(year), cy: yOf(f), r: 1.8, fill: '#8ab4dc' }, svg);
 	text(svg, xOf(1942) + 3, yOf(0.012) - 4, 'Selberg 1942: > 0', { 'font-size': 7, fill: '#8a8fa8' });
-	text(svg, xOf(1974) - 2, yOf(0.3474) - 4, 'Levinson 34.7%', { 'font-size': 7, fill: '#8a8fa8', 'text-anchor': 'end' });
+	text(svg, xOf(1974) - 2, yOf(0.342) - 4, 'Levinson 34.2%', { 'font-size': 7, fill: '#8a8fa8', 'text-anchor': 'end' });
 	text(svg, xOf(1989) - 2, yOf(0.4088) - 4, 'Conrey 40.9%', { 'font-size': 7, fill: '#8a8fa8', 'text-anchor': 'end' });
 	text(svg, xOf(2020) - 2, yOf(0.4173) + 10, '41.73% (2020)', { 'font-size': 7, fill: '#8ab4dc', 'text-anchor': 'end' });
 

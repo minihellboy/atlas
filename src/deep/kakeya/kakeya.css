@@ -1,0 +1,46 @@
+/* Page styles for the Kakeya deep dive (on top of ../deep.css and ../study.css) */
+
+.kk-stage {
+  position: relative;
+}
+
+.kk-stage canvas {
+  position: absolute;
+  image-rendering: auto;
+}
+
+.kk-stage svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kk-table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 18px 0;
+}
+
+.kk-table table {
+  min-width: 640px;
+}
+
+.kk-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table.kk-objects {
+  margin: 18px 0;
+}
+
+.study-figure .fig-body .kk-stage + .readout,
+.study-figure .readout a {
+  overflow-wrap: anywhere;
+}
+
+.kk-table th {
+  text-transform: none;
+}

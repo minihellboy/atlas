@@ -118,6 +118,25 @@ Live at <https://minihellboy.github.io/atlas/>.
     checked against OEIS, factorial and primorial runs, covering [1, y] by residue classes with a BigInt CRT
     certificate, j(P_k) by exact search against A048670, Ψ, Dickman's ρ and Rankin's trick, the large-prime stage,
     the 2026 tilted residue law against Monte Carlo, the bounds in iterated logarithms); `npm run test:primegaps`
+  - `/deep/crouzeix/` – Crouzeix's conjecture and what the numerical range controls (spectrum, ε-pseudospectra and W(A) computed
+    in a worker for Jordan, Grcar, Toeplitz and editable matrices, random perturbations against the pseudospectra, Johnson's
+    supporting lines, ‖e^{tA}‖ and ‖A^k‖ against the spectral, numerical-abscissa and Kreiss bounds, the TTRD model of
+    transition to turbulence, von Neumann and Okubo–Ando sampled live, the Crouzeix–Palencia argument and the Lorist–Schwenninger
+    lemma evaluated by quadrature on ∂W, a BFGS search for counterexamples stalling at 2, Taylor and GMRES error bounds);
+    `npm run test:crouzeix`
+  - `/deep/criticalline/` – two thirds of the zeros on the critical line (a record chart from Selberg to 2026, Hardy's Z by
+    Riemann–Siegel with Gram points, zeros counted by winding number, N(T) and S(T), Levinson's V and the mollifier as heatmaps,
+    Littlewood's lemma with both sides computed, Conrey's mean-value formula as a live κ calculator reproducing 0.3420–0.4088,
+    Montgomery's window constants against real zeros, and the rank–trace inequality of the 2026 Alpöge–Furman proof);
+    `npm run test:criticalline`
+  - `/deep/kakeya/` – foundations: Kakeya sets from finite fields to ℝ³ (Perron trees with exact union areas, Córdoba's L²
+    argument, bushes and hairbrushes as voxel volumes, minimal Kakeya sets in 𝔽_q² by search against Blokhuis–Mazzocca, Dvir's
+    proof run in exact arithmetic with the DKSS bound, the Heisenberg set over 𝔽_{q²}, stickiness as covering numbers, the
+    bounds from 1971 to Wang–Zahl 2025, and the implications to restriction and local smoothing); `npm run test:kakeya`
+  - `/deep/hilbert6/` – foundations: from Newton to Navier–Stokes (one hard-disk gas as particles, density and fluid, the
+    Boltzmann–Grad limit measured against Enskog, DSMC against the particle system, collision trees and recollisions as in
+    Deng–Hani–Ma, Lanford's radius, the collision integral by Monte Carlo, a shear-wave viscosity against the Enskog value,
+    and the chain of theorems to the fluid equations); `npm run test:hilbert6`
 
   Each is `deep/<name>/index.html` (picked up by `vite.config.ts` automatically) plus
   `src/deep/<name>/`; shared styles, figure helpers (`figure.ts`) and page scaffolding (`page.ts`) are in

@@ -52,7 +52,7 @@ const running: Running[] = [];
 for (const deep of [...deeps].sort((a, b) => b.date.localeCompare(a.date))) {
 	const entry = deepEntry(deep);
 	const eyebrow = entry ? `${kindLabel[entry.kind]} · ${entry.area} · ${longDate(deep.date)}` : `Foundations · ${deep.area ?? 'Background'}`;
-	const cards = deep.entries.map((id) => findEntry(id)!).sort((a, b) => a.date.localeCompare(b.date));
+	const cards = [...deep.entries, ...(deep.explains ?? [])].map((id) => findEntry(id)!).sort((a, b) => a.date.localeCompare(b.date));
 	const demos = deepDemos(deep);
 	const row = document.createElement('article');
 	row.className = 'deep-row';

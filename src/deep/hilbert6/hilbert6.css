@@ -1,0 +1,117 @@
+/* Page styles for the Hilbert's sixth deep dive (on top of ../deep.css) */
+
+.h6-three,
+.h6-two,
+.h6-tree {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.h6-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.h6-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.h6-tree {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.h6-panel {
+  min-width: 0;
+}
+
+.h6-panel-title {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font: 12px/1.4 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.h6-panel canvas {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #0b0b0f;
+}
+
+.h6-choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.h6-table {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+table.h6-small {
+  width: auto;
+  margin-top: 8px;
+  font: 12px/1.4 var(--mono, ui-monospace, monospace);
+}
+
+table.h6-small td,
+table.h6-small th {
+  padding: 4px 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+table.h6-small th[colspan] {
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+table.h6-small td.bad {
+  color: var(--red);
+}
+
+.h6-note,
+.h6-detail {
+  margin-top: 10px;
+  color: var(--muted);
+  font: 13px/1.55 system-ui, sans-serif;
+}
+
+.h6-note {
+  overflow-x: auto;
+}
+
+.h6-note table {
+  margin-top: 8px;
+}
+
+.h6-detail {
+  min-height: 4.8em;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.h6-tag {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  .h6-three,
+  .h6-two,
+  .h6-tree {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fig-body .h6-three canvas,
+  .fig-body .h6-tree canvas {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}

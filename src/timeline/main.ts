@@ -1,4 +1,4 @@
-import { deepFor, deeps, entryDemos, findEntry, results, thumbs } from '../content';
+import { deepFor, deepsFor, deeps, entryDemos, findEntry, results, thumbs } from '../content';
 import { labHref } from '../demos';
 import { mountNav } from '../nav';
 import { runThumbs, type Running } from '../overview/runner';
@@ -45,7 +45,7 @@ app.innerHTML = `
 			<p class="eyebrow">Timeline · January – October 2026</p>
 			<h1>A year of proofs</h1>
 			<p class="lede">${results.length} results from 2026, each with where it stands: announced, checked by experts, machine-checked in Lean, or published.
-			${count((e) => !!e.demos?.length)} have an interactive demo in the lab, ${count((e) => !!deepFor(e.id))} a <a href="${BASE}deep/">deep dive</a>. ${count((e) => e.origin !== 'human')} involved AI.</p>
+			${count((e) => !!e.demos?.length)} have an interactive demo in the lab, ${count((e) => deepsFor(e.id).length > 0)} a <a href="${BASE}deep/">deep dive</a>. ${count((e) => e.origin !== 'human')} involved AI.</p>
 		</div>
 		<div class="ladder-legend">
 			${RUNGS.map(([, label, help], i) => `<div><span class="rung on r${i}"></span><b>${label}</b><span>${help}</span></div>`).join('')}
@@ -107,12 +107,13 @@ for (const e of sorted) {
 function renderEntry(e: Entry): HTMLElement {
 	const article = document.createElement('article');
 	const deep = deepFor(e.id);
+	const dives = deepsFor(e.id);
 	const demos = entryDemos(e);
 	article.className = `entry k-${e.kind} o-${e.origin}${e.aside ? ' aside' : ''}${deep?.thread ? ' in-thread' : ''}`;
 	article.id = e.id;
 
 	// The thumbnail opens the deep dive if there is one, else the first lab demo
-	const href = deep ? `${BASE}deep/${deep.name}/` : demos.length ? labHref(demos[0]) : '';
+	const href = dives.length ? `${BASE}deep/${dives[0].name}/` : demos.length ? labHref(demos[0]) : '';
 	const thumb = e.thumb ? thumbs[e.thumb] : undefined;
 	const ladder = RUNGS.map(([key, label, help], i) => `<span class="rung r${i} ${e.ladder[key] ? 'on' : ''}" title="${help}">${label}</span>`).join('');
 
@@ -129,7 +130,7 @@ function renderEntry(e: Entry): HTMLElement {
 				<div class="ladder">${ladder}</div>
 				${e.caveat ? `<p class="caveat">${texify(e.caveat)}</p>` : ''}
 				<div class="links">
-					${deep ? `<a class="open" href="${BASE}deep/${deep.name}/">Deep dive →</a>` : ''}
+					${dives.map((d) => `<a class="open" href="${BASE}deep/${d.name}/">${d === deep ? 'Deep dive →' : `Background: ${d.label} →`}</a>`).join('')}
 					${demos.map((d) => `<a class="open" href="${labHref(d)}">Open demo: ${d.title} →</a>`).join('')}
 					${e.sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a>`).join('')}
 				</div>
@@ -181,7 +182,7 @@ function applyFilters(): void {
 			(active.area.size === 0 || active.area.has(e.area)) &&
 			(active.origin.size === 0 || active.origin.has(e.origin)) &&
 			(!active.demo || !!e.demos?.length) &&
-			(!active.deep || !!deepFor(e.id));
+			(!active.deep || deepsFor(e.id).length > 0);
 		cards.get(e.id)!.hidden = !show;
 		track.querySelector<HTMLElement>(`.dot[data-id="${e.id}"]`)!.classList.toggle('off', !show);
 	}
