@@ -194,7 +194,7 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 		classical: true,
 		claim12: true,
 		claim8: true,
-		animate: true,
+		animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 		speed: 1,
 	};
 
@@ -254,6 +254,10 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 		zetaGrid(sigmas, ts, valRe, valIm);
 
 		const count = nS * nT;
+		// Release buffers before replacing attributes. Normals must be resized too:
+		// computeVertexNormals() otherwise reuses the previous, possibly shorter array.
+		geometry.dispose();
+		geometry.deleteAttribute('normal');
 		geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
 		geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
 
@@ -284,7 +288,7 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 	const color = new THREE.Color();
 
 	// Heights and domain colors from the stored values
-	function shade(): void {
+	function shade(updateHeights = true): void {
 		const position = geometry.attributes.position as THREE.BufferAttribute;
 		const colors = geometry.attributes.color as THREE.BufferAttribute;
 		const pos = position.array as Float32Array;
@@ -298,30 +302,34 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 				const im = valIm[k];
 				const abs = Math.hypot(re, im);
 
-				pos[k * 3] = x;
-				pos[k * 3 + 1] = heightOf(abs);
-				pos[k * 3 + 2] = sigmaToZ(sigmas[i]);
+				if (updateHeights) {
+					pos[k * 3] = x;
+					pos[k * 3 + 1] = heightOf(abs);
+					pos[k * 3 + 2] = sigmaToZ(sigmas[i]);
+				}
 
 				// Hue = arg ζ; lightness ramps within each doubling of |ζ|,
 				// giving the contour rings of classic domain coloring
 				const hue = Math.atan2(im, re) / (2 * Math.PI) + 1;
 				const l2 = Math.log2(abs);
-				const ramp = l2 - Math.floor(l2);
+				// At an exact zero log2|ζ| is −∞, so its fractional part is undefined.
+				const ramp = Number.isFinite(l2) ? l2 - Math.floor(l2) : 0.5;
 				const light = 0.42 + params.contours * 0.22 * (ramp - 0.5);
-				color.setHSL(hue % 1, 0.9, light);
+				color.setHSL(hue % 1, abs === 0 ? 0 : 0.9, light);
 				col[k * 3] = color.r;
 				col[k * 3 + 1] = color.g;
 				col[k * 3 + 2] = color.b;
 			}
 		}
 
-		position.needsUpdate = true;
 		colors.needsUpdate = true;
-		geometry.computeVertexNormals();
-		geometry.computeBoundingSphere();
-
-		for (const line of stripLines) line.update(surfaceData);
-		drapeBands();
+		if (updateHeights) {
+			position.needsUpdate = true;
+			geometry.computeVertexNormals();
+			geometry.computeBoundingSphere();
+			for (const line of stripLines) line.update(surfaceData);
+			drapeBands();
+		}
 	}
 
 	// --- Lines on the surface along Re s = 0, 1/2, 1 ---------------------------------
@@ -356,7 +364,7 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 	zBaselineGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
 	const zBaseline = new THREE.Line(zBaselineGeometry, new THREE.LineBasicMaterial({ color: 0x77705a }));
 	zGroup.add(zCurve, zBaseline);
-	const zTitle = makeLabel('Hardy Z(t) on Re s = ½  (real; sign changes = zeros)', '#ffe066', 12);
+	const zTitle = makeLabel('Hardy Z(t) on Re s = ½  (sign changes locate zeros)', '#ffe066', 12);
 	zGroup.add(zTitle);
 
 	let zValues = new Float64Array(0);
@@ -373,6 +381,7 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 	// Dashed drops from each sign change of Z down to the pit on the surface
 	const dropGeometry = new THREE.BufferGeometry();
 	dropGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(64 * 6), 3));
+	dropGeometry.setAttribute('lineDistance', new THREE.BufferAttribute(new Float32Array(64 * 2), 1));
 	const drops = new THREE.LineSegments(
 		dropGeometry,
 		new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.2, gapSize: 0.15, transparent: true, opacity: 0.45 })
@@ -425,19 +434,22 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 		const pit = heightRange()[0];
 		const m = new THREE.Matrix4();
 		const dropAttribute = dropGeometry.attributes.position as THREE.BufferAttribute;
+		const dropDistances = dropGeometry.attributes.lineDistance as THREE.BufferAttribute;
 		const count = Math.min(zeros.length, 64);
 		for (let k = 0; k < count; k++) {
 			const x = tToX(zeros[k]);
 			zeroMarkers.setMatrixAt(k, m.makeTranslation(x, pit, 0));
 			dropAttribute.setXYZ(2 * k, x, base, 0);
 			dropAttribute.setXYZ(2 * k + 1, x, pit, 0);
+			dropDistances.setX(2 * k, 0);
+			dropDistances.setX(2 * k + 1, base - pit);
 			zeroLabelGroup.children[k].position.set(x, base + 0.45, 0);
 		}
 		zeroMarkers.count = count;
 		zeroMarkers.instanceMatrix.needsUpdate = true;
 		dropAttribute.needsUpdate = true;
+		dropDistances.needsUpdate = true;
 		dropGeometry.setDrawRange(0, count * 2);
-		drops.computeLineDistances();
 
 		const top = heightRange()[1];
 		const postAttribute = polePostGeometry.attributes.position as THREE.BufferAttribute;
@@ -526,7 +538,7 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 	const swatch = (c: number): string =>
 		`<span style="display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:#${c.toString(16).padStart(6, '0')}"></span>`;
 	const rows = [
-		`${swatch(CLASSICAL.color)}<b>0 &lt; Re s &lt; 1</b> &mdash; proven. No zeros for Re s &gt; 1 (Euler product) or on Re s = 1 (Hadamard, de la Vall&eacute;e Poussin 1896); Re s &le; 0 by symmetry.`,
+		`${swatch(CLASSICAL.color)}<b>0 &lt; Re s &lt; 1</b> &mdash; proven for nontrivial zeros. Euler product for Re s &gt; 1; boundary nonvanishing (1896) and the functional equation. Trivial zeros: −2, −4, …`,
 		`${swatch(CLAIM_12.color)}<b>1/12 &le; Re s &le; 11/12</b> &mdash; <i>claim</i>`,
 		`${swatch(CLAIM_8.color)}<b>1/8 &le; Re s &le; 7/8</b> &mdash; <i>claim</i> ("quasi-Riemann hypothesis")`,
 		`${swatch(RH.color)}<b>Re s = 1/2</b> &mdash; Riemann hypothesis, <i>open</i>`,
@@ -534,18 +546,20 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 	legend.innerHTML =
 		'<div style="font-weight:600;margin-bottom:4px;color:#eee">Where can the nontrivial zeros be?</div>' +
 		rows.map((r, i) => `<div data-row="${i}" style="margin:2px 0">${r}</div>`).join('') +
-		'<div style="margin-top:6px;color:#e9b872">Both claims: <b>claimed Oct 2026, AI-assisted, pending human verification</b> ' +
-		'(AI-generated manuscript reported by Quanta, 2026-10-19; not peer reviewed). Zero-free half-plane Re s &gt; 7/8 (resp. 11/12), mirrored by &rho; &harr; 1 &minus; &rho;&#772;.</div>' +
-		'<div style="margin-top:6px;color:#888">Walls only illustrate the statements, not their proofs. Surface: ζ by Euler&ndash;Maclaurin, hue = arg ζ, height = log|ζ| (clamped). ' +
-		'Dots: zeros found as sign changes of Z(t); every known zero lies on Re s = ½. Re s is stretched ×' +
-		'0' +
+		'<div style="margin-top:6px;color:#e9b872"><b>Two original preprints:</b> September 30 (7/8; Lean sources released) and October 5 (11/12; shorter proof). Source review: 2026-11-15; no local Lean rebuild. ' +
+		`<a href="${import.meta.env.BASE_URL}deep/quasirh/" style="color:#8ad6bf">Read the proof study and original sources →</a></div>` +
+		'<div style="margin-top:6px;color:#aaa">Walls only illustrate the statements, not their proofs. Surface: ζ by Euler&ndash;Maclaurin, hue = arg ζ, height = <span data-height></span> (clamped). ' +
+		'Dots: numerical sign-changing zeros of Z(t). This scan cannot rule out off-line or even-multiplicity zeros. Re s is stretched ×' +
+		'<span data-stretch></span>' +
 		' relative to Im s.</div>';
 	document.body.appendChild(legend);
 	const legendRows = Array.from(legend.querySelectorAll<HTMLDivElement>('[data-row]'));
-	const stretchNote = legend.lastElementChild as HTMLDivElement;
+	const heightNote = legend.querySelector<HTMLElement>('[data-height]')!;
+	const stretchNote = legend.querySelector<HTMLElement>('[data-stretch]')!;
 
 	function updateStretchNote(): void {
-		stretchNote.innerHTML = stretchNote.innerHTML.replace(/×\d+/, '×' + Math.round((SCALE_SIGMA * params.T) / LENGTH_T));
+		heightNote.textContent = params.height;
+		stretchNote.textContent = ((SCALE_SIGMA * params.T) / LENGTH_T).toFixed(2).replace(/\.?0+$/, '');
 	}
 
 	// --- Band animation -------------------------------------------------------------------
@@ -603,6 +617,7 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 		layoutCriticalLine();
 		layoutBands();
 		buildAxes();
+		updateStretchNote();
 	}
 
 	const surfaceFolder = gui.addFolder('Surface');
@@ -610,7 +625,7 @@ export const setup: DemoSetup = ({ renderer, scene, camera, controls, gui }) => 
 	surfaceFolder.add(params, 'resolution', 0.5, 2, 0.25).onFinishChange(rebuildAll);
 	surfaceFolder.add(params, 'height', ['log|ζ|', '|ζ|']).onChange(restyle);
 	surfaceFolder.add(params, 'heightScale', 0.2, 2, 0.05).name('height scale').onChange(restyle);
-	surfaceFolder.add(params, 'contours', 0, 1, 0.05).name('|ζ| contours').onChange(shade);
+	surfaceFolder.add(params, 'contours', 0, 1, 0.05).name('|ζ| contours').onChange(() => shade(false));
 
 	const zerosFolder = gui.addFolder('Critical line');
 	zerosFolder.add(params, 'showZeros').name('show zeros').onChange(updateVisibility);

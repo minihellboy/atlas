@@ -1,5 +1,80 @@
 /* Page-specific styles for the ETH deep dive */
 
+.eth-page article { min-width: 0; }
+.eth-page .toc { max-height: calc(100dvh - 85px); overflow-y: auto; }
+.eth-page :is(button, input, select, summary, a, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.eth-page .controls label { max-width: 100%; flex-wrap: wrap; }
+.eth-page .controls select { max-width: 100%; }
+.eth-page .controls .readout { flex-basis: 100%; white-space: normal; line-height: 1.7; }
+.eth-page .eth-reading-paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 56px; border-bottom: 1px solid var(--line); }
+.eth-page .eth-reading-paths a { display: block; padding: 22px 20px; color: var(--text); text-decoration: none; border-right: 1px solid var(--line); font: 18px/1.4 var(--serif); }
+.eth-page .eth-reading-paths a:first-child { border-left: 1px solid var(--line); }
+.eth-page .eth-reading-paths a:hover { background: var(--card); }
+.eth-page .eth-reading-paths span { display: block; font: 10px/1.6 var(--mono); color: var(--accent); margin-bottom: 8px; letter-spacing: .08em; }
+.eth-page .eth-lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.eth-page .eth-lab-grid > * { min-width: 0; }
+.eth-page .eth-step-rail, .eth-page .eth-evidence-rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.eth-page .eth-evidence-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.eth-page .eth-step-rail li { margin: 0; }
+.eth-page :is(.eth-step-rail, .eth-evidence-rail) button { width: 100%; height: 100%; min-height: 58px; padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--muted); text-align: left; font: 12px/1.6 var(--mono); cursor: pointer; }
+.eth-page :is(.eth-step-rail, .eth-evidence-rail) button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+.eth-page .eth-inspector { border-left: 2px solid var(--accent); padding: 4px 0 4px 20px; }
+.eth-page .eth-inspector h3 { font: 24px/1.3 var(--serif); margin: 8px 0 20px; color: var(--text); }
+.eth-page .eth-inspector dl { display: grid; grid-template-columns: 85px minmax(0, 1fr); gap: 10px 16px; }
+.eth-page .eth-inspector dt { color: var(--muted); font: 11px/1.8 var(--mono); }
+.eth-page .eth-inspector dd { margin: 0; }
+.eth-page .eth-inspector p { font-size: 14px; }
+.eth-page .eth-kicker, .eth-page .eth-verdict { color: var(--accent); font: 11px/1.8 var(--mono); letter-spacing: .03em; }
+.eth-page .eth-verdict.is-checked { color: var(--green); }
+.eth-page .eth-review-log { max-width: 900px; border-top: 1px solid var(--line); margin: 28px 0; }
+.eth-page .eth-review-log > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; border-bottom: 1px solid var(--line); padding: 14px 0; }
+.eth-page .eth-review-log time { color: var(--green); font: 11px/1.8 var(--mono); }
+.eth-page .eth-review-log p { margin: 0; }
+.eth-page .eth-downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; margin: 24px 0; border-top: 1px solid var(--line); }
+.eth-page .eth-downloads a { padding: 18px 12px 18px 0; border-bottom: 1px solid var(--line); color: var(--text); font: 20px/1.4 var(--serif); text-decoration: none; }
+.eth-page .eth-downloads a:hover { color: var(--blue); }
+.eth-page .eth-downloads span { display: block; margin-top: 6px; color: var(--muted); font: 11px/1.7 var(--mono); }
+.eth-page .eth-source-count { color: var(--muted); font: 11px/1.8 var(--mono); }
+.eth-page .eth-source-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; gap: 0 32px; max-height: 720px; overflow-y: auto; overscroll-behavior-y: contain; }
+.eth-page .eth-source-list li { margin: 0; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.eth-page .eth-source-list a { display: block; margin: 6px 0; font: 18px/1.35 var(--serif); }
+.eth-page .eth-source-meta, .eth-page .eth-source-state { color: var(--muted); font: 10px/1.7 var(--mono); }
+.eth-page .eth-source-state { color: var(--green); }
+.eth-page .eth-source-author { display: block; color: var(--text); font-size: 12px; }
+.eth-page .eth-source-list p { font-size: 12px; margin: 10px 0; }
+.eth-page input[type=search] { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; width: min(280px, 100%); box-sizing: border-box; font: 12px var(--mono); }
+.eth-page .eth-wide-plot { overflow-x: auto; overscroll-behavior-x: contain; }
+.eth-page .eth-wide-plot > svg { min-width: 850px; }
+.eth-page .eth-scroll-note { display: none; }
+.eth-page .eth-subheading { font: 24px/1.35 var(--serif); color: var(--text); margin: 32px 0 12px; }
+.eth-page .eth-chain-heading { margin-bottom: 24px; }
+.eth-page .eth-chain-heading > p:last-child { font: 28px/1.35 var(--serif); color: var(--text); margin: 8px 0; }
+.eth-page .eth-chain-heading em { color: var(--green); font-style: normal; }
+.eth-page .eth-chain { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; gap: 20px; padding: 0; margin: 0 0 28px; }
+.eth-page .eth-chain li { position: relative; min-width: 0; margin: 0; }
+.eth-page .eth-chain li:not(:last-child)::after { content: '→'; position: absolute; top: 46%; right: -16px; font: 16px var(--mono); color: var(--green); }
+.eth-page .eth-chain button { display: flex; flex-direction: column; align-items: start; gap: 12px; width: 100%; height: 100%; min-height: 155px; text-align: left; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-top: 2px solid var(--green); padding: 18px 14px; border-radius: 3px; cursor: pointer; }
+.eth-page .eth-chain button:hover { background: var(--card); }
+.eth-page .eth-chain button[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--bg)); }
+.eth-page .eth-stage-number { color: var(--green); font: 12px/1.3 var(--mono); }
+.eth-page .eth-chain strong { font: 20px/1.2 var(--serif); }
+.eth-page .eth-chain small { font: 10px/1.6 var(--mono); color: var(--muted); }
+.eth-page .eth-chain-receipt { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.eth-page .eth-chain-receipt span { display: block; font: 10px/1.6 var(--mono); color: var(--muted); }
+.eth-page .eth-chain-receipt strong { display: block; margin-top: 5px; font: 13px/1.6 var(--mono); color: var(--green); }
+.eth-page .eth-chain-receipt p { grid-column: 1 / -1; font-size: 12px; margin: 0; }
+.eth-page .eth-statement-panel h3 { font: 25px/1.35 var(--serif); color: var(--text); margin: 4px 0 20px; }
+.eth-page .eth-contract-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.eth-page .eth-contract-pair > div { min-width: 0; padding: 20px 16px; background: var(--bg); border: 1px solid var(--line); border-top: 2px solid var(--blue); }
+.eth-page .eth-contract-pair > div:last-child { border-top-color: var(--accent); }
+.eth-page .eth-contract-pair > div > span { font: 11px/1.7 var(--mono); color: var(--muted); }
+.eth-page .eth-contract-pair .tex-block { margin: 20px 0 0; }
+.eth-page .eth-review-questions { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; max-width: 1000px; margin: 24px 0; }
+.eth-page .eth-review-questions > div { padding: 24px 0 12px; border-top: 1px solid var(--line); }
+.eth-page .eth-review-questions span { color: var(--accent); font: 10px/1.7 var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+.eth-page .eth-review-questions h4 { font: 22px/1.35 var(--serif); color: var(--text); margin: 8px 0 12px; }
+.eth-page .eth-review-questions p { font-size: 14px; }
+
 /* Framed display equations: KaTeX blocks and one-line statements */
 .eq {
   max-width: 740px;
@@ -151,6 +226,23 @@ ol.lean-notes li > span:first-child {
 }
 
 @media (max-width: 760px) {
+  .eth-page .eth-chain { grid-template-columns: 1fr; gap: 24px; }
+  .eth-page .eth-chain button { min-height: 0; display: grid; grid-template-columns: 28px 1fr; gap: 6px 12px; padding: 14px; }
+  .eth-page .eth-chain small { grid-column: 2; }
+  .eth-page .eth-chain li:not(:last-child)::after { content: '↓'; right: auto; left: 24px; top: auto; bottom: -23px; }
+  .eth-page .eth-chain-receipt, .eth-page .eth-contract-pair, .eth-page .eth-review-questions { grid-template-columns: 1fr; }
+  .eth-page .eth-chain-heading > p:last-child { font-size: 24px; }
+  .eth-page .toc { max-height: none; }
+  .eth-page .eth-reading-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 20px; }
+  .eth-page .eth-reading-paths a { font-size: 16px; padding: 16px 10px; border-bottom: 1px solid var(--line); }
+  .eth-page .eth-lab-grid, .eth-page .eth-source-list { grid-template-columns: 1fr; }
+  .eth-page .eth-step-rail, .eth-page .eth-evidence-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eth-page .eth-inspector { padding-left: 12px; }
+  .eth-page .eth-inspector dl { grid-template-columns: 1fr; gap: 4px; }
+  .eth-page .eth-inspector dd { margin-bottom: 10px; }
+  .eth-page .eth-review-log > div { grid-template-columns: 1fr; gap: 4px; }
+  .eth-page .eth-source-list { max-height: 620px; }
+  .eth-page .eth-scroll-note { display: block; font: 10px/1.7 var(--mono); color: var(--muted); }
   .history td.bound {
     white-space: normal;
   }
@@ -164,3 +256,5 @@ ol.lean-notes li > span:first-child {
     padding: 8px 8px;
   }
 }
+
+.eth-page .eth-exact-count { font: 12px/1.8 var(--mono); overflow-wrap: anywhere; color: var(--green); max-width: none; }

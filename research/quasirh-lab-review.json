@@ -1,0 +1,93 @@
+{
+  "result": {
+    "states": [
+      {
+        "label": "initial",
+        "points": 108871,
+        "normals": 108871,
+        "normalsMatch": true,
+        "finite": true,
+        "glError": 0,
+        "geometries": 14,
+        "dropBufferReused": true,
+        "height": "log|ζ|",
+        "stretch": "8"
+      },
+      {
+        "label": "max grid",
+        "points": 578221,
+        "normals": 578221,
+        "normalsMatch": true,
+        "finite": true,
+        "glError": 0,
+        "geometries": 14,
+        "dropBufferReused": true,
+        "height": "log|ζ|",
+        "stretch": "10.67"
+      },
+      {
+        "label": "linear, max scales",
+        "points": 578221,
+        "normals": 578221,
+        "normalsMatch": true,
+        "finite": true,
+        "glError": 0,
+        "geometries": 14,
+        "dropBufferReused": true,
+        "height": "|ζ|",
+        "stretch": "10.67"
+      },
+      {
+        "label": "min grid/scales",
+        "points": 4819,
+        "normals": 4819,
+        "normalsMatch": true,
+        "finite": true,
+        "glError": 0,
+        "geometries": 14,
+        "dropBufferReused": true,
+        "height": "|ζ|",
+        "stretch": "1.33"
+      },
+      {
+        "label": "regrown grid",
+        "points": 578221,
+        "normals": 578221,
+        "normalsMatch": true,
+        "finite": true,
+        "glError": 0,
+        "geometries": 14,
+        "dropBufferReused": true,
+        "height": "log|ζ|",
+        "stretch": "10.67"
+      },
+      {
+        "label": "contours zero",
+        "points": 578221,
+        "normals": 578221,
+        "normalsMatch": true,
+        "finite": true,
+        "glError": 0,
+        "geometries": 14,
+        "dropBufferReused": true,
+        "height": "log|ζ|",
+        "stretch": "10.67"
+      },
+      {
+        "label": "hidden markers, static walls",
+        "points": 578221,
+        "normals": 578221,
+        "normalsMatch": true,
+        "finite": true,
+        "glError": 0,
+        "geometries": 26,
+        "dropBufferReused": true,
+        "height": "log|ζ|",
+        "stretch": "10.67"
+      }
+    ],
+    "colorsOnly": true
+  },
+  "reducedAnimation": false,
+  "errors": []
+}

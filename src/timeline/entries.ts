@@ -1,6 +1,7 @@
 // Data for the 2026 timeline. Statuses were taken from public reporting
 // (Quanta, arXiv, the Wikipedia list of AI-assisted discoveries) as of
 // 2026-10-28; they are a snapshot, not a verdict on any proof.
+// The S⁶ entry was revised on 2026-11-15 from the primary sources (see research/README.md).
 
 export type Origin = 'human' | 'ai-assisted' | 'ai';
 export type Kind = 'proof' | 'disproof' | 'partial' | 'record' | 'formalization' | 'prize' | 'claim';
@@ -40,7 +41,7 @@ export interface Entry {
 
 const L = (announced: boolean, checked: boolean, formalized: boolean, published: boolean): Ladder => ({ announced, checked, formalized, published });
 
-const WIKI_AI = { label: 'Wikipedia: AI discoveries', url: 'https://en.wikipedia.org/wiki/List_of_mathematical_discoveries_by_artificial_intelligence' };
+const WIKI_AI = { label: 'Wikipedia: AI discoveries', url: 'https://en.wikipedia.org/wiki/List_of_mathematical_discoveries_made_with_artificial_intelligence' };
 const NS_WIKI = { label: 'Wikipedia: priority controversy', url: 'https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_priority_controversy' };
 
 export const entries: Entry[] = [
@@ -244,6 +245,26 @@ export const entries: Entry[] = [
 		sources: [WIKI_AI],
 	},
 	{
+		id: 'hadamard',
+		date: '2026-08-12',
+		title: 'Hadamard matrices of order 668 and eleven more',
+		area: 'Combinatorics',
+		kind: 'record',
+		origin: 'ai-assisted',
+		statement: 'Hadamard matrices exist at the twelve orders below 2000 where none was known: 668, 716, 892, 1132, 1244, 1388, 1436, 1676, 1772, 1916, 1948 and 1964.',
+		story: 'A Hadamard matrix is a $\\pm 1$ matrix with orthogonal rows; one is conjectured to exist at every order divisible by 4, and 668 had been the smallest open order since 2004. The matrices were posted as a single string of 23,828 signs with a short program to assemble them. Each is four sequences placed in a quaternion-shaped array, some with a border.',
+		who: 'Levent Alpöge, Philippe Voinov, Saul Reynolds-Haertle with Claude; verified by Egan, Kotsireas, London and Ó Catháin',
+		ladder: L(true, true, false, false),
+		caveat: 'The announcement gives the matrices but not how they were found. The Hadamard conjecture itself is open; the smallest open order is now 2396.',
+		thumb: 'hadamard',
+		sources: [
+			{ label: 'Announcement', url: 'https://x.com/__alpoge__/status/2087504785952182273' },
+			{ label: 'Egan et al., arXiv:2610.27175', url: 'https://arxiv.org/abs/2610.27175v2' },
+			{ label: 'Epoch AI', url: 'https://epoch.ai/frontiermath/open-problems/hadamard' },
+			WIKI_AI,
+		],
+	},
+	{
 		id: 'elliptic',
 		date: '2026-08-23',
 		title: 'Elliptic curves of rank ≥ 31',
@@ -266,17 +287,23 @@ export const entries: Entry[] = [
 	{
 		id: 's6',
 		date: '2026-08-24',
-		title: 'A complex structure on S⁶?',
+		title: 'A complex structure on S⁶',
 		area: 'Geometry',
-		kind: 'claim',
+		kind: 'proof',
 		origin: 'ai-assisted',
-		statement: 'Claim: the 6-sphere admits an integrable complex structure, which would settle the Hopf problem.',
-		story: 'Only $S^2$ and $S^6$ admit almost complex structures. $S^2$ is the Riemann sphere; $S^6$ gets one from the octonions, but whether it has an integrable one has resisted 70 years.',
-		who: 'Levent Alpöge (Claude)',
-		ladder: L(true, false, false, false),
-		caveat: 'Not independently verified.',
+		statement: 'The 6-sphere is a complex manifold: a compact complex threefold fibred by 2-tori over $\\mathbb{P}^1$ is diffeomorphic to $S^6$, which settles the Hopf problem.',
+		story: 'Only $S^2$ and $S^6$ admit almost complex structures. $S^2$ is the Riemann sphere; $S^6$ gets one from the octonions, which is not integrable. The new structure comes from elsewhere: an elliptic surface, a $\\mathbb{C}^*$-bundle divided by $\\mathbb{Z}$, a toric degeneration and two logarithmic transforms, recognised as $S^6$ by its homotopy type.',
+		who: 'Levent Alpöge with Claude; independent proof by Philip Engel; Lean proof by Boris Alexeev',
+		ladder: L(true, true, true, false),
+		caveat: 'Preprints only. The Lean theorem certifies that $S^6$ has a holomorphic atlas, not the construction’s other properties. Contradicts a published result of Campana–Demailly–Peternell (1998, corrected 2020).',
 		thumb: 's6',
-		sources: [WIKI_AI],
+		sources: [
+			{ label: 'Manuscript', url: 'https://alpo.ge/s6.pdf' },
+			{ label: 'Engel, arXiv:2609.38442', url: 'https://arxiv.org/abs/2609.38442v1' },
+			{ label: 'Lean', url: 'https://github.com/plby/HopfProblem' },
+			{ label: 'Quanta', url: 'https://www.quantamagazine.org/update/166812/' },
+			WIKI_AI, // its row still read "not yet independently verified" on 2026-11-15, citing a 24 August article
+		],
 	},
 	{
 		id: 'primegaps',
@@ -465,31 +492,37 @@ export const entries: Entry[] = [
 		kind: 'proof',
 		origin: 'ai',
 		statement: 'All nontrivial zeros of $\\zeta(s)$ lie in a band $1 - \\theta \\le \\operatorname{Re} s \\le \\theta$ for a fixed $\\theta < 1$: none near the edges of the critical strip.',
-		story: 'The standout of a release of 377 results on one day. Unlike most, human experts have unpacked it; Quanta called it the most significant AI-for-math result so far.',
+		story: 'Two original proofs: the September 30 manuscript gives the 7/8 half-plane with released Lean sources; the shorter October 5 manuscript gives 11/12 and was the focus of human expert review reported by Quanta.',
 		who: 'OpenAI (unreleased model)',
-		ladder: L(true, true, false, false),
-		caveat: 'Three other papers from the same release were retracted within days.',
+		ladder: L(true, true, true, false),
+		caveat: 'Expert review and Lean refer to different evidence: the shorter 11/12 argument and the stronger 7/8 formalization. Sources checked 15 November; the Lean development was not rebuilt locally.',
 		demos: ['zeta'],
 		thumb: 'zeta',
-		sources: [{ label: 'Quanta', url: 'https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/' }],
+		sources: [
+			{ label: '7/8 original paper', url: 'https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf' },
+			{ label: '11/12 original paper', url: 'https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf' },
+			{ label: 'Lean scope', url: 'https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/docs/003.md' },
+			{ label: 'Quanta', url: 'https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/' },
+		],
 	},
 	{
 		id: 'eth',
 		date: '2026-10-26',
-		title: 'Exponential Time Hypothesis: refuted?',
+		title: 'ETH: formal refutations and replay reports',
 		area: 'Complexity',
-		kind: 'claim',
+		kind: 'disproof',
 		origin: 'ai',
 		statement: 'For each fixed $k$, a deterministic algorithm counts the satisfying assignments of a $k$-CNF formula on $n$ variables in subexponential time $2^{o(n)}$ and polynomial space, contradicting ETH.',
-		story: 'ETH (Impagliazzo–Paturi, 1999) underpins most conditional lower bounds in algorithms. On 26 Oct OpenAI and Anthropic each published a disproof with a Lean formalization, both found by internal models on 16 Oct, by different techniques, with the same bound $2^{O(n \\log\\log n/\\sqrt{\\log n})}$. The hypothesis\'s authors and Ryan Williams are leading an open review.',
+		story: 'ETH (Impagliazzo–Paturi, 1999) underpins many conditional lower bounds in algorithms. On 26 Oct OpenAI and Anthropic each announced a claimed disproof with a Lean formalization, both found by internal models on 16 Oct, by different techniques, with the same bound $2^{O(n \\log\\log n/\\sqrt{\\log n})}$. The hypothesis\'s authors and Ryan Williams organized community examination. Independent replays of both original proofs were followed on 4–5 November by reported checked chains to a shared multitape-machine definition of ETH. Human expositions investigate the mechanisms and further consequences.',
 		who: 'OpenAI; independently Claude (Anthropic). Review led by Impagliazzo, Paturi, Williams',
 		ladder: L(true, false, true, false),
-		caveat: 'Not yet peer reviewed. Williams (TechCrunch): "two or three alien-looking parts" that "the whole community needs to work on together".',
+		caveat: 'Reviewed 15 Nov 2026: a kernel check proves the precise formal theorem; a separate human re-proof is not required. The bridge author also operates the chain audit, and this site has not rerun the builds. OpenAI’s formal exponent has an extra log-log factor but is already subexponential. Neither P = NP nor practical solver speedups follow.',
 		thumb: 'eth',
 		sources: [
 			{ label: 'Lean docs', url: 'https://github.com/openai/math/blob/main/lean/docs/378.md' },
 			{ label: 'Anthropic paper + Lean', url: 'https://github.com/anthropics/formal-math/tree/main/eth' },
-			{ label: 'Unite.AI', url: 'https://www.unite.ai/openai-says-its-models-produced-three-proofs-in-math-cs-and-physics/' },
+			{ label: 'Independent replay reports', url: 'https://ethdiscussion.blog/2026/10/30/lean-replications/' },
+			{ label: 'Both formal bridge chains', url: 'https://carlostoledo.co/reports/eth-chain.html' },
 		],
 	},
 	{

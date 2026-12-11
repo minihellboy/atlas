@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "repository": "openai/math",
+  "commit": "4eaee87548250b2682affda7d05d947c05554bae",
+  "reviewed": "2026-11-15",
+  "lineNumberConvention": "One-based, inclusive; excerpts retain the source line endings.",
+  "license": {
+    "id": "Apache-2.0",
+    "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/LICENSE"
+  },
+  "verification": {
+    "sourceHashesChecked": true,
+    "excerptsMatchedToPinnedSource": true,
+    "paperLocationsRead": true,
+    "compiled": false,
+    "comparatorRun": false,
+    "scope": "Exact source excerpts and targeted paper-to-code correspondences. Not an independent verification of the complete proof or a declaration-level dependency graph."
+  },
+  "papers": [
+    {
+      "id": "seven-eighths",
+      "title": "The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re(s)>7/8",
+      "date": "2026-09-30",
+      "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf"
+    }
+  ],
+  "entries": [
+    {
+      "id": "zeta-result",
+      "label": "The public zeta theorem",
+      "path": "lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean",
+      "lineStart": 28,
+      "lineEnd": 31,
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean#L28-L31",
+      "rawUrl": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean",
+      "sourceSha256": "d98c4a7e074469b429890e1c21b8cc76c410026525a776895293cdc0f9e6ae89",
+      "excerptSha256": "54f62350df7ba6c03c4e6b00fd6e0e9f662088c221b8066e12fa91eeecc4e95d",
+      "excerpt": "/-- The Riemann zeta function does not vanish to the right of `7 / 8`. -/\ntheorem riemannZeta_ne_zero_of_seven_eighths_lt_re\n    {s : ℂ} (hs : (7 / 8 : ℝ) < s.re) : riemannZeta s ≠ 0 :=\n  SevenEighths.ProbeFinalAssemblyUnconditional.zeta_nonzero s hs\n",
+      "excerptKind": "complete-declaration",
+      "declarations": [
+        "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re"
+      ],
+      "assumptions": [
+        "s is any complex number with 7/8 < Re(s).",
+        "The target is Mathlib’s total function riemannZeta; its value at s = 1 uses a library convention."
+      ],
+      "role": "The exported conclusion applies the final assembly theorem to s and its real-part hypothesis. The imported proof carries the substantive work.",
+      "paper": {
+        "id": "seven-eighths",
+        "location": "Theorem 1.1, p. 4",
+        "page": 4,
+        "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf#page=4"
+      },
+      "mappingCaveat": "Matches the zeta consequence of Theorem 1.1 away from s = 1. The paper allows a pole there; the formal statement also covers the assigned value of a total function. This excerpt does not include the imported proof."
+    },
+    {
+      "id": "zero-supremum",
+      "label": "Define the boundary without assuming a last zero",
+      "path": "lean/OAI/NumberTheory/DirichletL/Hecke/ZeroSupremum.lean",
+      "lineStart": 10,
+      "lineEnd": 16,
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Hecke/ZeroSupremum.lean#L10-L16",
+      "rawUrl": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Hecke/ZeroSupremum.lean",
+      "sourceSha256": "3b3ca749fb669e5a278a5d956a61eec73bab919e0369f7d46d2abae2e0f0011e",
+      "excerptSha256": "68982c7fa52fcfe7715ac0e313ad61055ae3bc40bb5a19a8349a4b6a30d1927e",
+      "excerpt": "def zeroRealParts : Set ℝ :=\n  {x | ∃ (χ : Character) (s : ℂ), 0 < s.re ∧\n    (s ≠ 1 ∨ χ.residue ≠ 1) ∧ LFunction χ s = 0 ∧ s.re = x}\n\ndef zeroSetWithSentinel : Set ℝ := insert (1 / 2) zeroRealParts\n\ndef beta : ℝ := sSup zeroSetWithSentinel\n",
+      "excerptKind": "complete-declarations",
+      "declarations": [
+        "OAI.SevenEighths.HeckeZeroSupremum.zeroRealParts",
+        "OAI.SevenEighths.HeckeZeroSupremum.zeroSetWithSentinel",
+        "OAI.SevenEighths.HeckeZeroSupremum.beta"
+      ],
+      "assumptions": [
+        "Character is the previously defined Hecke family over the Eisenstein field.",
+        "The zero set excludes the principal pole and requires positive real part."
+      ],
+      "role": "The sentinel 1/2 makes the set nonempty. Taking a supremum lets the argument use zeros approaching a boundary even if no zero attains it.",
+      "paper": {
+        "id": "seven-eighths",
+        "location": "§2, definition (2.1), p. 8",
+        "page": 8,
+        "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf#page=8"
+      },
+      "mappingCaveat": "The paper initially takes primitive characters and real parts in [1/2, 1]. This Lean definition uses the broader family; Hecke/PrimitiveSupremum.lean separately proves equality with the primitive supremum. These definitions should not be described as literally identical."
+    },
+    {
+      "id": "common-probe",
+      "label": "The two bounds that the arithmetic must deliver",
+      "path": "lean/OAI/NumberTheory/DirichletL/Hecke/CommonProbe.lean",
+      "lineStart": 13,
+      "lineEnd": 25,
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Hecke/CommonProbe.lean#L13-L25",
+      "rawUrl": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Hecke/CommonProbe.lean",
+      "sourceSha256": "db523b6b84d2464b34837d864e6d2811903e6085c2862eda85e1c8e2c7b839d4",
+      "excerptSha256": "eb1933ff8f3b3d68f38e5fa063c1b5400fcfcc9d782769f2488e85dea481fed0",
+      "excerpt": "def PrimitiveContract (ω σ : ℝ) : Prop :=\n  ∀ η : Character, FiniteFourier.IsPrimitiveOnIdeals η.residue →\n    ∃ (χ : Character) (H : ℂ → ℂ) (J : ℝ → ℂ),\n      (∀ I, idealCoeff χ I = if IsCoprime I χ.modulus then idealCoeff η I else 0) ∧\n      AnalyticOnNhd ℂ H {s : ℂ | 7/8 < s.re} ∧\n      (∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2) ∧\n      J =O[atTop] (fun x : ℝ => x^(3/16+ω)) ∧\n      (fun x => J x - HeckeSignal.signal χ H (-11/16) x) =O[atTop]\n        (fun x : ℝ => x^(beta-11/16-σ))\n\ndef UniformCommonProbe : Prop :=\n  7/8 < beta → ∃ ω σ : ℝ,\n    0 < ω ∧ ω < beta-7/8 ∧ 0 < σ ∧ PrimitiveContract ω σ\n",
+      "excerptKind": "complete-declarations",
+      "declarations": [
+        "OAI.SevenEighths.HeckeCommonProbe.PrimitiveContract",
+        "OAI.SevenEighths.HeckeCommonProbe.UniformCommonProbe"
+      ],
+      "assumptions": [
+        "Assume the family supremum beta exceeds 7/8.",
+        "One pair of positive losses omega and sigma must work for every primitive target, with omega < beta - 7/8.",
+        "The modified character, analytic correction H, probe J, and implied constants may depend on the target."
+      ],
+      "role": "This is the interface between arithmetic estimates and analytic continuation: the same probe is small directly and close to the reciprocal Mellin signal. The condition on H prevents numerator cancellation.",
+      "paper": {
+        "id": "seven-eighths",
+        "location": "Proposition 2.1, equations (2.2)–(2.5), pp. 8–9; Part II normalization on p. 9",
+        "page": 8,
+        "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf#page=8"
+      },
+      "mappingCaveat": "This specializes the paper’s variable boundary to 7/8 and its affine shift to -11/16. PrimitiveContract and UniformCommonProbe state obligations; they do not by themselves prove those obligations."
+    },
+    {
+      "id": "positive-margin",
+      "label": "Reserve a genuinely positive continuation gap",
+      "path": "lean/OAI/NumberTheory/DirichletL/Supremum.lean",
+      "lineStart": 10,
+      "lineEnd": 28,
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Supremum.lean#L10-L28",
+      "rawUrl": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Supremum.lean",
+      "sourceSha256": "4731fe9e9d86cde2ba9accf807fa8e257fe8114674a304040d7515a0aee1880d",
+      "excerptSha256": "d9932e1dd1fb1facd06b5fd10fe4464bbbde23ec6a25022871bdf5551c0bb44d",
+      "excerpt": "def continuationMargin (β ω σ : ℝ) : ℝ := min (β - 7 / 8 - ω) σ\n\ntheorem continuationMargin_pos {β ω σ : ℝ}\n    (hω : ω < β - 7 / 8) (hσ : 0 < σ) :\n    0 < continuationMargin β ω σ := by\n  exact lt_min (sub_pos.mpr hω) hσ\n\ntheorem continuationMargin_le_gap (β ω σ : ℝ) :\n    continuationMargin β ω σ ≤ β - 7 / 8 - ω :=\n  min_le_left _ _\n\ntheorem continuationMargin_le_sigma (β ω σ : ℝ) :\n    continuationMargin β ω σ ≤ σ :=\n  min_le_right _ _\n\ntheorem continuation_boundary_gt {β ω σ : ℝ} (hω : 0 < ω) :\n    7 / 8 < β - continuationMargin β ω σ := by\n  have h := continuationMargin_le_gap β ω σ\n  linarith\n",
+      "excerptKind": "complete-declarations",
+      "declarations": [
+        "OAI.SevenEighths.Supremum.continuationMargin",
+        "OAI.SevenEighths.Supremum.continuationMargin_pos",
+        "OAI.SevenEighths.Supremum.continuationMargin_le_gap",
+        "OAI.SevenEighths.Supremum.continuationMargin_le_sigma",
+        "OAI.SevenEighths.Supremum.continuation_boundary_gt"
+      ],
+      "assumptions": [
+        "omega < beta - 7/8 and sigma > 0 make the margin positive.",
+        "omega > 0 keeps the new continuation boundary strictly to the right of 7/8."
+      ],
+      "role": "The minimum keeps enough saving from both estimates. The elementary inequalities explain exactly which slider choices can support the concluding contradiction.",
+      "paper": {
+        "id": "seven-eighths",
+        "location": "Proof of Proposition 2.1, definition of epsilon-star and equation (2.6), p. 8",
+        "page": 8,
+        "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf#page=8"
+      },
+      "mappingCaveat": "The paper calls this margin epsilon-star; the page’s continuation figure calls it delta. It is not the different parameter delta in the paper’s moment and endpoint calculations."
+    },
+    {
+      "id": "normalized-exponents",
+      "label": "Check the final exponent arithmetic",
+      "path": "lean/OAI/NumberTheory/DirichletL/Supremum.lean",
+      "lineStart": 39,
+      "lineEnd": 43,
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Supremum.lean#L39-L43",
+      "rawUrl": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Supremum.lean",
+      "sourceSha256": "4731fe9e9d86cde2ba9accf807fa8e257fe8114674a304040d7515a0aee1880d",
+      "excerptSha256": "ee34439ba855df15d99c48e59cac48e98b6b1fed4434f633749f7f6345e45770",
+      "excerpt": "theorem max_normalized_signal_exponents (β ω σ : ℝ) :\n    max (3 / 16 + ω) (β - 11 / 16 - σ) =\n      β - 11 / 16 - continuationMargin β ω σ := by\n  have h : (7 / 8 : ℝ) + -(11 / 16) = 3 / 16 := by norm_num\n  simpa only [sub_eq_add_neg, h] using max_signal_exponents β ω σ (-(11 / 16))\n",
+      "excerptKind": "complete-declaration",
+      "declarations": [
+        "OAI.SevenEighths.Supremum.max_normalized_signal_exponents"
+      ],
+      "assumptions": [
+        "beta, omega, and sigma are arbitrary real numbers for this algebraic identity.",
+        "A useful positive improvement still requires the separate margin hypotheses."
+      ],
+      "role": "This exact identity converts the maximum of the two growth exponents into beta - 11/16 minus the continuation margin.",
+      "paper": {
+        "id": "seven-eighths",
+        "location": "Equation (2.6) and the Part II affine shift, pp. 8–9",
+        "page": 9,
+        "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf#page=9"
+      },
+      "mappingCaveat": "This is the elementary normalization of Proposition 2.1 at 7/8, not a proof of either input estimate. Lean delegates the identity to the preceding general max_signal_exponents theorem."
+    },
+    {
+      "id": "exclude-a-zero",
+      "label": "Turn signal bounds into nonvanishing",
+      "path": "lean/OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean",
+      "lineStart": 103,
+      "lineEnd": 111,
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean#L103-L111",
+      "rawUrl": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean",
+      "sourceSha256": "b62af8a2ae114e91f46d872392ccbd130c48b5bde2c8aeef073bcf9b831c8e1b",
+      "excerptSha256": "0b2f58eb0855d4f3986fdca90eadfa7286919e9ebca592327d2c21acac4b72c5",
+      "excerpt": "theorem nonzero_of_probe_bounds (χ : Character) (H : ℂ → ℂ) (J : ℝ → ℂ)\n    (β ω σ c : ℝ) (hβ : β ≤ 1) (hω0 : 0 < ω) (hω : ω < β-7/8) (hσ : 0 < σ)\n    (hH : AnalyticOnNhd ℂ H {s : ℂ | 7/8 < s.re})\n    (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2)\n    (hJ : J =O[atTop] (fun x : ℝ => x^(7/8+c+ω)))\n    (herror : (fun x => J x - signal χ H c x) =O[atTop]\n      (fun x : ℝ => x^(β+c-σ)))\n    {ρ : ℂ} (hρ : β - Supremum.continuationMargin β ω σ < ρ.re)\n    (hpole : ρ ≠ 1 ∨ χ.residue ≠ 1) : LFunction χ ρ ≠ 0 := by\n",
+      "excerptKind": "declaration-signature",
+      "declarations": [
+        "OAI.SevenEighths.HeckeSignal.nonzero_of_probe_bounds"
+      ],
+      "assumptions": [
+        "beta ≤ 1, omega > 0, omega < beta - 7/8, and sigma > 0.",
+        "H is analytic on Re(s) > 7/8 and |H(s) - 1| ≤ 1/2 there.",
+        "J and J minus the same signal satisfy the displayed large-x bounds.",
+        "rho lies beyond beta minus the continuation margin and is not the principal pole."
+      ],
+      "role": "The theorem packages the analytic step: growth control of a Mellin signal, together with a nonvanishing numerator, rules out a zero at rho.",
+      "paper": {
+        "id": "seven-eighths",
+        "location": "Proof of Proposition 2.1, p. 9",
+        "page": 9,
+        "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf#page=9"
+      },
+      "mappingCaveat": "Only the signature is excerpted; the proof continues through line 141. Its implementation uses a regularized L-function identity and imported continuation results. The displayed assumptions are not proved by this signature."
+    },
+    {
+      "id": "supremum-contradiction",
+      "label": "Close the contradiction near the supremum",
+      "path": "lean/OAI/NumberTheory/DirichletL/Hecke/CommonProbe.lean",
+      "lineStart": 27,
+      "lineEnd": 45,
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Hecke/CommonProbe.lean#L27-L45",
+      "rawUrl": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Hecke/CommonProbe.lean",
+      "sourceSha256": "db523b6b84d2464b34837d864e6d2811903e6085c2862eda85e1c8e2c7b839d4",
+      "excerptSha256": "4c1092130935d2113480b8c383179c280b211f866c8daaf7d25eb252eec5ad43",
+      "excerpt": "theorem beta_le_seven_eighths (h : UniformCommonProbe) : beta ≤ 7/8 := by\n  by_contra hn\n  obtain ⟨ω, σ, hω0, hω, hσ, hcontract⟩ := h (lt_of_not_ge hn)\n  have hmargin := Supremum.continuationMargin_pos hω hσ\n  have hboundary := Supremum.continuation_boundary_gt (β := beta) (σ := σ) hω0\n  obtain ⟨η, ρ, hp, hhalf, _, hpole, hz, hnear⟩ :=\n    HeckePrimitiveSupremum.exists_primitive_zero_near_beta hmargin (by linarith)\n  obtain ⟨χ, H, J, hmask, hH, hb, hJ, herr⟩ := hcontract η hp\n  have hχpole : ρ ≠ 1 ∨ χ.residue ≠ 1 := by\n    rcases hpole with h1 | hη\n    · exact Or.inl h1\n    · exact Or.inr (fun hc => hη ((HeckeFiniteDeletion.principal_iff_of_mask χ η hmask).mp hc))\n  have hzχ : LFunction χ ρ = 0 := by\n    rw [HeckeFiniteDeletion.LFunction_eq_of_mask_nonpole χ η hmask (by linarith) hχpole,\n      hz, zero_mul]\n  apply (HeckeSignal.nonzero_of_probe_bounds χ H J beta ω σ (-11/16)\n    beta_le_one hω0 hω hσ hH hb ?_ ?_ hnear hχpole) hzχ\n  · convert hJ using 1; ring_nf\n  · convert herr using 1; ring_nf\n",
+      "excerptKind": "complete-declaration",
+      "declarations": [
+        "OAI.SevenEighths.HeckeCommonProbe.beta_le_seven_eighths"
+      ],
+      "assumptions": [
+        "h supplies UniformCommonProbe for the Hecke family.",
+        "Earlier results bound beta by 1 and provide primitive zeros arbitrarily close to beta."
+      ],
+      "role": "Assume beta > 7/8, obtain a positive margin and a primitive zero inside it, transfer that zero across finite Euler deletions, then apply nonzero_of_probe_bounds to contradict it.",
+      "paper": {
+        "id": "seven-eighths",
+        "location": "Last paragraph of the proof of Proposition 2.1, p. 9",
+        "page": 9,
+        "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf#page=9"
+      },
+      "mappingCaveat": "The logical correspondence is close, but this theorem remains conditional on UniformCommonProbe. The final assembly later constructs that input; this excerpt alone is not the unconditional 7/8 theorem."
+    },
+    {
+      "id": "finite-induction",
+      "label": "The moment certificate is built by finite induction",
+      "path": "lean/OAI/NumberTheory/DirichletL/Energy/CertifiedExistence.lean",
+      "lineStart": 19,
+      "lineEnd": 38,
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Energy/CertifiedExistence.lean#L19-L38",
+      "rawUrl": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Energy/CertifiedExistence.lean",
+      "sourceSha256": "2d48b75fdd14ba8eabb428f79f98e0a6e532c28083075bacf16e1d57f020d7a9",
+      "excerptSha256": "cf6522e163554f4aff3a0a463b3f17129b00e1e9a2f1a6e2a6cee369de60acbf",
+      "excerpt": "theorem certified_bands (W:ℝ→ℂ)(aslot bslot a b radial Bmask L lo hi Mcap κ ε:ℝ)\n    (haslot:0<aslot)(hWs:Function.support W⊆Set.Icc aslot bslot)(hW:ContDiff ℝ ∞ W)\n    (hbslot:0≤bslot)(ha:0<a)(haUpper:a≤1/4)(hb:1≤b)(hrad:2≤radial)\n    (hmask:0≤Bmask)(hMcap:0<Mcap)(hκ0:(3/4:ℝ)≤κ)(hε:0<ε)\n    (hbeta:(51/100:ℝ)≤HeckeZeroSupremum.beta)(hκ:2*HeckeZeroSupremum.beta-1≤κ):\n    ∀k:ℕ,k≤count Mcap ε→\n      CertifiedBand (α:=α) M H hH W bslot a b radial Bmask L lo hi Mcap κ ε k:=by\n  intro k\n  induction k with\n  | zero =>\n    intro _\n    exact certified_floor (α:=α) M H hH W aslot bslot a b radial Bmask L lo hi Mcap κ ε\n      haslot hWs hW ha (by linarith) (by linarith) hmask hMcap.le (by linarith) hε hbeta hκ\n  | succ k ih =>\n    intro hk\n    have hprevious:=ih (Nat.le_of_succ_le hk)\n    have hstep:k<count Mcap ε:=by omega\n    exact actual_successor (α:=α) M H hH W aslot bslot a b radial Bmask L lo hi Mcap κ ε\n      haslot hWs hW hbslot ha haUpper hb hrad hmask hMcap hκ0 hε hbeta hκ\n      k hstep hprevious\n",
+      "excerptKind": "complete-declaration",
+      "declarations": [
+        "OAI.SevenEighths.CenteredMomentEnergyCertifiedExistence.certified_bands"
+      ],
+      "assumptions": [
+        "Ambient parameters include a finite index type, a nonzero ideal M, and a residue-unit subgroup H containing global units.",
+        "W is smooth with support in a positive compact interval.",
+        "The displayed radius, capacity, loss, beta, and kappa inequalities must hold.",
+        "The stage k is at most the finite count Mcap epsilon."
+      ],
+      "role": "The base case calls certified_floor. The successor case applies actual_successor to the previous certificate. This exposes a real inductive structure, while the analytical estimates live in its imported base and successor results.",
+      "paper": {
+        "id": "seven-eighths",
+        "location": "Conceptual counterpart: §18.2 and §18.8, pp. 156 and 178–179",
+        "page": 178,
+        "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf#page=178"
+      },
+      "mappingCaveat": "This is a broad structural correspondence, not an established line-by-line translation of one paper lemma. CertifiedBand, its stage schedule, and its successor are Lean-specific packaging; their equivalence to every paper estimate has not been independently audited."
+    },
+    {
+      "id": "instantiate-bands",
+      "label": "Discharge the final certificate parameters",
+      "path": "lean/OAI/NumberTheory/DirichletL/Detector/FinalAssemblyUnconditional.lean",
+      "lineStart": 15,
+      "lineEnd": 35,
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Detector/FinalAssemblyUnconditional.lean#L15-L35",
+      "rawUrl": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Detector/FinalAssemblyUnconditional.lean",
+      "sourceSha256": "0f52159a2929e7b20646f8394589d25a1a637c2f78746ad9d1447871577af615",
+      "excerptSha256": "410f2fa1086118d537395f91a56d4872c98dac07a1d07bd9d1d9e5589f8a171c",
+      "excerpt": "theorem detector_certified_bands:DetectorCertifiedBands:=by\n  intro hβ D _hfine F bΦ hbΦ\n  have hp:=fixed_parameters D\n  apply terminal_certificate (α:=Fin D.N) F.modulus ⊤ le_top\n    (fun x=>conj (F.W x)) 1 2 (1/4) (9/4) bΦ 0 1 (33/50) (33/50) 2\n      (kappaPlain D) (stageError D)\n  · norm_num\n  · exact conjugate_source_support F\n  · exact Complex.conjCLE.contDiff.comp (F.W.smooth ⊤)\n  · norm_num\n  · norm_num\n  · norm_num\n  · norm_num\n  · exact hbΦ\n  · norm_num\n  · norm_num\n  · exact hp.2.2.2.2.1.le\n  · exact hp.2.2.1\n  · linarith\n  · unfold kappaPlain\n    linarith\n",
+      "excerptKind": "complete-declaration",
+      "declarations": [
+        "OAI.SevenEighths.ProbeFinalAssemblyUnconditional.detector_certified_bands"
+      ],
+      "assumptions": [
+        "DetectorCertifiedBands itself quantifies over the contradiction beta > 7/8, high data, source data, and a positive radial cutoff.",
+        "Fixed-parameter, source-support, and source-smoothness lemmas supply the hypotheses of terminal_certificate."
+      ],
+      "role": "This proof instantiates terminal_certificate with concrete constants and the source profile. It is where a previously conditional moment interface receives its constructed witness.",
+      "paper": {
+        "id": "seven-eighths",
+        "location": "Conceptual counterpart: Proposition 20.3, §20.6, pp. 194–197",
+        "page": 194,
+        "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf#page=194"
+      },
+      "mappingCaveat": "The paper’s final assembly is distributed across several Lean modules. This small theorem instantiates one certificate interface; it does not reproduce all of Proposition 20.3 or display every moment proof."
+    },
+    {
+      "id": "return-to-zeta",
+      "label": "Return from the Hecke family to Dirichlet functions and zeta",
+      "path": "lean/OAI/NumberTheory/DirichletL/Hecke/Dirichlet.lean",
+      "lineStart": 158,
+      "lineEnd": 179,
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Hecke/Dirichlet.lean#L158-L179",
+      "rawUrl": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/NumberTheory/DirichletL/Hecke/Dirichlet.lean",
+      "sourceSha256": "8b33d23c18ec5b85a13043aa775841389903247645fc00536cc2b3286332ff7d",
+      "excerptSha256": "f828dc7a8c42932edc0b3d2cc8e35f82c2f09067387bbf43eb5fbb3422449994",
+      "excerpt": "theorem dirichlet_seven_eighths_of_hecke\n    (hH : ∀ (η : Character) (s : ℂ), (7/8 : ℝ) < s.re →\n      (s ≠ 1 ∨ η.residue ≠ 1) → LFunction η s ≠ 0)\n    (χ : DirichletCharacter ℂ q) (s : ℂ) (hs : (7/8 : ℝ) < s.re)\n    (hexc : ¬ (χ = 1 ∧ s = 1)) : χ.LFunction s ≠ 0 := by\n  by_cases hge : 1 ≤ s.re\n  · exact χ.LFunction_ne_zero_of_one_le_re (not_and_or.mp hexc) hge\n  have hs1 : s ≠ 1 := by intro h; simp [h] at hge\n  have hs0 : s ≠ 0 := by intro h; norm_num [h] at hs\n  have h := hH (character χ) s hs (Or.inl hs1)\n  rw [LFunction_eq_dirichlet_product χ hs0 hs1] at h\n  exact (mul_ne_zero_iff.mp h).1\n\ntheorem zeta_seven_eighths_of_hecke\n    (hH : ∀ (η : Character) (s : ℂ), (7/8 : ℝ) < s.re →\n      (s ≠ 1 ∨ η.residue ≠ 1) → LFunction η s ≠ 0)\n    (s : ℂ) (hs : (7/8 : ℝ) < s.re) : riemannZeta s ≠ 0 := by\n  by_cases h1 : s = 1\n  · simpa [h1] using riemannZeta_one_ne_zero\n  have h := dirichlet_seven_eighths_of_hecke hH (1 : DirichletCharacter ℂ 1) s hs\n    (by simp [h1])\n  simpa only [DirichletCharacter.LFunction_modOne_eq] using h\n",
+      "excerptKind": "complete-declarations",
+      "declarations": [
+        "OAI.SevenEighths.HeckeDirichlet.dirichlet_seven_eighths_of_hecke",
+        "OAI.SevenEighths.HeckeDirichlet.zeta_seven_eighths_of_hecke"
+      ],
+      "assumptions": [
+        "hH supplies nonvanishing for every character in the Hecke family beyond 7/8, away from the principal pole.",
+        "The ambient Dirichlet modulus q is positive.",
+        "The Dirichlet conclusion excludes the principal-character pole at 1."
+      ],
+      "role": "A previously proved base-change product identity transfers Hecke nonvanishing to a Dirichlet factor. Modulus 1 then gives zeta. The separate s = 1 branch invokes Mathlib’s totalized-value theorem.",
+      "paper": {
+        "id": "seven-eighths",
+        "location": "Proposition 11.3, §11.2, pp. 84–85; applied at 7/8 in the conclusion on p. 197",
+        "page": 84,
+        "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf#page=84"
+      },
+      "mappingCaveat": "Proposition 11.3 treats a variable boundary, whereas this code specializes it to 7/8. The s = 1 branch records a formal-library convention; it does not remove the classical analytic pole."
+    }
+  ]
+}

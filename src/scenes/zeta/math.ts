@@ -8,8 +8,9 @@
 // is valid for every s ≠ 1 with Re s > 1 - 2M. Since B_2k/(2k)! ≈ 2(2π)^(-2k),
 // consecutive correction terms shrink like |s+2k|² / (2πN)², so choosing N a
 // few times larger than |s|/(2π) makes the tail negligible. Here N grows with
-// the height t, which keeps the error near double precision over the whole
-// strip.
+// the height t. The display uses −1 ≤ σ ≤ 2, |t| ≤ 80; reference tests cover
+// that rectangle. Cancellation and rounding still limit accuracy, especially
+// left of the critical strip. These are approximations, not interval bounds.
 
 const M = 10;
 
@@ -136,8 +137,9 @@ export function zetaGrid(sigmas: Float64Array, ts: Float64Array, outRe: Float64A
 		for (let i = 0; i < nx; i++) {
 			const sigma = sigmas[i];
 			const k = j * nx + i;
-			if (t === 0 && Math.abs(sigma - 1) < 1e-12) {
-				// The pole: any huge value, heights and colors clamp it anyway
+			if (t === 0 && sigma === 1) {
+				// Finite rendering sentinel at the pole only. Nearby finite values
+				// must still be evaluated; scalar zeta(1, 0) returns Infinity.
 				outRe[k] = 1e9;
 				outIm[k] = 0;
 				continue;
@@ -161,8 +163,9 @@ export function zetaGrid(sigmas: Float64Array, ts: Float64Array, outRe: Float64A
 // --- Hardy Z-function ----------------------------------------------------------
 
 // Riemann–Siegel theta θ(t) = arg Γ(1/4 + it/2) − (t/2) ln π, using the
-// continuous branch of arg Γ (θ(0) = 0). Γ(z) = Γ(z+8) / (z(z+1)···(z+7)), and
-// Stirling's series for ln Γ(z+8) is accurate to ~1e-15 since |z+8| > 8.
+// continuous branch of arg Γ (θ(0) = 0). Γ(z) = Γ(z+8) / (z(z+1)···(z+7)).
+// Eight Stirling correction terms make truncation negligible for this display;
+// the final subtraction still incurs ordinary floating-point rounding error.
 export function theta(t: number): number {
 	const x = 0.25;
 	const y = t / 2;
@@ -170,7 +173,7 @@ export function theta(t: number): number {
 	let argShift = 0;
 	for (let k = 0; k < 8; k++) argShift += Math.atan2(y, x + k);
 
-	// w = z + 8; Im[(w − 1/2) ln w − w + 1/(12w) − 1/(360w³) + 1/(1260w⁵) − 1/(1680w⁷)]
+	// w = z + 8; Im[(w − 1/2) ln w − w + Σ B_2k / (2k(2k−1)w^(2k−1))]
 	const wr = x + 8;
 	const wi = y;
 	const lnAbs = 0.5 * Math.log(wr * wr + wi * wi);
@@ -185,7 +188,7 @@ export function theta(t: number): number {
 	let pi = ii;
 	const i2r = ir * ir - ii * ii;
 	const i2i = 2 * ir * ii;
-	const coeffs = [1 / 12, -1 / 360, 1 / 1260, -1 / 1680];
+	const coeffs = [1 / 12, -1 / 360, 1 / 1260, -1 / 1680, 1 / 1188, -691 / 360360, 1 / 156, -3617 / 122400];
 	for (let k = 0; k < coeffs.length; k++) {
 		im += coeffs[k] * pi;
 		const npr = pr * i2r - pi * i2i;
@@ -199,7 +202,7 @@ export function theta(t: number): number {
 const _z: Complex = { re: 0, im: 0 };
 
 // Z(t) = e^(iθ(t)) ζ(1/2 + it) is real for real t, and |Z(t)| = |ζ(1/2 + it)|,
-// so zeros on the critical line are exactly the sign changes of Z
+// so the zeros coincide. Only odd-multiplicity zeros change sign.
 export function hardyZ(t: number): number {
 	zeta(0.5, t, _z);
 	const th = theta(t);
@@ -213,16 +216,24 @@ export function hardyZImag(t: number): number {
 	return Math.sin(th) * _z.re + Math.cos(th) * _z.im;
 }
 
-// Zeros on the critical line with 0 < t ≤ T: scan Z for sign changes, then
-// bisect. The step is far below the smallest zero gap for these heights.
+// Numerically locate sign-changing zeros on 0 < t ≤ T, also retaining exact
+// floating-point zeros at sample boundaries. The default step resolves all 21
+// reference zeros below the display's T ≤ 80. This does not certify completeness,
+// detect every even-multiplicity zero, or search away from the critical line.
 export function criticalZeros(T: number, step = 0.02): number[] {
+	if (!Number.isFinite(T) || T < 0 || !Number.isFinite(step) || step <= 0) {
+		throw new RangeError('Expected finite T ≥ 0 and a finite positive scan step');
+	}
 	const zeros: number[] = [];
-	let a = step;
+	let a = 0;
 	let za = hardyZ(a);
 	while (a < T) {
 		const b = Math.min(a + step, T);
+		if (b === a) throw new RangeError('Scan step is too small to advance at this height');
 		const zb = hardyZ(b);
-		if (za * zb < 0) {
+		if (zb === 0) {
+			zeros.push(b);
+		} else if (za !== 0 && Math.sign(za) !== Math.sign(zb)) {
 			let lo = a;
 			let hi = b;
 			let zlo = za;

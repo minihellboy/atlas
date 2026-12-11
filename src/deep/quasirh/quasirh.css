@@ -1,0 +1,66 @@
+/* Quasi-RH uses the shared deep-dive page and study components. Only the
+   layouts inside its mathematical figures need page-specific rules. */
+.quasirh-page article { min-width: 0; }
+.quasirh-page p code { overflow-wrap: anywhere; }
+.quasirh-page .source-note { max-width: 740px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.quasirh-page .fig-readout { max-width: none; margin: 10px 0 0; color: var(--text); font: 12px/1.8 var(--mono); }
+.quasirh-page .quasirh-figure svg { font-family: var(--mono); }
+.quasirh-page .controls label { flex-wrap: wrap; }
+.quasirh-page .controls output { min-width: 5ch; text-align: right; }
+.quasirh-page .segmented { display: flex; flex-wrap: wrap; gap: 6px; }
+.quasirh-page .mu-strip { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); margin: 12px 0; gap: 2px; }
+.quasirh-page .mu-strip span { text-align: center; padding: 4px 0; font: 11px var(--mono); }
+.quasirh-page .mu-plus { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+.quasirh-page .mu-minus { background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red); }
+.quasirh-page .mu-zero { background: var(--bg); color: var(--dim); }
+.quasirh-page .energy-ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 8px 0 20px; gap: 14px; }
+.quasirh-page .energy-ledger div { border-left: 1px solid var(--line); padding-left: 12px; }
+.quasirh-page .energy-ledger span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 6px; }
+.quasirh-page .energy-ledger b { display: block; color: var(--green); font: 20px var(--mono); }
+.quasirh-page .proof-steps summary span { color: var(--dim); font: 11px var(--mono); margin-right: 10px; }
+.quasirh-page .step-ref { color: var(--muted); font: 11px var(--mono); }
+.quasirh-page pre { max-width: 100%; box-sizing: border-box; overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; font-size: 12px; line-height: 1.8; }
+.quasirh-page .lean-path { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; font: 11px/1.8 var(--mono); }
+.quasirh-page .lean-path span:not(:last-child)::after { content: ' →'; color: var(--dim); padding-left: 10px; }
+.quasirh-page :is(button,input,summary,a):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.quasirh-page .toc { max-height: calc(100dvh - 85px); overflow-y: auto; }
+.quasirh-page .quasirh-figure svg { display: block; width: 100%; height: auto; }
+.quasirh-page .work-plot { min-width: 0; overflow-x: auto; }
+.quasirh-page .work-plot > svg { min-width: 640px; }
+.quasirh-page .diagram-hint { display: none; }
+.quasirh-page .work-plot:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.quasirh-page .residue-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 4px; font: 11px/1.8 var(--mono); }
+.quasirh-page .residue-table span { text-align: center; border: 1px solid var(--line); padding: 3px; }
+.quasirh-page .residue-table b { display: block; color: var(--green); font-weight: 400; }
+.quasirh-page .energy-ledger .small-value { font-size: 12px; overflow-wrap: anywhere; }
+.quasirh-page .proof-route { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0 0 22px; }
+.quasirh-page .proof-route li { margin: 0; }
+.quasirh-page .proof-route button { height: 100%; width: 100%; min-height: 65px; padding: 9px 12px; text-align: left; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; font: 12px/1.6 var(--mono); cursor: pointer; }
+.quasirh-page .proof-route button.on { border-color: var(--green); background: color-mix(in srgb, var(--green) 7%, var(--bg)); }
+.quasirh-page .proof-route small { display: block; color: var(--green); font-size: 10px; }
+.quasirh-page .proof-route li:not(:last-child) small::after { content: '→'; float: right; color: var(--muted); }
+.quasirh-page .proof-inspector { padding: 4px 0 4px 18px; border-left: 2px solid var(--green); }
+.quasirh-page .proof-inspector h3 { margin: 0 0 12px; }
+.quasirh-page .proof-inspector dl { display: grid; grid-template-columns: 75px minmax(0, 1fr); gap: 8px 16px; font-size: 13px; }
+.quasirh-page .proof-inspector dt { color: var(--muted); font: 11px/1.8 var(--mono); }
+.quasirh-page .proof-inspector dd { margin: 0; }
+.quasirh-page .lean-location { font: 11px/1.8 var(--mono); overflow-wrap: anywhere; }
+.quasirh-page .lean-source { padding: 14px 0; }
+.quasirh-page .source-line { display: block; padding: 0 15px 0 0; }
+.quasirh-page .line-number { display: inline-block; width: 4ch; padding: 0 14px; text-align: right; color: var(--dim); user-select: none; }
+.quasirh-page #lean-browser select { max-width: min(100%, 420px); }
+.quasirh-page :is(.study-table, .study-eq, pre) { overscroll-behavior-x: contain; }
+.quasirh-page .controls { gap: 10px 20px; }
+.quasirh-page .controls label { max-width: 100%; }
+@media (max-width: 760px) {
+  .quasirh-page .diagram-hint { display: block; color: var(--muted); font: 10px/1.6 var(--mono); margin: 0 0 12px; }
+  .quasirh-page .toc { max-height: none; }
+  .quasirh-page .proof-route { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quasirh-page .proof-inspector { padding-left: 12px; }
+  .quasirh-page .proof-inspector dl { grid-template-columns: 1fr; gap: 3px; }
+  .quasirh-page .proof-inspector dd { margin-bottom: 8px; }
+  .quasirh-page .mu-strip { grid-template-columns: repeat(16, minmax(0, 1fr)); }
+  .quasirh-page .energy-ledger { gap: 8px; }
+  .quasirh-page .energy-ledger div { padding-left: 8px; }
+  .quasirh-page .energy-ledger b { font-size: 14px; }
+}

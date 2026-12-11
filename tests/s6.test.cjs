@@ -180,3 +180,92 @@ test('μ̄ : Λ^{1,0} → Λ^{0,2} is an isomorphism on S⁶ and zero on S² × 
     assert.equal(f.cRank(z.m), 0);
   }
 });
+
+// ---- Part II: the 2026 construction (Engel, arXiv:2609.38442v1; Alpöge–Claude manuscript) ----
+execFileSync(resolve('node_modules/.bin/tsc'), [
+  '--ignoreConfig', 'src/deep/s6/threefold.ts', 'src/deep/s6/surface.ts', '--module', 'commonjs', '--target', 'es2022',
+  '--skipLibCheck', '--strict', '--rootDir', 'src/deep', '--outDir', buildDir,
+]);
+const L = require(join(buildDir, 's6/lattice.js'));
+const T = require(join(buildDir, 's6/threefold.js'));
+const S = require(join(buildDir, 's6/surface.js'));
+
+test('lattice helpers: Smith and Hermite normal forms, kernels, exterior powers', () => {
+  assert.deepEqual(L.smith([[2, 4, 4], [-6, 6, 12], [10, -4, -16]]), [2, 6, 12]);
+  assert.deepEqual(L.smith([[3, -1], [-4, 1]]), [1, 1]);
+  assert.deepEqual(L.span([[2, 0], [0, 2], [1, 1]]), [[1, 1], [0, 2]]);
+  assert.deepEqual(L.kernel([[1, 2, 3]]).length, 2);
+  for (const v of L.kernel([[1, 2, 3], [0, 1, 1]])) assert.deepEqual(L.apply([[1, 2, 3], [0, 1, 1]], v), [0, 0]);
+  const M = [[1, 2, 0, 1], [0, 1, 3, 0], [2, 0, 1, 1], [1, 1, 0, 2]];
+  assert.equal(L.exterior(M, 4)[0][0], L.det(M));
+  assert.deepEqual(L.exterior(L.mul(M, M), 2), L.mul(L.exterior(M, 2), L.exterior(M, 2)));
+  assert.deepEqual(L.mul(T.C, L.inverse(T.C)), L.identity(4));
+});
+
+test('the surface y² = x³ − 3t³(t−1)x + 2t⁴(t−1)²: Δ = 1728 t⁸(t−1)³, j = 1728 t, fibres IV*, III, I₁', () => {
+  assert.equal(S.show(S.DISCRIMINANT), '1728t¹¹ −5184t¹⁰ +5184t⁹ −1728t⁸');
+  assert.deepEqual([S.J.n, S.J.d], [[0n, 1728n], [1n]]);
+  const fibres = S.singularFibres();
+  assert.deepEqual(fibres.map((f) => f.type), ['IV*', 'III', 'I₁']);
+  assert.equal(fibres.reduce((s, f) => s + f.euler, 0), 12);
+});
+
+test('the section P = (0, √2 t²(t−1)) has height 1/6: Shioda’s formula gives n²/6 for nP, n ≤ 9', () => {
+  assert.ok(S.onSurface(S.P));
+  const rows = S.multiples(9);
+  for (const r of rows) {
+    assert.ok(S.onSurface(r.point), `${r.n}P lies on S`);
+    assert.equal(r.sixHeight, r.n * r.n);
+    assert.deepEqual(r.offIdentity, [r.n % 3 !== 0, r.n % 2 !== 0]);
+  }
+  // Lemma 2.1: deg Hom(t*M, M) = (O − P)·(6P) + (P − O)·O with P·(6P) = (5P·O), O² = −1
+  assert.deepEqual([rows[0].meetsO, rows[4].meetsO, rows[5].meetsO], [0, 2, 2]);
+  assert.equal(rows[5].meetsO - rows[4].meetsO + (0 + 1), 1);
+});
+
+test('j(τ) = 1728 t inverts along the boundary of the fundamental domain', () => {
+  const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) < tol, `${a} != ${b}`);
+  near(S.tauOf(0)[0], 0.5); near(S.tauOf(0)[1], Math.sqrt(3) / 2, 1e-6);
+  near(S.tauOf(1)[0], 0, 1e-6); near(S.tauOf(1)[1], 1, 1e-6);
+  for (const t of [-3, -0.4, 0.3, 0.8, 2, 40]) near(S.jOver1728(S.tauOf(t)), t, 1e-8 * Math.max(1, Math.abs(t)));
+});
+
+test('monodromy on Λ = ℤ⁴: every matrix statement of Engel §§5–7', () => {
+  const r = T.report();
+  assert.deepEqual(r.orders, [3, 4]);
+  assert.deepEqual(r.determinants, [1, 1, 1, 1]);
+  assert.deepEqual(r.t1, [[-1, 1, -1, 2], [-1, 0, -1, 1], [1, 1, 2, -1], [0, 0, 0, 1]]); // (6.1)
+  assert.ok(r.circle);
+  assert.ok(r.cusp.squareZero && r.cusp.kernelEqualsImage && r.cusp.primitive);
+  assert.ok(L.sameLattice(r.cusp.image, [[1, 0, -1, 0], [0, -1, 1, 0]])); // ⟨e₁ − e₃, e₃ − e₂⟩
+  assert.ok(r.psiInvariant && r.xiInvariant && r.normalClosure && r.w1Top);
+  assert.deepEqual(r.invariants, [[T.PSI], [T.XI], [T.THETA]]); // Lemma 7.3
+  assert.equal(r.xiSquared, -12); // ½ ξ∧ξ = −6ν, type (1, 6)
+  assert.deepEqual(r.coinvariants, [[1, 1, 1, 0], [1, 1, 1, 1, 1, 0]]);
+  assert.equal(Math.abs(r.xiClass), 12);
+  assert.deepEqual(r.generatorClasses.map(Math.abs), [1, 1]);
+  assert.deepEqual(r.local.gram2, [[[0, 3], [3, -12]], [[0, 2], [2, -12]]]); // Lemma 7.4
+  assert.deepEqual(r.local.gram13.map((g) => Math.abs(L.det(g))), [3, 2]);
+  assert.deepEqual(r.h1, [true, true]);
+});
+
+test('the cusp pins the gluing: N² = 0 with primitive image only for a = b = 0, p − 2q = ±1, r = −3q', () => {
+  for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let p = -3; p <= 3; p++) for (let q = -1; q <= 1; q++) for (let r = -3; r <= 3; r++) {
+    const t = T.cuspTest(a, b, p, q, r);
+    assert.equal(t.ok, a === 0 && b === 0 && Math.abs(p - 2 * q) === 1 && r === -3 * q, `(${a}, ${b}, ${p}, ${q}, ${r})`);
+    if (a === 0 && r === -3 * q) assert.equal(t.minorGcd, Math.abs((p - 2 * q) * (1 - 6 * b)));
+  }
+});
+
+test('π₁ = ℤ/|4m + 3n|: trivial for Engel’s twists (1, −1), ℤ/7 for (1, 1); admissible orders are coprime to 6', () => {
+  assert.deepEqual(T.twist(1, -1).factors, [1, 1]);
+  assert.equal(T.twist(1, 1).order, 7);
+  const orders = new Set();
+  for (let m = -30; m <= 30; m++) for (let n = -30; n <= 30; n++) {
+    const t = T.twist(m, n);
+    assert.equal(t.order, Math.abs(4 * m + 3 * n));
+    assert.equal(t.factors[0], 1); // always cyclic
+    if (t.free) { assert.ok(t.order % 2 === 1 && t.order % 3 !== 0); orders.add(t.order); }
+  }
+  for (const k of [1, 5, 7, 11, 13, 17, 19, 23, 25]) assert.ok(orders.has(k));
+});

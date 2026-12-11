@@ -17,6 +17,8 @@
     "test:forms3d": "node --test tests/forms3d.test.cjs",
     "test:hopf8": "node --test tests/hopf8.test.cjs",
     "test:spin": "node --test tests/spin.test.cjs",
+    "test:hopfsurface": "node --test tests/hopfsurface.test.cjs",
+    "test:hadamard": "node --test tests/hadamard.test.cjs",
     "test:slerp": "node --test tests/slerp.test.cjs",
     "test:flt": "node --test tests/flt.test.cjs",
     "test:borsuk": "node --test tests/borsuk.test.cjs",
@@ -26,7 +28,10 @@
     "three:dev": "npm --prefix ../three.js run build && npm i ../three.js",
     "three:release": "npm i -E three@latest",
     "serve": "vite preview --host 127.0.0.1 --port 43822 --strictPort",
-    "test:hopf": "node --test tests/hopf.test.cjs"
+    "test:hopf": "node --test tests/hopf.test.cjs",
+    "test:zeta": "node --test tests/zeta.test.cjs",
+    "test:quasirh": "node --test tests/zeta.test.cjs tests/quasirh-workbenches.test.cjs && python3 research/quasirh-proof-checks.py",
+    "test:eth": "node --test tests/eth.test.cjs"
   },
   "dependencies": {
     "katex": "^0.16.47",

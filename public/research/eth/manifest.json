@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-15",
+  "openai_commit": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+  "anthropic_commit": "16a5ce41304fcdaea4e0be7c132e1c361dc26da5",
+  "files": {
+    "MainResults.lean": "47f78a9550d95b37d8718dd1ee16ae824da893a5e17c319f737e6d0a5ed24944",
+    "SubexponentialSAT.lean": "4183b2057cff350d66848215ff7167196dfc20e1891b598fdddea59077a76685",
+    "anthropic-paper.pdf": "7af518b09342c967ea371c74b8989806684c5d02aabe5763ca08554aff5025a0",
+    "openai-paper.pdf": "5b1612dc2eebb2cad5b4cbe62d1fed2982f01ab1908c26f70010a651487e8123",
+    "openai-chain-report.json": "8fdc50bc1a14b073fa0f7e55a389490c836ea637fd49b12d43d89283aee1dbf1",
+    "anthropic-chain-report.json": "a6291d9300aa7a5acdc899afd23c8796235d029961865fbdbf75f3bcfbdd1338"
+  },
+  "reports": {
+    "openai-chain-report.json": {
+      "source": "https://github.com/carlostoledo1891/cert-machine/blob/main/certs/eth-openai-chain.json",
+      "retrieved": "2026-11-15",
+      "record_date": "2026-11-05",
+      "proof_commit": "bdf357ef782847f506a605b76f77edafa9fcc50f",
+      "scope": "Published third-party report snapshot; not a Lean replay performed by this site."
+    },
+    "anthropic-chain-report.json": {
+      "source": "https://github.com/carlostoledo1891/cert-machine/blob/main/certs/eth-chain.json",
+      "retrieved": "2026-11-15",
+      "record_date": "2026-11-04",
+      "proof_commit": "c1442b12b97495e2f284cf4b92e3708bf06f07b3",
+      "scope": "Published third-party report snapshot; not a Lean replay performed by this site."
+    }
+  }
+}

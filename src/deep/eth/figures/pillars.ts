@@ -8,7 +8,7 @@ const LANES: { name: string; sub: string; from: number; fromNote: string; end: n
 	{ name: 'APSP', sub: 'n³ needed', from: 2010, fromNote: 'subcubic equivalences, Vassilevska Williams–Williams 2010', end: 2026.76, endNote: '5 Oct: O(n^2.9995)', color: C.blue },
 	{ name: 'ETH', sub: '3-SAT needs 2^{Ω(n)}', from: 1999, fromNote: 'Impagliazzo–Paturi 1999', end: 2026.82, endNote: '26 Oct: 2^{o(n)} claimed', color: C.red },
 	{ name: 'SETH', sub: 'k-SAT needs 2^{(1−o(1))n}', from: 1999, fromNote: 'Impagliazzo–Paturi; CIP 2009', end: 2026.82, endNote: '26 Oct: falls with ETH', color: C.accent },
-	{ name: 'OV', sub: 'N² needed', from: 2005, fromNote: 'Williams 2005: SETH ⇒ OV', end: null, endNote: 'standing', color: C.green },
+	{ name: 'OV', sub: 'N² needed', from: 2005, fromNote: 'Williams 2005: SETH ⇒ OV', end: null, endNote: 'not refuted here', color: C.green },
 ];
 const OCT: [number, string, string][] = [
 	[5, '3SUM and APSP: Alman–Vassilevska Williams preprint (algorithm found by Claude)', C.violet],
@@ -17,7 +17,7 @@ const OCT: [number, string, string][] = [
 	[25, 'OpenAI manuscript revised (sharper bounds in m)', C.blue],
 	[26, 'Announcements by OpenAI and Anthropic; repositories public', C.accent],
 	[27, 'Reviewers\' letter circulates; first expert reactions', C.green],
-	[29, 'This page', C.muted],
+	[29, 'Community exposition index', C.muted],
 ];
 
 const W = 1100, H = 450;
@@ -29,7 +29,7 @@ export function pillarsFigure(host: HTMLElement): void {
 		host,
 		'Figure 11',
 		'The pillars of fine-grained complexity, October 2026',
-		'Top: when each hypothesis was formulated and when it was claimed broken. SETH, 3SUM and APSP are the three hypotheses most fine-grained lower bounds rest on; Orthogonal Vectors, the usual route from SETH to problems in P, is still standing. Bottom: the month itself. Dates are from the papers, the OpenAI announcement and the reviewers\' letter. This is a timeline of sources, not a computation.',
+		'Top: when each hypothesis was formulated and when it was claimed broken. SETH, 3SUM and APSP are the three hypotheses most fine-grained lower bounds rest on; Orthogonal Vectors, the usual route from SETH to problems in P, is not refuted by those arguments. Bottom: the month itself. Dates are from the papers, the OpenAI announcement and the reviewers\' letter. This is a timeline of sources, not a computation.',
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const px = (y: number): number => T.x0 + ((y - 1992) / (2027.5 - 1992)) * (T.x1 - T.x0);

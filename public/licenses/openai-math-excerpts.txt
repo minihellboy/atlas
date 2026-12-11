@@ -1,0 +1,6 @@
+The Lean excerpts displayed by the quasi-Riemann hypothesis study are reproduced without changes from openai/math, commit 4eaee87548250b2682affda7d05d947c05554bae.
+
+Source: https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae/lean
+License: Apache License 2.0, reproduced in openai-math-Apache-2.0.txt.
+
+The excerpt selection, descriptions and paper correspondences are local educational annotations, not upstream source text. Paths, line numbers and hashes are recorded in src/deep/quasirh/lean-sources.json.
