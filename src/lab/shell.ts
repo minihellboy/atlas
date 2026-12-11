@@ -25,7 +25,7 @@ if (!demo || !load) throw new Error(`no lab page for "${name}"`);
 const { page } = await load();
 
 mountNav('lab', demo.name, `three r${THREE.REVISION}`);
-document.title = `${demo.title} · Quaternions Lab`;
+document.title = `${demo.title} · Atlas`;
 
 const entries = demoEntries(demo.name);
 const app = document.getElementById('app')!;

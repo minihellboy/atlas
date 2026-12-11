@@ -39,7 +39,7 @@ EXTRAS = {
 
 
 def download(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "Quaternions-research/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Atlas-research/1.0"})
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
 
