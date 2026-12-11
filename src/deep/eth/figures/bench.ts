@@ -6,6 +6,7 @@ import { C, label, ms, num, serif } from './common';
 import { tex } from '../../../tex';
 
 const W = 1100, H = 420;
+const countText = (n: number | bigint): string => n < 1e7 ? n.toLocaleString('en-US') : `≈ ${Number(n).toExponential(3)}`;
 
 const SOLVERS: { id: SolverId; name: string; kind: string; unit: string; color: string }[] = [
 	{ id: 'brute', name: 'Brute force', kind: 'deterministic · complete · counts', unit: 'assignments', color: C.muted },
@@ -20,7 +21,7 @@ export function benchFigure(host: HTMLElement): void {
 		host,
 		'Figure 1',
 		'A SAT bench: five real solvers on the same random formula',
-		`Every run generates a uniformly random ${tex`k`}-CNF (${tex`m = \alpha n`} clauses, ${tex`k`} distinct variables each) and runs five solvers on it in a Web Worker. Work is counted in each solver's own unit, so bar lengths compare growth, not speed. Witnesses are checked against the formula; the two counters must agree exactly. The randomized solvers can only ever say "satisfiable": on an unsatisfiable formula they exhaust their budget and give up, which is why ETH and the 2026 claims are about deterministic worst-case algorithms. Brute force is skipped above ${tex`n = 24`}.`,
+		`Every run generates a uniformly random ${tex`k`}-CNF (${tex`m = \alpha n`} clauses, ${tex`k`} distinct variables each) and runs five solvers on it in a Web Worker. Work is counted in each solver's own unit, so bar lengths compare growth, not speed. Witnesses are checked against the formula; the two counters must agree exactly. The component counter uses BigInt; large table entries are abbreviated, with the exact integer shown below. The randomized solvers can only ever say "satisfiable": on an unsatisfiable formula they exhaust their budget and give up. ETH concerns worst-case complexity (with deterministic and randomized variants); the new constructions are deterministic. Brute force is skipped above ${tex`n = 24`}.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const g = el('g', {}, svg);
@@ -55,6 +56,7 @@ export function benchFigure(host: HTMLElement): void {
 		return { work, unit, bar, time, verdict };
 	});
 	const agree = label(g, 24, H - 18, '', 12, C.muted);
+	const exact = document.createElement('p'); exact.className = 'eth-exact-count'; exact.setAttribute('aria-live', 'polite'); fig.body.append(exact);
 
 	const results = new Map<SolverId, { result: Result; verified: boolean | null; skipped?: string }>();
 
@@ -65,7 +67,7 @@ export function benchFigure(host: HTMLElement): void {
 		const res = r.result;
 		if (res.gaveUp) return [`gave up (budget)`, C.red];
 		const tick = r.verified === true ? ' ✓ witness checked' : r.verified === false ? ' ✗ bad witness' : '';
-		if (res.count !== undefined) return [`#SAT = ${num(res.count)}${res.count ? '' : ' · UNSAT'}`, res.count ? C.green : C.text];
+		if (res.count !== undefined) return [`#SAT = ${countText(res.count)}${res.count ? '' : ' · UNSAT'}`, res.count ? C.green : C.text];
 		return [res.sat ? `SAT${tick}` : 'UNSAT', res.sat ? C.green : C.text];
 	}
 
@@ -87,17 +89,18 @@ export function benchFigure(host: HTMLElement): void {
 		});
 		// Cross-checks between solvers
 		const b = results.get('brute'), c = results.get('count'), d = results.get('dpll');
+		exact.textContent = c?.result.count !== undefined ? `Exact integer model count: ${c.result.count.toLocaleString('en-US')}` : 'Exact integer model count: pending';
 		const parts: string[] = [];
 		let ok = true;
 		if (c && !c.result.gaveUp && d && !d.result.gaveUp) {
 			const same = (c.result.count! > 0) === d.result.sat;
 			ok &&= same;
-			parts.push(`DPLL ${d.result.sat ? 'SAT' : 'UNSAT'} vs counter ${num(c.result.count!)}: ${same ? 'consistent' : 'MISMATCH'}`);
+			parts.push(`DPLL ${d.result.sat ? 'SAT' : 'UNSAT'} vs counter ${countText(c.result.count!)}: ${same ? 'consistent' : 'MISMATCH'}`);
 		}
 		if (b && !b.skipped && c && !c.result.gaveUp) {
-			const same = b.result.count === c.result.count;
+			const same = BigInt(b.result.count!) === BigInt(c.result.count!);
 			ok &&= same;
-			parts.push(`brute-force count ${num(b.result.count!)} = component count ${num(c.result.count!)}: ${same ? 'exact agreement' : 'MISMATCH'}`);
+			parts.push(`brute-force count ${countText(b.result.count!)} = component count ${countText(c.result.count!)}: ${same ? 'exact agreement' : 'MISMATCH'}`);
 		}
 		for (const id of ['schoening', 'ppz'] as SolverId[]) {
 			const r = results.get(id);

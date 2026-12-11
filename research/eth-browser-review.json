@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-15",
+  "url": "http://127.0.0.1:43917/deep/eth/",
+  "sections": 23,
+  "figures": 22,
+  "sources": 55,
+  "viewports": [
+    390,
+    768,
+    1440
+  ],
+  "errors": [],
+  "failed": [],
+  "downloads": [
+    {
+      "file": "openai-paper.pdf",
+      "bytes": 887884
+    },
+    {
+      "file": "anthropic-paper.pdf",
+      "bytes": 900337
+    },
+    {
+      "file": "SubexponentialSAT.lean",
+      "bytes": 7833
+    },
+    {
+      "file": "MainResults.lean",
+      "bytes": 11542
+    },
+    {
+      "file": "README.txt",
+      "bytes": 1750
+    },
+    {
+      "file": "OPENAI-LICENSE",
+      "bytes": 11357
+    },
+    {
+      "file": "ANTHROPIC-LICENSE",
+      "bytes": 11357
+    },
+    {
+      "file": "openai-chain-report.json",
+      "bytes": 30845
+    },
+    {
+      "file": "anthropic-chain-report.json",
+      "bytes": 5894
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 1526
+    }
+  ],
+  "interactions": [
+    "both proof routes and all steps",
+    "all Hermite Q/J combinations",
+    "frontier and segmentation modes and slider endpoints",
+    "evidence selection",
+    "both verification chains, all stages and keyboard activation",
+    "all theorem-reader topics and keyboard activation",
+    "Lean source disclosure",
+    "five transfer growth regimes, two exponent shapes and all slider endpoints",
+    "report metrics and disclaimer disclosures",
+    "source search, filters and empty state",
+    "keyboard implication map",
+    "worker SAT counter agreement",
+    "3,900-formula phase sweep",
+    "artifact downloads"
+  ]
+}

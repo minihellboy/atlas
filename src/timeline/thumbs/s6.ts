@@ -37,8 +37,8 @@ export const thumb: Thumb = (host) => {
 	text(svg, RX, 72, '(Riemann sphere)', { 'font-size': 7.5, fill: '#6a6a7a' });
 	text(svg, RX, 94, 'S⁶: almost complex', { 'font-size': 9, fill: '#8ab4dc' });
 	text(svg, RX, 106, '(octonions: x · v)', { 'font-size': 7.5, fill: '#6a6a7a' });
-	text(svg, RX, 128, 'S⁶ complex?', { 'font-size': 9, fill: '#e2574c' });
-	text(svg, RX, 140, 'claimed 2026', { 'font-size': 9, fill: '#e2574c' });
+	text(svg, RX, 128, 'S⁶: complex, 2026', { 'font-size': 9, fill: '#5fad56' });
+	text(svg, RX, 140, '(tori over P¹, not this J)', { 'font-size': 7.5, fill: '#6a6a7a' });
 	text(svg, RX, 170, 'picture: S² only', { 'font-size': 7.5, fill: '#5c5c6c' });
 
 	const a: number[] = [0, 0, 0];

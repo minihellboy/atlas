@@ -147,7 +147,7 @@ export const demos: DemoMeta[] = [
 		blurb: 'log|ζ| over the critical strip, zeros via Hardy Z(t), proven and claimed zero-free bands.',
 		status: 'claim',
 		context: 'quasi-RH claimed Oct 2026',
-		info: 'Riemann zeta over the critical strip &mdash; height log|&zeta;(s)|, hue arg &zeta;(s); white dots are zeros on Re s = &frac12;',
+		info: 'Riemann zeta over the critical strip &mdash; height |&zeta;| or log|&zeta;|, hue arg &zeta;(s); white dots are zeros on Re s = &frac12;',
 		section: 'lab',
 		page: true,
 		load: scene('zeta'),

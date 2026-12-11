@@ -218,7 +218,7 @@ export function costs(P: Params): Costs {
 	const { r, Q, R, tau, lambda, log2D } = P;
 	const eta = R / Q;
 	const taylor = 3 * eta * Math.log2(1 / eta) + Math.log2(1 + 2 * eta);
-	const measure = 2 * tau * (1 + log2D); // log₂(2D + 1) ≈ 1 + log₂ D for D ≥ 2
+	const measure = 2 * tau * (log2D + Math.log2(2 + 2 ** -log2D)); // log₂(2D + 1), without constructing D
 	const group = 2 / r;
 	return {
 		taylor,

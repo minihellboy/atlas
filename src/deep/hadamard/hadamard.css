@@ -1,0 +1,76 @@
+/* Page styles for the Hadamard deep dive (on top of ../deep.css and ../study.css) */
+
+.had-matrix {
+  display: grid;
+  grid-template-columns: minmax(0, 668px) minmax(240px, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.had-matrix canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #16161e;
+  image-rendering: pixelated;
+  border: 1px solid var(--line);
+}
+
+.had-stats table,
+table.had-twelve {
+  border-collapse: collapse;
+  font: 12.5px/1.5 var(--mono);
+  color: var(--text);
+}
+
+.had-stats th,
+.had-stats td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.had-stats th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.had-stats p {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+}
+
+.had-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table.had-twelve {
+  min-width: 720px;
+  margin: 18px 0;
+}
+
+table.had-twelve th,
+table.had-twelve td {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+table.had-twelve thead th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+table.had-twelve td.left,
+table.had-twelve th.left {
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .had-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

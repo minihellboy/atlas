@@ -1,0 +1,44 @@
+{
+  "checked": "2026-11-15",
+  "route": "/deep/quasirh/",
+  "figures": 19,
+  "sections": 16,
+  "checks": [
+    "both proof-map routes and all nodes",
+    "all ten Lean excerpts",
+    "Gauss primes and zero frequency",
+    "every slider at both endpoints",
+    "ramified lattice point",
+    "zero continuation margin",
+    "inadmissible scale recursion",
+    "Mellin target alignment",
+    "known Möbius sum",
+    "all details open",
+    "all local anchors",
+    "responsive document overflow"
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "overflow": false
+    }
+  ],
+  "runtimeErrors": [],
+  "failedRequests": []
+}

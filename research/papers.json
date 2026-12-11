@@ -136,6 +136,69 @@
       "source": "https://arxiv.org/abs/1708.01068v1",
       "pdf": "https://arxiv.org/pdf/1708.01068v1",
       "sha256": "359e755520be6077a988a5b7d87e2913fed1eec058be9a01da488adb7d610485"
+    },
+    {
+      "id": "s6-alpoge",
+      "title": "A compact complex threefold fibred by tori over the projective line, and the six-sphere",
+      "study": "S6",
+      "version": "manuscript as served 2026-11-15 (108 pp.)",
+      "source": "https://alpo.ge/s6.pdf",
+      "pdf": "https://alpo.ge/s6.pdf",
+      "sha256": "283bba102dd1d5dc346af81b28145bdaaea6654398d5032e76e97bafb9a858f2"
+    },
+    {
+      "id": "s6-engel",
+      "title": "Complex structures on S^6",
+      "study": "S6",
+      "version": "2609.38442v1",
+      "source": "https://arxiv.org/abs/2609.38442v1",
+      "pdf": "https://arxiv.org/pdf/2609.38442v1",
+      "sha256": "5f7bc46bd47e7fc4a03e5dcab36a1c375be94bbdf065bd792673cd572547ac48"
+    },
+    {
+      "id": "s6-wang",
+      "title": "A Complex Structure on A Rational Homology Six-Sphere with Two-Torsion",
+      "study": "S6",
+      "version": "2609.11541v2",
+      "source": "https://arxiv.org/abs/2609.11541v2",
+      "pdf": "https://arxiv.org/pdf/2609.11541v2",
+      "sha256": "e857b38a987b095ce2760ebed68f1b21bc37a7434e53e1e9a0683d5723ed766f"
+    },
+    {
+      "id": "s6-chen",
+      "title": "Conditional Oka Complex Structures of the Six-Sphere",
+      "study": "S6",
+      "version": "2609.26706v2",
+      "source": "https://arxiv.org/abs/2609.26706v2",
+      "pdf": "https://arxiv.org/pdf/2609.26706v2",
+      "sha256": "f145e21277592c0c50639332a666050e78db6efedbfc55a8ae344a9a27627f67"
+    },
+    {
+      "id": "quasirh-7-8",
+      "title": "The Quasi-Riemann Hypothesis — A Zero-Free Half-Plane Re s > 7/8",
+      "study": "Quasi-RH",
+      "version": "4eaee87548250b2682affda7d05d947c05554bae",
+      "source": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf",
+      "pdf": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf",
+      "sha256": "8fe93046f8cf5ef1ba5969c89addc02d76311adc4ee907509ff9cd96f7ec99e7"
+    },
+    {
+      "id": "quasirh-11-12",
+      "title": "The Quasi-Riemann Hypothesis (alternate 11/12 proof)",
+      "study": "Quasi-RH",
+      "version": "4eaee87548250b2682affda7d05d947c05554bae",
+      "source": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf",
+      "pdf": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf",
+      "sha256": "f919b57829b178c8e60e7c17b018cf773e7907cf642ef5a3347d8a826e8dbf18"
+    },
+    {
+      "id": "hadamard-egan",
+      "title": "Recent progress in the construction of Hadamard matrices",
+      "study": "Hadamard",
+      "version": "2610.27175v2",
+      "source": "https://arxiv.org/abs/2610.27175v2",
+      "pdf": "https://arxiv.org/pdf/2610.27175v2",
+      "sha256": "4b575c3055fcd8c2c2419d30f669b2c55d749351ecbbba50da8d6dedc5072322"
     }
   ]
 }

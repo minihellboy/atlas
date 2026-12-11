@@ -181,3 +181,170 @@
     font-size: 11px;
   }
 }
+
+/* The 2026 construction: data tables, integer matrices and check lists */
+
+.s6-two {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.s6-data table {
+  border-collapse: collapse;
+  font: 12.5px/1.5 var(--mono);
+  color: var(--text);
+}
+
+.s6-data th,
+.s6-data td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.s6-data thead th {
+  color: var(--muted);
+  font-weight: 400;
+  vertical-align: bottom;
+}
+
+.s6-data tbody th {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.s6-data td.left {
+  text-align: left;
+}
+
+.s6-data td.win {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.s6-data tr.now td,
+.s6-data tr.now th {
+  background: rgba(242, 193, 78, 0.07);
+}
+
+.s6-note {
+  margin: 12px 0 0;
+  max-width: 900px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.s6-note b {
+  color: var(--accent);
+}
+
+.s6-mats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  align-items: flex-start;
+}
+
+.s6-mat span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font: 12.5px var(--mono);
+}
+
+.s6-mat table {
+  border-collapse: collapse;
+  border-left: 2px solid #4a4a5c;
+  border-right: 2px solid #4a4a5c;
+  border-radius: 6px;
+  font: 14px/1.4 var(--mono);
+  color: var(--text);
+}
+
+.s6-mat td {
+  min-width: 26px;
+  padding: 3px 7px;
+  text-align: right;
+}
+
+.s6-mat td.zero {
+  color: var(--dim);
+}
+
+.s6-checks {
+  margin: 18px 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.s6-checks li {
+  color: var(--text);
+}
+
+.s6-checks li b {
+  display: inline-block;
+  width: 20px;
+  color: var(--green);
+}
+
+.s6-checks li.bad b {
+  color: var(--red);
+}
+
+.s6-cusp {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.s6-verdict {
+  min-width: 240px;
+  font-size: 13.5px;
+}
+
+.s6-verdict p {
+  margin: 0 0 6px;
+}
+
+.s6-lean {
+  max-width: 900px;
+  margin: 18px 0;
+  padding: 14px 18px;
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--violet);
+  border-radius: 6px;
+  color: var(--text);
+  font: 12.5px/1.7 var(--mono);
+  white-space: pre;
+}
+
+.s6-part {
+  max-width: 1180px;
+  margin: 56px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font: 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .s6-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .s6-data th,
+  .s6-data td {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+}

@@ -46,6 +46,11 @@ Interactive three.js playground for quaternions and some of the mathematics arou
 - `/deep/` – index of the deep dives.
 - `/deep/<name>/` – long-form deep dives on single results, with interactive figures that compute
   what they show:
+  - `/deep/quasirh/` – quasi-Riemann hypothesis: fixed zero-free strips, explicit-formula waves,
+    Möbius cancellation, sixth-power amplification giving 11/12, the distinct 7/8 common-probe
+    argument, and the actual Lean solution/import chain. Five interactive figures; both original
+    PDFs and pinned Lean sources fetched. `npm run test:quasirh` checks numerics and selected
+    exact proof calculations; the full Lean development has not been rebuilt.
   - `/deep/e8/` – why E₈ (Hurwitz integers and icosians as the 24-cell and 600-cell with exact ℤ[φ] closure checks,
     the McKay correspondence for every finite subgroup of SU(2) with exact Burnside–Dixon character tables over ℚ(ζ_M),
     E₈ from 240 icosians under "replace φ by 1", θ_E8 = E₄ and the
@@ -54,7 +59,11 @@ Interactive three.js playground for quaternions and some of the mathematics arou
   - `/deep/s6/` – is the 6-sphere complex (the Cayley–Dickson ladder tested in exact arithmetic, the Fano plane and
     G₂ as a 14-dim derivation algebra, the sphere sieve leaving S² and S⁶, J(v) = x × v and its holomorphic and
     totally real 2-spheres, the Nijenhuis tensor at a point checked against Lie brackets, exact ∂̄² = 0 on ℂⁿ in BigInt
-    and (dα)^{0,2} = α∘N on S⁶ by finite differences); `npm run test:s6`
+    and (dα)^{0,2} = α∘N on S⁶ by finite differences; then the August 2026 construction after Engel's
+    arXiv:2609.38442: the rational elliptic surface with fibres IV*, III, I₁ and the multiples of its section in exact
+    arithmetic over ℚ(t), the Mumford degeneration as a glued hexagon, the monodromy on ℤ⁴ with every matrix identity
+    recomputed, π₁ = ℤ/|4m + 3n| by Smith normal form, the (3, 4) Seifert fibration of S³, the Leray E₂ page and the
+    Hodge diamond of a complex six-sphere); `npm run test:s6`
   - `/deep/flt/` – Fermat's Last Theorem and its 2026 Lean proof (the n = 4 descent on Euclid's parameters, the
     reduction to primes, the Frey curve's exact discriminant, semistability and prime-by-prime level lowering on near
     misses, a_p from point counts against η-product coefficients for eight curves, the genus of X₀(N) for N ≤ 100 with
@@ -83,10 +92,20 @@ Interactive three.js playground for quaternions and some of the mathematics arou
     Fourier integration, the exponent diagram, the implication web, imaginary light rays as an angular filter,
     the quaternionic Gram rows, the determinant (β+α)α^(n−1) behind 2n/(n−1), two circles and two logarithms,
     the Lean comparator statements)
-  - `/deep/eth/` – the October 2026 ETH refutation claims (live SAT bench with five solvers in a worker, the 3-SAT
+  - `/deep/eth/` – the October 2026 ETH refutations and November verification reports (live SAT bench with five solvers in a worker, the 3-SAT
     threshold, growth calculator for the Lean and paper bounds, the paper's three costs, a toy swap-polynomial
     construction, disjoint sparsification, Beigel–Tarui parity, the eight-square identity, the reduction web,
-    the Lean statement line by line)
+    the Lean statement line by line, both checked bridge routes with receipts, a theorem reader, exact Hermite
+    interpolation, Weak ETH and new Cook–Levin reductions)
+  - `/deep/hadamard/` – Hadamard matrices of order 668 and eleven more (Hadamard's bound with live Gram matrices,
+    Sylvester and Paley and the 136 orders up to 2000 they miss, Williamson's quaternion array found by search up to
+    order 92, the Goethals–Seidel array with a border, and nine of the twelve August 2026 matrices rebuilt from the
+    published 23,828-sign string with every pair of rows checked in the browser); `npm run test:hadamard`
+  - `/deep/hopfsurface/` – foundations: Hopf surfaces and logarithmic transforms ((ℍ ∖ 0)/α^ℤ = S¹ × S³, the annulus
+    picture of ℂ*/α^ℤ with its period τ, Hodge diamonds against Betti numbers, the dilation-invariant metric with
+    dω = θ∧ω checked by finite differences, the Hopf fibration and its weighted Seifert relatives as elliptic
+    fibrations, every principal elliptic bundle over ℙ¹ by regluing with a logarithm, and a step-by-step dictionary
+    with the 2026 complex structure on S⁶); `npm run test:hopfsurface`
   - `/deep/spin/` – foundations: Spin(4) = S³ × S³ and triality (the double cover S³ → SO(3) and the jump of any
     matrix-to-quaternion formula, the 24-cell/tesseract/16-cell under v ↦ q_L v q̄_R with the angles θ_L ± θ_R and
     Clifford translations, (q_L, q_R) factored from a Haar-random 4×4 matrix, Λ² = Λ²₊ ⊕ Λ²₋ by the Hodge star and

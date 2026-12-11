@@ -1,8 +1,7 @@
 import { mountNav } from '../../nav';
-import { entries } from '../../timeline/entries';
 import { thumb } from '../../timeline/thumbs/eth';
 import { tex, texBlock } from '../../tex';
-import { footHtml, heroThumb, ladderHtml, mountFigure, tocHtml, trackReading, type Sections } from '../page';
+import { footHtml, heroThumb, mountFigure, tocHtml, trackReading, type Sections } from '../page';
 import { benchFigure } from './figures/bench';
 import { costsFigure } from './figures/costs';
 import { growthFigure } from './figures/growth';
@@ -16,6 +15,15 @@ import { swapsFigure } from './figures/swaps';
 import { webFigure } from './figures/web';
 import { samplingFigure } from './figures/sampling';
 import { transfersFigure } from './figures/transfers';
+import { transportFigure } from './figures/transport';
+import { connectionsChapter } from './connections';
+import { verificationFigure, statementFigure } from './figures/verification';
+import { proofmapFigure, evidenceFigure } from './figures/proofmap';
+import { hermiteFigure } from './figures/hermite';
+import { frontierFigure, segmentationFigure } from './figures/frontier';
+import { sourcesFigure } from './figures/sources';
+import { ETH_URL } from './sources';
+import { quantifiersChapter, atlasChapter, hermiteChapter, frontierChapter, ntimeChapter, implicationsChapter, reviewChapter, sourcesChapter } from './chapters';
 import '../deep.css';
 import './eth.css';
 
@@ -24,43 +32,43 @@ import './eth.css';
 // independently, Anthropic, "A 2^{o(n)} Time Algorithm for 3-SAT")
 
 const BASE = import.meta.env.BASE_URL;
-const entry = entries.find((e) => e.id === 'eth')!;
 mountNav('deep', 'eth');
 
 const URL = {
-	paper: 'https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf',
-	doc: 'https://github.com/openai/math/blob/main/lean/docs/378.md',
-	lean: 'https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SubexponentialSAT.lean',
-	final: 'https://github.com/openai/math/blob/main/lean/OAI/Algorithms/SubexponentialSAT/SqrtLogSpace/Final.lean',
+	paper: ETH_URL.paper,
+	doc: ETH_URL.scope,
+	lean: ETH_URL.challenge,
+	final: ETH_URL.final,
 	announce: 'https://openai.com/index/building-scientific-understanding-with-academic-communities/',
-	anthropic: 'https://github.com/anthropics/formal-math/tree/main/eth',
-	anthropicPdf: 'https://github.com/anthropics/formal-math/blob/main/eth/paper.pdf',
-	anthropicLean: 'https://github.com/anthropics/formal-math/blob/main/eth/MainResults.lean',
-	letter: 'https://docs.google.com/document/d/1adB0IhJgLzsmbfCgoLrtoJTjnlPf74UnyjMo35P5JHo/edit',
-	unite: 'https://www.unite.ai/openai-says-its-models-produced-three-proofs-in-math-cs-and-physics/',
-	tnw: 'https://thenextweb.com/news/openai-exponential-time-hypothesis-false-kakeya-yang-mills',
-	wikiEth: 'https://en.wikipedia.org/wiki/Exponential_time_hypothesis',
-	wikiAI: 'https://en.wikipedia.org/wiki/List_of_mathematical_discoveries_by_artificial_intelligence',
+	anthropic: ETH_URL.anthropic,
+	anthropicPdf: ETH_URL.anthropicPdf,
+	anthropicLean: ETH_URL.anthropicLean,
 	threesum: `${BASE}deep/threesum/`,
-	ns: `${BASE}deep/navierstokes/#lean`,
 };
 const a = (href: string, s: string): string => `<a href="${href}" target="_blank" rel="noopener">${s}</a>`;
 
 const SECTIONS: Sections = [
 	['hypothesis', 'The hypothesis'],
+	['quantifiers', 'Definitions and quantifiers'],
 	['bench', 'A SAT bench in the browser'],
 	['threshold', 'Where the hard formulas are'],
 	['history', 'Forty years of exponents'],
-	['claim', 'October 2026: two claims'],
+	['claim', 'Two algorithms and their bounds'],
 	['growth', 'Subexponential, for an engineer'],
+	['proof-atlas', 'Two proof routes'],
 	['algorithm', 'How the OpenAI algorithm counts'],
+	['hermite', 'Exact interpolation lab'],
 	['general', 'From three occurrences to any k-CNF'],
 	['anthropic', 'The other proof: tensor networks'],
 	['counting', 'Counting, space, determinism'],
 	['sampling', 'From counts to uniform solutions'],
 	['transfers', 'Spend the saving on a reduction'],
 	['web', 'What falls, what stands'],
-	['lean', 'What the Lean statement certifies'],
+	['implications', 'Technical consequences'],
+	['frontier', 'Weak ETH and the frontier'],
+	['ntime', 'New Cook–Levin reductions'],
+	['connections', 'Deeper mathematical connections'],
+	['lean', 'Read the formal theorems'],
 	['review', 'Verification and review'],
 	['sources', 'Sources'],
 ];
@@ -107,83 +115,94 @@ const leanHtml = LEAN_SRC.split('\n')
 	.join('\n');
 
 const app = document.getElementById('app')!;
+app.classList.add('eth-page');
 app.innerHTML = `
 	<div class="progress"></div>
 	<header class="deep-hero">
 		<div>
-			<p class="eyebrow"><a href="${BASE}timeline/#eth">Timeline 2026</a> · Deep dive · Complexity · 26 October 2026</p>
-			<h1>The Exponential Time Hypothesis, refuted?</h1>
-			<p class="dek">For 27 years, most lower bounds in algorithms rested on one assumption: 3-SAT needs exponential time. In October 2026 two AI labs independently claimed deterministic algorithms that count the solutions of any ${tex`k`}-CNF formula in time ${tex`2^{O(n \log\log n/\sqrt{\log n})}`}. That bound is subexponential and still far from polynomial, and for practical purposes it is useless.</p>
+			<p class="eyebrow"><a href="${BASE}timeline/#eth">Timeline 2026</a> · Deep dive · Complexity · Reviewed 15 November 2026</p>
+			<h1>The exponential-time frontier</h1>
+			<p class="dek">Two subexponential counting constructions, supplied Lean proofs, and reported checked bridges to a shared definition of ETH. Explore how the mathematics works, what the formal theorems establish, and why a faster asymptotic bound leaves so much to discover.</p>
 			<dl class="facts">
 				<dt>Papers</dt><dd>OpenAI, ${a(URL.paper, 'The Exponential Time Hypothesis is False')} · 17 Oct, revised 25 Oct<br>Anthropic (Claude), ${a(URL.anthropicPdf, `A ${tex`2^{o(n)}`} Time Algorithm for 3-SAT`)} · 49 pages · 26 Oct</dd>
-				<dt>Bound</dt><dd>${tex`(n+m)^{O_k(1)} \cdot 2^{O_k(n \log\log n / \sqrt{\log n})}`} time, polynomial space; ${tex`2^{O(n/\sqrt{\log n})}`} when ${tex`m = O(n)`}</dd>
+				<dt>OpenAI paper</dt><dd>${tex`(n+m)^{O_k(1)} \cdot 2^{O_k(n \log\log n / \sqrt{\log n})}`} time, polynomial space; ${tex`2^{O(n/\sqrt{\log n})}`} when ${tex`m = O(n)`}</dd>
 				<dt>Lean</dt><dd>OpenAI: ${a(URL.doc, `the weaker exponent ${tex`n(\log\log n)^2/\sqrt{\log n}`}`)}, with a polynomial-space bound · Anthropic: ${a(URL.anthropicLean, 'its full Main Theorem')}</dd>
 				<dt>Found</dt><dd>Both on 16 October 2026, by an internal OpenAI model and by an internal Claude model</dd>
-				<dt>Reviewers</dt><dd>Russell Impagliazzo, Ramamohan Paturi (UC San Diego), Ryan Williams (MIT)</dd>
-				<dt>Status</dt><dd>${ladderHtml(entry)}</dd>
+				<dt>Formal evidence</dt><dd>Original proofs independently replayed; 4–5 November reports compose both proofs with machine-model bridges in one Lean environment. <a href="#fig-verification">Trace the proof chains</a>.</dd>
+				<dt>Understanding</dt><dd>Human expositions and further research are public. This page reads the artifacts and reports; it has not rerun the Lean builds. <a href="#review">Review scope and sources</a>.</dd>
 			</dl>
 		</div>
 		<div class="hero-thumb"></div>
 	</header>
+	<nav class="eth-reading-paths" aria-label="Reading paths">
+		<a href="#bench"><span>01 · EXPERIMENT</span>Start with a formula</a>
+		<a href="#proof-atlas"><span>02 · UNDERSTAND</span>Walk through both proofs</a>
+		<a href="#frontier"><span>03 · RESEARCH</span>Explore what comes next</a>
+		<a href="#review"><span>04 · VERIFY</span>Trace the checked conclusion</a>
+	</nav>
 	<div class="doc">
 		${tocHtml(SECTIONS)}
 		<article>
 			<section id="hypothesis">
 				<h2><small>1</small>The hypothesis</h2>
 				<p class="lead">Take ${tex`n`} Boolean variables and a list of clauses, each an OR of at most three literals such as ${tex`x_3 \lor \lnot x_7 \lor x_9`}. Is there an assignment that makes every clause true?</p>
-				<p>That is <b>3-SAT</b>, the canonical NP-complete problem (Cook 1971). Checking an assignment is easy; the obvious algorithm tries all ${tex`2^n`} rows of the truth table. At ${tex`n = 100`} that is ${tex`10^{30}`} rows. Fifty years of algorithm design brought the worst case down from ${tex`2^n`} to about ${tex`1.307^n`}, still exponential. In 1999 Russell Impagliazzo and Ramamohan Paturi turned that experience into a precise conjecture. Define, for each clause width ${tex`k`},</p>
+				<p>That is <b>3-SAT</b>, a canonical NP-complete problem, via the Cook–Levin theorem and the standard width-3 reduction. Checking an assignment is easy; the obvious algorithm tries all ${tex`2^n`} rows of the truth table. At ${tex`n = 100`} that is ${tex`10^{30}`} rows. Fifty years of algorithm design brought the worst case down from ${tex`2^n`} to about ${tex`1.307^n`}, still exponential. In 1999 Russell Impagliazzo and Ramamohan Paturi turned that experience into a precise conjecture. Define, for each clause width ${tex`k`},</p>
 				<div class="eq"><small>The exponents ${tex`s_k`} (Impagliazzo–Paturi 1999)</small>${texBlock`s_k = \inf\,\{\, \delta \geq 0 : k\text{-SAT on } n \text{ variables can be solved in time } O(2^{\delta n}) \,\}`}<small>Exponential Time Hypothesis (ETH)</small><div class="eq-line">${tex`s_3 > 0`}: some ${tex`\delta > 0`} has no ${tex`2^{\delta n}`}-time algorithm for 3-SAT</div><small>Strong ETH (SETH)</small><div class="eq-line">${tex`s_k \to 1`} as ${tex`k \to \infty`}: for wide clauses, nothing beats brute force by an exponential factor</div></div>
-				<p>With Francis Zane they proved the <b>sparsification lemma</b> (2001), which makes ETH robust: it does not matter whether you measure in variables ${tex`n`} or clauses ${tex`m`}, and 3-SAT is as hard as ${tex`k`}-SAT for every ${tex`k`} up to the constant in the exponent. ETH became the default assumption behind "this algorithm is optimal" statements for NP-hard problems, and SETH did the same for problems in P, such as edit distance. In 2019 Ryan Williams, asked to put numbers on it, estimated a 70% chance that ETH is true and 25% for SETH (as cited in the Anthropic paper).</p>
-				<div class="aside"><b>Subexponential is not polynomial.</b> Refuting ETH means ${tex`s_3 = 0`}: 3-SAT in ${tex`2^{o(n)}`}, that is ${tex`2^{\eps n}`} for every ${tex`\eps > 0`} eventually. A function like ${tex`2^{n/\sqrt{\log n}}`} qualifies, and it is still superpolynomial: at ${tex`n = 10^6`} it is about ${tex`2^{270\,000}`}. ETH implies P ≠ NP, but its failure says nothing about P vs NP. Subexponential bounds also do not transfer through general polynomial-time reductions, since a reduction can blow ${tex`n`} up to ${tex`n^2`}; this is why not every NP problem becomes subexponential (OpenAI paper, §1).</div>
+				<p>With Francis Zane they proved the <b>sparsification lemma</b> (2001), which makes ETH robust: it does not matter whether you measure in variables ${tex`n`} or clauses ${tex`m`}, and 3-SAT is as hard as ${tex`k`}-SAT for every fixed ${tex`k`} up to constants in the exponent. ETH became the default assumption behind "this algorithm is optimal" statements for NP-hard problems, and SETH did the same for problems in P, such as edit distance. In 2019 Ryan Williams, asked to put numbers on it, estimated a 70% chance that ETH is true and 25% for SETH (as cited in the Anthropic paper).</p>
+				<div class="aside"><b>Subexponential is not polynomial.</b> A single ${tex`2^{o(n)}`} algorithm implies ${tex`s_3=0`}: the same algorithm eventually beats every fixed positive exponential rate. An infimum of zero alone is a weaker quantifier statement; the next section explains why. A function like ${tex`2^{n/\sqrt{\log n}}`} qualifies, and it is still superpolynomial: at ${tex`n = 10^6`} it is about ${tex`2^{270\,000}`}. ETH implies P ≠ NP, but its failure says nothing about P vs NP. Subexponential bounds also do not transfer through general polynomial-time reductions, since a reduction can blow ${tex`n`} up to ${tex`n^2`}; no general subexponential-in-input-length conclusion follows for NP (OpenAI paper, §1).</div>
 			</section>
+
+			${quantifiersChapter}
 
 			<section id="bench">
 				<h2><small>2</small>A SAT bench in the browser</h2>
-				<p>Before the theory, the engineering. The bench below generates a random formula and runs five classical solvers on it, each real code and each counting its own work. <b>Brute force</b> scans all ${tex`2^n`} assignments with bit masks. <b>DPLL</b> (Davis–Putnam–Logemann–Loveland, 1962) branches on a variable, propagates forced unit clauses, and backtracks on conflict. The <b>#SAT counter</b> is DPLL that does not stop at the first model: it splits the formula into variable-disjoint components, multiplies their counts, and caches components it has seen, the core idea of practical model counters. <b>Schöning's walk</b> starts from a random assignment and flips a random variable of a random violated clause, restarting every ${tex`3n`} flips; its expected running time is ${tex`(4/3)^n`} for 3-SAT. <b>PPZ</b> assigns variables in a random order, guessing unless a clause forces the value.</p>
+				<p>Before the theory, the engineering. The bench below generates a random formula and runs five classical solvers on it, each real code and each counting its own work. <b>Brute force</b> scans all ${tex`2^n`} assignments with bit masks. <b>DPLL</b> (Davis–Putnam–Logemann–Loveland, 1962) branches on a variable, propagates forced unit clauses, and backtracks on conflict. The <b>#SAT counter</b> is DPLL that does not stop at the first model: it splits the formula into variable-disjoint components, multiplies their counts, and caches components it has seen, the core idea of practical model counters. <b>Schöning's walk</b> starts from a random assignment and flips a random variable of a random violated clause, restarting every ${tex`3n`} flips; on satisfiable 3-SAT instances, its expected time to find a witness is ${tex`O^*((4/3)^n)`}, with polynomial factors suppressed. <b>PPZ</b> assigns variables in a random order, guessing unless a clause forces the value.</p>
 				<div id="fig-bench"></div>
 				<p>Two engineering lessons. First, on random formulas DPLL with a decent branching rule is astonishingly good: a few hundred decisions at ${tex`n = 100`}, nowhere near ${tex`2^{100}`}. Second, the randomized solvers are <b>one-sided</b>: they can prove satisfiability by exhibiting a model, but on an unsatisfiable formula they can only run out of budget. Every worst-case bound in this story is about the hardest formula of each size, and the 2026 algorithms, like DPLL and brute force, are deterministic and complete, and they count.</p>
 			</section>
 
 			<section id="threshold">
 				<h2><small>3</small>Where the hard formulas are</h2>
-				<p>Random 3-CNF formulas have a sharp <b>satisfiability threshold</b>. With few clauses per variable almost every formula is satisfiable and easy; with many, almost every formula is unsatisfiable and a solver finds a short refutation. In between, near ${tex`\alpha = m/n \approx 4.27`}, satisfiable and unsatisfiable formulas look alike and DPLL works hardest. The figure measures this on 3,900 fresh formulas.</p>
+				<p>Random 3-CNF formulas have a sharp <b>satisfiability threshold</b>. The often quoted location ${tex`\alpha=m/n\approx4.27`} is a numerical prediction, not a theorem identifying the exact threshold for 3-SAT. In this finite experiment, DPLL work typically peaks near the transition. The figure samples 3,900 formulas; density alone does not guarantee short refutations. A <a href="https://arxiv.org/abs/2610.10599" target="_blank" rel="noopener">2026 preprint</a> reports a rigorous upper bound of 4.268.</p>
 				<div id="fig-phase"></div>
-				<p>The threshold is a statement about averages, and ETH is not. The hypothesis is about the <i>worst</i> formula, and its proof-theoretic cousins are unconditional: resolution, the proof system underlying DPLL and clause learning, needs exponentially long refutations of random 3-CNFs above the threshold (Chvátal–Szemerédi 1988). So no DPLL-style solver can be subexponential, and the 2026 algorithms are not DPLL-style. They are algebraic.</p>
+				<p>The threshold is a statement about averages, and ETH is not. The hypothesis is about the <i>worst</i> formula, and its proof-theoretic cousins are unconditional: <a href="https://doi.org/10.1145/48014.48016" target="_blank" rel="noopener">Chvátal–Szemerédi’s resolution lower bound</a> gives exponentially long refutations with high probability in fixed clause-density regimes. This concerns resolution, the proof system underlying ordinary DPLL and clause learning; it does not assert the same lower bound at every growing density. These lower bounds constrain resolution refutations, not every solver that combines search with other algebraic rules. The 2026 counting constructions use algebra beyond this proof system.</p>
 			</section>
 
 			<section id="history">
 				<h2><small>4</small>Forty years of exponents</h2>
 				<p>The history of 3-SAT algorithms is a history of shaving the base of an exponential. Monien and Speckenmeyer (1985) branched cleverly and got below ${tex`2^n`}. Paturi, Pudlák and Zane (1997) and then PPSZ added randomness and bounded resolution; Schöning's 1999 random walk hit ${tex`(4/3)^n`} with a three-line algorithm. After that, progress came in the third decimal: Hertli extended PPSZ's 1.308 to all formulas (2011), Hansen, Kaplan, Zamir and Zwick biased its guesses (2019), and a 2026 preprint by Jiang and Cai reached ${tex`1.307031578^n`}. Deterministic algorithms lagged (Liu 2018: ${tex`1.32793^n`}), and exact counting lagged further (#3-SAT at ${tex`1.637^n`}, Kutzkov).</p>
 				<div id="fig-history"></div>
-				<p>For SETH the telling pattern was in ${tex`k`}: PPSZ and Schöning save only about a factor ${tex`2^{\Theta(n/k)}`}, so their bases tend to 2 as clauses widen. The 2026 claims do not move a base. They change the form of the bound.</p>
+				<p>For SETH the telling pattern was in ${tex`k`}: PPSZ and Schöning save only about a factor ${tex`2^{\Theta(n/k)}`}, so their bases tend to 2 as clauses widen. The 2026 constructions do not merely lower a fixed base. They change the form of the bound.</p>
 			</section>
 
 			<section id="claim">
-				<h2><small>5</small>October 2026: two claims</h2>
-				<p>On 26 October 2026 OpenAI ${a(URL.announce, 'announced')} three results produced by internal models, one of them a disproof of ETH. Its model found the natural-language disproof on 16 October; OpenAI formalized it in Lean on 17 October, revised the manuscript on 25 October with sharper bounds in the number of clauses ${tex`m`}, and released the paper and Lean code on GitHub. The same day Anthropic published ${a(URL.anthropic, 'its own paper and Lean proof')}: according to it, "the core algorithm was found on October 16 by an internal Claude research model with 14M output tokens and no human input", and "independently and concurrently, an internal model at OpenAI claims to have proven a similar result". Both algorithms are deterministic and both <i>count</i> satisfying assignments.</p>
+				<h2><small>5</small>Two algorithms and their formal bounds</h2>
+				<p>On 26 October 2026 OpenAI ${a(URL.announce, 'announced')} three results produced by internal models, one of them a disproof of ETH. Its model found the natural-language disproof on 16 October; OpenAI formalized it in Lean on 17 October, revised the manuscript on 25 October with sharper bounds in the number of clauses ${tex`m`}, and released the paper and Lean code on GitHub. Anthropic separately announced its ${a(URL.anthropic, 'paper and Lean development')} on October 26. Its account attributes the core algorithm to an internal Claude model on October 16, using 14 million output tokens, independently of OpenAI. Both algorithms are deterministic and both <i>count</i> satisfying assignments.</p>
 				<div class="table-scroll"><table class="history">
-					<tr><th>Source</th><th>What is claimed</th><th>Time bound</th></tr>
+					<tr><th>Source</th><th>Statement and scope</th><th>Time bound</th></tr>
 					<tr><td>OpenAI</td><td>Theorem 1.1, any number of clauses ${tex`m`}; space ${tex`(n+m)^{O_k(1)}`} bits</td><td class="bound">${tex`(n+m)^{O_k(1)} \cdot 2^{O_k(n \log\log n/\sqrt{\log n})}`}</td></tr>
 					<tr><td>OpenAI</td><td>Theorem 1.1, sparse formulas, ${tex`m \leq Dn`}</td><td class="bound">${tex`(n+m)^{O_{k,D}(1)} \cdot 2^{O_{k,D}(n/\sqrt{\log n})}`}</td></tr>
 					<tr><td>OpenAI</td><td>Lean, per ${a(URL.doc, '378.md')}: exact count, SAT bit, polynomially many tape cells; ${tex`L`} = input bit length</td><td class="bound">${tex`(L+1)^{O_k(1)} \cdot 2^{O_k(n (\log\log n)^2/\sqrt{\log n})}`}</td></tr>
 					<tr><td>Anthropic</td><td>Theorem 1, constant independent of ${tex`k`}, word RAM; Lean on Mathlib's Turing machines</td><td class="bound sm">${tex`2^{O(\min\{k^2 n \log\log n/\sqrt{\log n},\ km/\sqrt{\log m}\})}`}</td></tr>
-					<tr class="now"><td>Both</td><td>Consequence: ETH, SETH, #ETH, Gap-ETH and NSETH are false</td><td class="bound">${tex`s_3 = 0`}</td></tr>
+					<tr class="now"><td>Both</td><td>Consequence of the counting theorems: ETH, SETH, #ETH, Gap-ETH and NSETH fail</td><td class="bound">${tex`s_3 = 0`}</td></tr>
 				</table></div>
-				<p>The square root matters: the saving in the exponent is a factor of about ${tex`\sqrt{\log n}`}, so the abstract of the OpenAI paper writes the bound as ${tex`2^{n/(\log n)^{1/2+o(1)}}`}. Both papers are emphatic that this is theory. Anthropic's: "Our result is purely asymptotic … the bound we prove does not improve on the ${tex`2^n`} of exhaustive search unless ${tex`n > 10^{10\,000}`}" for 3-CNFs with ${tex`m = 5n`}, and not unless ${tex`n > 10^{10^8}`} for its bound in ${tex`n`} alone. OpenAI's announcement: "Finding such algorithms, and turning theoretical advances into practical improvements, will require significant further research."</p>
-				<div class="aside note">As of 29 October 2026 both claims are announced and machine-checked in Lean, neither has been independently verified in public, and neither is peer reviewed. The OpenAI result is being examined by a group around the hypothesis's original authors (section 13). The rest of this page follows the papers' own descriptions; "the algorithm" means OpenAI's unless stated otherwise.</div>
+				<p>The square root matters: the saving in the exponent is a factor of about ${tex`\sqrt{\log n}`}, so the abstract of the OpenAI paper writes the bound as ${tex`2^{n/(\log n)^{1/2+o(1)}}`}. Anthropic reports that its displayed upper bound beats exhaustive search only beyond ${tex`n>10^{10\,000}`} for ${tex`m=5n`}, and ${tex`n>10^{10^8}`} for the variable-only bound. These are estimates for the proved bounds, not lower bounds on the algorithm’s actual runtime. Practical speedups require further work.</p>
+				<div class="aside note"><b>Formal proofs are supplied.</b> Public reports now cover independent replays of the original endpoints and later composed proof chains to a shared ETH definition. A successful kernel check proves the formal theorem under its stated axioms; it does not wait for a second human proof. The sharper OpenAI paper bound has separate scope. <a href="#review">Inspect the proof chains and the reported checks</a>.</div>
 			</section>
 
 			<section id="growth">
 				<h2><small>6</small>Subexponential, for an engineer</h2>
-				<p>How much is ${tex`2^{n/\sqrt{\log n}}`}? Less than ${tex`2^n`} by a factor that grows without bound, and more than any polynomial. The calculator puts the three claimed bounds next to brute force, the best exponential algorithm, and some reference curves. The hidden constant in the exponent is unknown for all three claimed bounds, so it is a slider.</p>
+				<p>How much is ${tex`2^{n/\sqrt{\log n}}`}? Less than ${tex`2^n`} by a factor that grows without bound, and more than any polynomial. The calculator puts the three displayed bound shapes next to brute force, the best exponential algorithm, and some reference curves. The hidden constant in the exponent is unknown for all three displayed bounds, so it is a slider.</p>
 				<div id="fig-growth"></div>
-				<p>Read the right panel first. On a doubly logarithmic axis the claimed exponents creep towards zero: subexponential, as advertised, but at a rate of ${tex`1/\sqrt{\log n}`}. To halve the exponent per variable you must raise ${tex`n`} to the fourth power. With ${tex`c = 1`} the curves look competitive at modest ${tex`n`}, but ${tex`c = 1`} is a fiction. With the parameters the proofs actually use, both papers place the break-even point with brute force at sizes like ${tex`10^{10^8}`}, beyond any physical computation. Brute force at ${tex`n = 100`} already needs ${tex`4\cdot 10^{13}`} years.</p>
-				<div class="aside">The engineering content of the result is not a faster SAT solver. It is a proof that the exponential wall is not where everyone assumed, and in principle a map of where the algebraic slack is. OpenAI's announcement says as much: the refutation "reopens questions about how much faster these tasks could become, and may help guide the search for better algorithms".</div>
+				<p>Read the right panel first. On a doubly logarithmic axis the normalized exponents creep towards zero: subexponential, as advertised, but at a rate of ${tex`1/\sqrt{\log n}`}. For the sparse shape ${tex`1/\sqrt{\log n}`}, raising ${tex`n`} to its fourth power halves the exponent per variable; the log-log numerators in the other two shapes modify this relation. With ${tex`c = 1`} the curves look competitive at modest ${tex`n`}, but ${tex`c = 1`} is a fiction. With the parameters the proofs actually use, the displayed proof-parameter models place the upper-bound crossing with brute force at sizes like ${tex`10^{10^8}`}, beyond any physical computation. At an illustrative billion assignments per second, exhaustive search at ${tex`n=100`} would take about ${tex`4\cdot10^{13}`} years; this omits the cost of evaluating each assignment.</p>
+				<div class="aside">The time guarantee is asymptotic. A large upper bound does not prove that the underlying algorithm is slow on every instance; a subexponential upper bound does not promise useful performance on any feasible input size. The live SAT bench and the asymptotic calculator answer different questions.</div>
 			</section>
+
+			${atlasChapter}
 
 			<section id="algorithm">
 				<h2><small>7</small>How the OpenAI algorithm counts</h2>
-				<p>The paper's §2 explains the whole algorithm for a special case first: a 3-CNF in which every variable occurs in at most three clauses. Section 8 below explains why that case is enough. Here is the argument in six steps, following the paper.</p>
+				<p>The paper's §2 explains the whole algorithm for a special case first: a 3-CNF in which every variable occurs in at most three clauses. <a href="#general">The general-formula section</a> explains the reduction to controlled occurrence. Here is the argument in six steps, following the paper.</p>
 				<ol class="steps">
 					<li><b>Counting as a polynomial sum.</b> Give each clause its satisfaction polynomial, e.g. ${tex`x_a \lor \lnot x_b \lor x_c \mapsto \Phi = 1 - (1 - X_a)X_b(1 - X_c)`}, which is 1 on satisfying inputs and 0 otherwise. Then ${tex`\#F = \sum_{x\in\{0,1\}^n} \prod_e \Phi_e(x)`}. With three occurrences per variable the product has degree at most ${tex`3n`}. This is still a sum of ${tex`2^n`} terms.</li>
 					<li><b>The dream.</b> If the variables split into ${tex`r`} groups of size ${tex`\leq 2n/r`} with every clause inside one group, the sum would factor into a product of ${tex`r`} group sums, costing ${tex`r\cdot 2^{2n/r}`}. Real formulas, especially expanders, have no such split: every balanced cut is crossed by ${tex`\Omega(n)`} clauses.</li>
@@ -192,17 +211,19 @@ app.innerHTML = `
 					<li><b>Recover ${tex`H(0)`} from Taylor coefficients.</b> ${tex`Q`} values are not enough to pin down a polynomial of degree ${tex`3nR`}, so the algorithm computes the first ${tex`J = \lfloor 3nR/Q \rfloor + 1`} Taylor coefficients of ${tex`H`} at each ${tex`t`}; since ${tex`QJ > 3nR`} these determine ${tex`H`} (Hermite interpolation), hence ${tex`H(0) = \#F`}. The Taylor coefficients need care, because the shifts ${tex`P(t + z) - P(t)`} are not covered by the design. The paper gives them a separate formal input ${tex`X`}, notes that the coefficient of ${tex`z^j`} has degree ${tex`\leq j`} in ${tex`X`}, and recovers the sum at ${tex`X = x`} by inclusion–exclusion over pairs ${tex`U \subseteq E \subseteq [n]`} with ${tex`|E| \leq q`}: ${tex`C_q = \sum_{j\leq q} \binom{n}{j} 2^j`} restricted sums, each computed as in step 4.</li>
 					<li><b>Balance three costs.</b> Up to polynomial factors the time is ${tex`C_q \cdot {(2D+1)^{2\tau n}} \cdot 2^{2n/r}`}, whose exponent per variable is about ${tex`(R/Q)\cdot\log(2Q/R) + \tau \log(2D + 1) + 1/r`}.</li>
 				</ol>
-				<p>Each of the three terms must go to zero: Taylor data wants ${tex`R \ll Q`}, cheap measurements want small ${tex`\tau`} and ${tex`D`}, and small groups want large ${tex`r`}. The paper's parameter choice (2.19) makes all three ${tex`O((\log\log n)^2/\sqrt{\log n})`}. The figure evaluates them exactly, including the side conditions the construction needs.</p>
+				<p>Each of the three terms must go to zero: Taylor data wants ${tex`R \ll Q`}, cheap measurements want small ${tex`\tau`} and ${tex`D`}, and small groups want large ${tex`r`}. The paper's parameter choice (2.19) makes all three ${tex`O((\log\log n)^2/\sqrt{\log n})`}. The figure evaluates the displayed upper-bound expressions numerically and checks the listed side conditions; polynomial factors remain suppressed.</p>
 				<div id="fig-costs"></div>
-				<p><b>Where the ${tex`\sqrt{\log n}`} comes from.</b> The construction (next) needs degree ${tex`R \approx \sqrt{Q}`} to cover most of a binomial distribution of width ${tex`\sqrt{Q}`}, so the Taylor term is about ${tex`R/Q \approx 1/\sqrt{Q}`}. And ${tex`Q`} cannot be large: the auxiliary dimension ${tex`D = r^{2Q}`} must stay below ${tex`n^{1/128}`} so that the occurrences can be spread evenly over it (${tex`12D^2 \leq M`}, Lemma 4.5), which forces ${tex`Q \lesssim \log n / \log\log n`}. Together: ${tex`R/Q \approx \sqrt{\log\log n / \log n}`}. <b>The two ${tex`\log\log n`} factors</b> come from that division by ${tex`\log r \approx \log\log n`} and from the logarithm in the Taylor cost, ${tex`\log(2Q/R) \approx \log\log n`}; the group term ${tex`1/r = \nu^2/\sqrt{\lambda}`} is set to the same order. With the paper's own constants the bound applies only once ${tex`\lambda = \log_2 n \geq 1.1\cdot 10^{10}`}, and beats brute force from ${tex`\lambda \approx 7.6\cdot 10^{10}`}, as the figure computes.</p>
+				<p><b>Where the ${tex`\sqrt{\log n}`} comes from.</b> The construction (next) interpolates across central levels of a binomial distribution, whose natural width is ${tex`\Theta(\sqrt{Q})`}. The interval must be wider still to make the omitted tail sufficiently small; this creates a square-root scale, with additional logarithmic losses. And ${tex`Q`} cannot be large: the auxiliary dimension ${tex`D = r^{2Q}`} must stay below ${tex`n^{1/128}`} so that the occurrences can be spread evenly over it (${tex`12D^2 \leq M`}, Lemma 4.5), which forces ${tex`Q \lesssim \log n / \log\log n`}. This makes a square-root logarithmic saving plausible, before accounting for the required tail bound. <b>The squared ${tex`\log\log n`} upper bound</b> is a convenient common envelope for all costs. In (2.19), ${tex`Q\asymp\lambda/\nu`} and ${tex`R\asymp\sqrt\lambda`}, so ${tex`R/Q\asymp\nu/\sqrt\lambda`}; multiplying by the Taylor logarithm ${tex`\Theta(\nu)`} gives ${tex`\Theta(\nu^2/\sqrt\lambda)`}. The group term ${tex`1/r`} has the same order. The binomial-width heuristic motivates the construction, but does not by itself derive these rounded parameter choices. With the paper's own constants the bound applies only once ${tex`\lambda = \log_2 n \geq 1.1\cdot 10^{10}`}, and beats brute force from ${tex`\lambda \approx 7.6\cdot 10^{10}`}, as the figure computes.</p>
 
-				<h3 style="font:600 20px var(--serif);color:#eee;margin:26px 0 8px">The alien part: a low-degree polynomial in swaps</h3>
-				<p>Williams told TechCrunch that "some parts [of OpenAI's proof] are, maybe you could say routine, but then yes, there are two or three alien-looking parts". The construction of the replacement forms (§2.7, §4) is one candidate. The problem: a clause must, at each of ${tex`Q`} points, read its inputs from one assigned group, while at ${tex`T = 0`} it must read the true variable. Interpolating a different linear form at each point would cost degree ${tex`Q`}. The paper does it with degree ${tex`R \ll Q`}.</p>
+				<h3 style="font:600 20px var(--serif);color:#eee;margin:26px 0 8px">The algebraic mechanism: a low-degree polynomial in swaps</h3>
+				<p>The construction of the replacement forms (§2.7, §4) is the key algebraic step. The problem: a clause must, at each of ${tex`Q`} points, read its inputs from one assigned group, while at ${tex`T = 0`} it must read the true variable. Interpolating a different linear form at each point would cost degree ${tex`Q`}. The paper does it with degree ${tex`R \ll Q`}.</p>
 				<p>It works on auxiliary coordinates ${tex`u \in ([r] \times [r])^Q`}: at each point ${tex`s`}, the pair ${tex`(a(s), d(s))`} records the group of a variable and the group assigned to a clause. Write ${tex`\zeta_u = ((I - M_0)\zeta)_u + \sum_w M_0[u, w]\, \zeta_w`}. If every row of ${tex`I - M_0`} lies in the row space of a small measurement matrix ${tex`C`}, the first part is a function of measurements. In the second part, a coefficient ${tex`M_0[u, w]`} crosses groups only at the points ${tex`E_{u,w} = \{s : a_w(s) \neq d_u(s)\}`}; multiplying it by ${tex`\varphi_{u,w}(T) = \prod_{s\in E}(1 - T/s)`} keeps it at ${tex`T = 0`} and kills it exactly there, at degree ${tex`|E_{u,w}|`}. So ${tex`M_0`} needs two properties: it fixes everything outside a small set of directions, and its nonzero entries have ${tex`|E_{u,w}| < R`}.</p>
 				<p>The answer is a polynomial in commuting permutation matrices. Let ${tex`\Pi_s`} swap the pair at position ${tex`s`}. The complete swap ${tex`V_0 = \prod \Pi_s`} maps every coordinate into its compatible group (${tex`E = \varnothing`}), and ${tex`M_0 = V_0 f(W_0)`} with ${tex`W_0 = \tfrac12 \sum (I - \Pi_s)`} can undo at most ${tex`\deg f = R - 1`} swaps. On the product eigenbasis, ${tex`j`} factors of eigenvalue ${tex`-1`} give ${tex`M_0\psi = (-1)^j f(j)\psi`}, so choosing ${tex`f`} to interpolate ${tex`(-1)^j`} on ${tex`R`} consecutive values of ${tex`j`} near the binomial mean fixes almost every direction, and the few left over become the rows of ${tex`C`}. The interpolation of ${tex`(-1)^j`} echoes Alman and Williams's work on matrix rigidity. The figure builds this matrix and checks it entry by entry.</p>
 				<div id="fig-swaps"></div>
 				<p>The rest of §4 places the real variables into these coordinates: schedules ${tex`a_v, d_e \in [r]^Q`} chosen by derandomized balancing (method of conditional expectations), ${tex`h`} copies of the coordinate set so that occurrences sharing a label do not collide, and every measurement split into per-group pieces. The counts then fit the design of step 4: ${tex`hD \leq 6n`} and ${tex`\sum c_{t,g} \leq 2\tau n`}.</p>
 			</section>
+
+			${hermiteChapter}
 
 			<section id="general">
 				<h2><small>8</small>From three occurrences to any ${tex`k`}-CNF</h2>
@@ -222,16 +243,16 @@ app.innerHTML = `
 
 			<section id="anthropic">
 				<h2><small>9</small>The other proof: tensor networks</h2>
-				<p>Anthropic's paper reaches the same form of bound by a recursion on dense tensor networks. A clause becomes a node; two clauses sharing variables are joined by an edge that carries one bit per shared variable and tests that the copies agree, so the count is a sum of products over edge bits (equation (2) there). Merging groups of nodes and enumerating the bits that cross between groups is ordinary divide and conquer, and fails on expanders for the reason above. The new ingredient is a way to <b>rewrite crossing edges</b>.</p>
+				<p>Anthropic's paper reaches the same form of bound by a recursion on dense tensor networks. A clause becomes a node; two clauses sharing variables are joined by an edge that carries one bit per shared variable and tests that the copies agree, so the count is a sum of products over local assignments and consistency factors (equation (2) there). Pairwise comparisons can be redundant: for a variable with ${tex`d`} occurrences, a chain of ${tex`d-1`} equality tests is enough. This keeps fewer than ${tex`km`} consistency bits overall, rather than paying for every pair. Merging groups of nodes and enumerating the bits that cross between groups is ordinary divide and conquer, and fails on expanders for the reason above. The new ingredient is a way to <b>rewrite crossing edges</b>.</p>
 				<p>Place the nodes of an instance on a ${tex`g \times g`} grid. Every pair of crossing diagonals of a grid rectangle is a pair of equality tests between opposite corners, and the eight-square identity of Degen (1818) and Graves (1843), the multiplicativity of the octonion norm, rewrites twice their product as a sum of two terms. One factors along the rows of the rectangle, the other along its columns, both times a parity over the four corners. Merging all rows (or all columns) into single nodes then turns each term's edges into ordinary edges between ${tex`g`} nodes, with about ${tex`11/12`} of the original bits. The figure checks the identity at all 4096 settings.</p>
 				<div id="fig-octonion"></div>
-				<p>The recursion has levels with ${tex`K_\ell = 9K_{\ell-1}^{16}`} nodes; level ${tex`\ell`}'s exponent obeys ${tex`e_\ell = (11/12 + 2/K_{\ell-1})\,e_{\ell-1} + 5/K_{\ell-1}`}, so ${tex`e_\ell \leq 1.12\cdot(11/12)^\ell \to 0`}, and any ${tex`\delta > 0`} is reached at a constant level: 3-SAT in ${tex`O(2^{\delta m})`} for every ${tex`\delta`}, hence ${tex`2^{o(n)}`} after sparsification. Letting the number of levels grow with the input gives the ${tex`2^{O(km/\sqrt{\log m})}`} bound. The paper notes that its algorithm lies outside the model of Austrin, Kaski and Kubjas, in which a single contraction order must be fixed, because it expands the sum into a signed sum of networks and contracts different terms in different orders; in that model it computes that no algorithm for its recursive problem beats about 49% of brute force's exponent.</p>
-				<div class="aside note">The two proofs share a skeleton: express the count as a sum of products, deform it so that a cheap factorization appears, and pay for the deformation with interpolation or cancellation. The OpenAI paper's Appendix D, which gives its sharpest bound, is itself a tensor-network contraction. Whether the two are the same idea in different clothes is one of the questions the community examination will answer. The Anthropic README gives a six-sentence condensed description from which, it says, a current Claude model can rederive the ${tex`O(2^{\delta n})`} refutation.</div>
+				<p>The recursion has levels with ${tex`K_\ell = 9K_{\ell-1}^{16}`} nodes; level ${tex`\ell`}'s exponent obeys ${tex`e_\ell = (11/12 + 2/K_{\ell-1})\,e_{\ell-1} + 5/K_{\ell-1}`}, so ${tex`e_\ell \leq 1.12\cdot(11/12)^\ell \to 0`}, and any ${tex`\delta > 0`} is reached at a constant level: 3-SAT in ${tex`O(2^{\delta m})`} for every ${tex`\delta`}, and arbitrarily small fixed exponential rates in ${tex`n`} after sparsification. This fixed-depth argument alone does not exchange the algorithm and ${tex`\delta`} quantifiers. Letting the number of levels grow with the input gives the ${tex`2^{O(km/\sqrt{\log m})}`} bound. The paper notes that its algorithm lies outside the model of Austrin, Kaski and Kubjas, in which a single contraction order must be fixed, because it expands the sum into a signed sum of networks and contracts different terms in different orders; in that model it computes that no algorithm for its recursive problem beats about 49% of brute force's exponent.</p>
+				<div class="aside note">The two proofs share a skeleton: express the count as a sum of products, deform it so that a cheap factorization appears, and pay for the deformation with interpolation or cancellation. The OpenAI paper's Appendix D, which gives its sharpest bound, is itself a tensor-network contraction. Comparing their common structure and their different cost analyses is a useful research direction; formal correctness alone does not supply that conceptual comparison. The Anthropic README gives a six-sentence condensed description from which, it says, a current Claude model can rederive the ${tex`O(2^{\delta n})`} refutation.</div>
 			</section>
 
 			<section id="counting">
 				<h2><small>10</small>Counting, space, determinism</h2>
-				<p><b>Counting is at least as hard as deciding.</b> ${tex`\#F > 0`} decides satisfiability, so a counting algorithm refutes ETH and the counting version #ETH at once; the converse fails in general, since #2-SAT is #P-complete while 2-SAT is linear-time. With a counter in hand, the standard self-reduction finds a satisfying assignment with ${tex`n`} more counts (fix ${tex`x_1`}, count, keep the half with solutions), and choosing each bit with probability proportional to the two counts samples a uniformly random solution (Jerrum–Valiant–Vazirani). Both claims count deterministically, which is also why NSETH, a hypothesis about certifying <i>un</i>satisfiability, falls.</p>
+				<p><b>Counting is at least as hard as deciding.</b> ${tex`\#F > 0`} decides satisfiability, so a counting algorithm refutes ETH and the counting version #ETH at once; the converse fails in general, since #2-SAT is #P-complete while 2-SAT is linear-time. With a counter in hand, the standard self-reduction finds a satisfying assignment with ${tex`n`} more counts (fix ${tex`x_1`}, count, keep the half with solutions), and choosing each bit with probability proportional to the two counts samples a uniformly random solution (Jerrum–Valiant–Vazirani). Both constructions count deterministically, which is also why NSETH, a hypothesis about certifying <i>un</i>satisfiability, falls.</p>
 				<p><b>Polynomial space.</b> Many fast exponential algorithms buy time with memory: split-and-list methods store ${tex`2^{n/2}`} or ${tex`2^{n/3}`} partial assignments. The OpenAI algorithm processes interpolation points, measurement tuples and groups one at a time, and walks the sparsification tree depth-first, so it keeps only indices and running sums (Lemma 3.2, Proposition 6.4). The Lean statement certifies this: at <i>every</i> step the machine has visited at most ${tex`S\cdot(L+1)^e`} tape cells.</p>
 				<p><b>Determinism.</b> Schöning's walk and PPSZ are randomized and one-sided, and derandomizing them cost a little in the base (Moser–Scheder 2011, Liu 2018). ETH was usually stated for deterministic algorithms, with randomized variants alongside; a deterministic ${tex`2^{o(n)}`} algorithm refutes all of them. Only one corollary uses randomness: OpenAI's Max-${tex`k`}-SAT approximation samples clauses.</p>
 			</section>
@@ -259,7 +280,7 @@ app.innerHTML = `
 				<div id="fig-transfers"></div>
 				<details class="proof-detail"><summary>A concrete encoding: proper 3-colorings</summary>
 					<p>For each vertex ${tex`v`}, introduce ${tex`x_{v,1},x_{v,2},x_{v,3}`}. One clause requires at least one color, and three binary clauses forbid pairs of colors at the same vertex. For each edge ${tex`uv`}, three binary clauses ${tex`\lnot x_{u,c}\lor\lnot x_{v,c}`} forbid equal colors.</p>
-					<p>This is width-3 CNF with exactly ${tex`3|V|`} variables and ${tex`4|V|+3|E|`} clauses. Each labeled proper coloring has exactly one satisfying assignment, so the encoding also preserves the count. The claimed fixed-width #SAT theorem therefore yields ${tex`2^{o(|V|)}`} time for this problem, with polynomial graph-input overhead. Sparse graphs can use the sharper sparse-formula exponent.</p>
+					<p>This is width-3 CNF with exactly ${tex`3|V|`} variables and ${tex`4|V|+3|E|`} clauses. Each labeled proper coloring has exactly one satisfying assignment, so the encoding also preserves the count. The fixed-width #SAT theorem therefore yields ${tex`2^{o(|V|)}`} time for this problem, with polynomial graph-input overhead. Sparse graphs can use the sharper sparse-formula exponent.</p>
 					<p>For a circuit encoding, auxiliary variables must be counted as well. A Tseitin construction preserves counts only when every satisfying input has a unique satisfying extension, with the output constrained to true. Adding arbitrary helper choices can preserve satisfiability while multiplying the number of solutions.</p>
 				</details>
 				<p>The quantifiers matter too: ${tex`\forall k\ \exists A_k`} allows a different algorithm and constants for each fixed width. It does not provide one uniform fast bound when ${tex`k=k(n)`} grows with input size. The <a href="${BASE}deep/threesum/#applications">3SUM data-structure budget</a> has the same discipline: charge the preprocessing, every query, and the exact regime in which the estimate holds.</p>
@@ -268,80 +289,69 @@ app.innerHTML = `
 
 			<section id="web">
 				<h2><small>11</small>What falls, what stands</h2>
-				<p>Hundreds of papers prove lower bounds of the form "if ETH (or SETH) holds, problem ${tex`X`} has no algorithm faster than ${tex`T`}". The Anthropic paper reports a literature search finding more than 800 papers with at least one result that rests only on ETH or a hypothesis implying it. If the claims hold, every such result loses its premise. That is <b>not</b> the same as ${tex`X`} becoming faster. A lower bound that was conditional becomes unsupported; an algorithm follows only if a reduction runs the other way, from ${tex`X`} to fixed-width SAT with not many more variables. Some bounds also follow from weaker hypotheses that still stand: Orthogonal Vectors, or SAT with unbounded clause width, which a fixed-${tex`k`} theorem does not touch.</p>
+				<p>Hundreds of papers prove lower bounds of the form "if ETH (or SETH) holds, problem ${tex`X`} has no algorithm faster than ${tex`T`}". The Anthropic paper reports a literature search finding more than 800 papers with at least one result that rests only on ETH or a hypothesis implying it. The refutation removes ETH as a valid premise for such applications. The original implication theorem remains true, but gives no unconditional lower bound from a false premise; an algorithm follows only if a reduction runs the other way, from ${tex`X`} to fixed-width SAT with not many more variables. Some bounds also follow from weaker hypotheses that still stand: Orthogonal Vectors, or SAT with unbounded clause width, which a fixed-${tex`k`} theorem does not touch.</p>
 				<div id="fig-web"></div>
-				<p>The surviving column matters as much as the falling ones. NP-hardness, every unconditional lower bound, and P ≠ NP if it is true are all untouched. On the positive side, Williams's connection between SAT algorithms and circuit lower bounds turns the claim into a new lower bound: OpenAI derives that some language in ${tex`\mathrm{E}^{\mathrm{NP}}`} needs more than ${tex`c\cdot n\sqrt{\log n}`} gates infinitely often, and Anthropic that ${tex`\mathrm{E}^{\mathrm{NP}}`} has no linear-size circuits.</p>
-				<p>This month also took out the other two pillars of fine-grained complexity. On 5 October Alman and Vassilevska Williams posted truly subquadratic 3SUM and truly subcubic APSP, from an algorithm found by Claude (see the ${a(URL.threesum, '3SUM deep dive')}). Three weeks later ETH and SETH followed. Orthogonal Vectors, the usual route from SETH to problems in P, is still standing, so lower bounds that rest on OV are still supported.</p>
+				<p>The surviving column matters as much as the falling ones. NP-hardness, every unconditional lower bound, and P ≠ NP if it is true are all untouched. Applying Williams's connection between SAT algorithms and circuit lower bounds yields the papers’ circuit consequences: OpenAI derives that some language in ${tex`\mathrm{E}^{\mathrm{NP}}`} needs more than ${tex`c\cdot n\sqrt{\log n}`} gates infinitely often, and Anthropic that ${tex`\mathrm{E}^{\mathrm{NP}}`} has no linear-size circuits.</p>
+				<p>Separate October preprints also claim to refute two other major fine-grained hypotheses. On 5 October Alman and Vassilevska Williams posted truly subquadratic 3SUM and truly subcubic APSP, from an algorithm found by Claude (see the ${a(URL.threesum, '3SUM deep dive')}). The ETH announcements followed three weeks later. Orthogonal Vectors, the usual route from SETH to problems in P, is not refuted by these arguments, so OV-based bounds retain that conditional foundation.</p>
 				<div id="fig-pillars"></div>
 			</section>
 
+			${implicationsChapter}
+			${frontierChapter}
+			${ntimeChapter}
+			${connectionsChapter}
+
 			<section id="lean">
-				<h2><small>12</small>What the Lean statement certifies</h2>
-				<p>A Lean proof certifies a formal statement, and the statement is what has to be read. OpenAI's is the comparator challenge ${a(URL.lean, 'SubexponentialSAT.lean')}: the file states the theorem with <code>sorry</code>, and Lean's Comparator tool checks that the proof in the library (${a(URL.final, 'SqrtLogSpace/Final.lean')}) proves exactly this statement using only the axioms propext, Quot.sound and Classical.choice. Here are the two definitions and the theorem, verbatim:</p>
+				<h2><small>12</small>Read the formal theorems</h2>
+				<p>Both repositories contain proofs, not just proposed statements. A kernel checks a proof term against its exact proposition and permitted axioms, establishing that proposition for all the inputs it quantifies over. The statement still deserves a mathematical reading. OpenAI's is the comparator challenge ${a(URL.lean, 'SubexponentialSAT.lean')}: the file states the theorem with <code>sorry</code>, and Lean's Comparator tool checks that the proof in the library (${a(URL.final, 'SqrtLogSpace/Final.lean')}) proves exactly this statement using only the axioms propext, Quot.sound and Classical.choice. Below are selected declarations, with intervening definitions and namespaces omitted. The <a href="${BASE}research/eth/SubexponentialSAT.lean" download>complete pinned challenge</a> includes the encoding and machine semantics:</p>
+				<div id="fig-statement"></div>
+				<details class="proof-detail"><summary>OpenAI: inspect the Lean declaration and its line-by-line reading</summary>
 				<pre class="lean">${leanHtml}</pre>
 				<ol class="lean-notes">
 					<li><span>1–3</span><span><b>The time scale.</b> ${tex`\mathrm{runtimeScale}(n) = n\cdot(\ln\ln(n + 16))^2/\sqrt{\ln(n + 16)}`}, natural logarithms; the ${tex`+16`} keeps the logarithms positive for small ${tex`n`}. This is ${tex`\rho(n)`}, the weaker exponent of Proposition 6.4, not Theorem 1.1's ${tex`n \log\log n/\sqrt{\log n}`}.</span></li>
 					<li><span>5–8</span><span><b>The time bound.</b> ${tex`C\cdot(L + 1)^d\cdot 2^{A\cdot\mathrm{runtimeScale}(n)}`}, with ${tex`L`} the input's bit length. The polynomial factor is in the input length, not in ${tex`n`}, so it absorbs reading the input.</span></li>
 					<li><span>10–14</span><span><b>One machine per ${tex`k`}, constants existential.</b> For each ${tex`k \geq 2`} there exist a machine, two designated tapes and constants ${tex`C, A, S > 0`} and ${tex`d, e > 0`}. Nothing bounds the constants, so the statement is asymptotic, like the ${tex`O(\cdot)`} on paper. The constants may depend on ${tex`k`}.</span></li>
 					<li><span>15</span><span><b>Every formula.</b> For every ${tex`n`} and every CNF over Fin n with all clauses of width ${tex`\leq k`}. Formulas are Finsets of Finsets of literals, so there are no repeated clauses or literals; variables may be declared and unused.</span></li>
-					<li><span>16–18</span><span><b>The machine model.</b> A run of time steps from the initial configuration on input encodeCNF F. PrimitiveMachine has finitely many tapes over the alphabet ${tex`\{\text{blank}, 0, 1\}`}; each state reads one tape and either halts with a Boolean or moves that head or writes one symbol. One step does one such action: a multitape Turing machine. The proof's machine is compiled from a bit-level program into one with 1220 tapes.</span></li>
-					<li><span>16–18</span><span><b>The canonical encoding.</b> encodeCNF writes ${tex`n`} in unary, then the clauses as sorted lists of sorted literal codes ${tex`2v + [\text{positive}]`}, each number in unary, each list element framed by interleaved 1-bits. Because Finsets are sorted first, every formula has exactly one encoding, and ${tex`L`} is polynomial in ${tex`n`} for fixed ${tex`k`}.</span></li>
+					<li><span>16–18</span><span><b>The machine model.</b> A run of time steps from the initial configuration on input encodeCNF F. PrimitiveMachine has finitely many tapes over the alphabet ${tex`\{\text{blank}, 0, 1\}`}; each state reads one tape and either halts with a Boolean or moves that head or writes one symbol. One step does one such action: a multitape Turing machine. The tape count is fixed for the chosen machine; it cannot grow as uncharged storage with the input.</span></li>
+					<li><span>16–18</span><span><b>The canonical encoding.</b> encodeCNF writes ${tex`n`} in unary, then the clauses as sorted lists of sorted literal codes ${tex`2v + [\text{positive}]`}, each number in unary, each list element framed by interleaved 1-bits. Because Finsets are sorted first, every formula has exactly one encoding, and ${tex`L=O(n+mnk+m)`} under this encoding. Since distinct width-${tex`k`} clauses number at most ${tex`\sum_{j\le k}\binom{2n}{j}`}, this is polynomial in ${tex`n`} for fixed ${tex`k`}. Unary literal codes cost ${tex`O(n)`}, not an exponential in the variable count.</span></li>
 					<li><span>19–25</span><span><b>Exact output.</b> On halting, the count tape holds exactly the binary digits of SAT.count F, defined in the file as the cardinality of the set of satisfying assignments, at most ${tex`n + 1`} bits, least significant first. The answer tape holds one bit, ${tex`\text{count} > 0`}, and the machine halts in the accepting or rejecting state accordingly. So it both counts and decides.</span></li>
 					<li><span>26–27</span><span><b>Time.</b> The number of steps is at most runtimeBound C A d L n.</span></li>
 					<li><span>28–33</span><span><b>Space, at every prefix.</b> For every intermediate configuration reached within the run, visitedSpace, the sum over tapes of the span of cells the head has visited, is at most ${tex`S(L+1)^e`}. This is a polynomial-space guarantee on the whole run, not only at the end.</span></li>
 				</ol>
-				<p><b>What it does not certify.</b> It does not certify the paper's sharper Theorem 1.1: the Lean bound has ${tex`(\log\log n)^2`} where the 25 October manuscript has ${tex`\log\log n`}, and nothing about the ${tex`m \leq Dn`} case. That is the gap between 378.md's two paragraphs. It does not certify the reading "ETH is false" either. That step needs the standard facts that a multitape Turing machine is polynomially equivalent to the RAM model, and that 3-CNFs have polynomial encoding length; both are routine, but they are outside the formal statement. It does not give the constants, so it does not tell you when the algorithm beats ${tex`2^n`}. And it says nothing about the paper's other corollaries. Anthropic's Lean files take a different approach: ${a(URL.anthropicLean, 'MainResults.lean')} defines ${tex`s_3`} over Mathlib's multi-stack Turing machines and states ETHIsFalse as ${tex`\lnot(0 < s_3)`} directly, together with a Main Theorem with explicit exponent ${tex`2^{C\cdot\min\{km/\sqrt{\log m},\ k^2 n \log\log n/\sqrt{\log n}\}}`} and one constant ${tex`C`} for all ${tex`k`}. It has no space bound, and it is checked by a second, independent kernel (nanoda); OpenAI's comparator configuration disables that check. Anthropic's appendix adds that its Lean development "was written by AI models and reviewed by other instances of the same models; at the time of writing no person is known to have checked it".</p>
-				<div class="aside">The lesson from the Navier–Stokes claims (see the ${a(URL.ns, 'Lean-vs-paper audit')}) applies here: a green check certifies the formal statement, and that statement still needs its own reading against the claim. The paper is a separate object. Here the formal statements are short and conventional, which is the best case, and the gap that matters is not between Lean and the claim. It is between a ${tex`2^{o(n)}`} theorem and anything a computer could run.</div>
+				</details>
+				<h3 class="eth-subheading">The formal bound already crosses the ETH boundary</h3>
+				<p>OpenAI’s comparator proves the squared-loglog exponent, with polynomial space. It does not establish the sharper Appendix D bound, its special sparse-input rate, or every paper corollary. This difference does not weaken the ETH conclusion: for either fixed ${tex`r=1`} or ${tex`r=2`},</p>
+				<div class="study-eq">${texBlock`\frac{n(\log\log n)^r/\sqrt{\log n}}{n}=\frac{(\log u)^r}{\sqrt u}\longrightarrow0\qquad(u=\log n\to\infty).`}</div>
+				<p>The polynomial input factor is also ${tex`2^{o(n)}`} on normalized fixed-width formulas, since ${tex`L=\operatorname{poly}(n)`}. Arbitrarily repeated or relabeled input is handled with an explicit ${tex`\operatorname{poly}(L)`} factor in the bridge target. The <a href="#growth">growth calculator</a> compares both exponents without pretending that their hidden constants are practical.</p>
+				<details class="proof-detail"><summary>Why the polynomial input factor is compatible with positive-rate ETH</summary><p>After relabeling and removing duplicates, a 3-CNF has at most ${tex`O(n^3)`} distinct clauses and a polynomial-length encoding. For each fixed rate ${tex`\eta`}, its polynomial time factor contributes only ${tex`O(\log n)`} to the exponent:</p><div class="study-eq">${texBlock`c\,2^{\eta n}\operatorname{poly}(n)=2^{\eta n+O(\log n)}.`}</div><p>To meet any target rate ${tex`\delta>0`}, choose the algorithm for ${tex`\eta=\delta/2`}. Its polynomial degree is now fixed, so ${tex`O(\log n)\le\delta n/2`} eventually; a constant absorbs the finitely many smaller inputs. Arbitrarily repeated original input still requires polynomial overhead in its actual length. This argument explains the usual convention; it is not a claim that this site checked the bridge’s complete Lean dependency tree.</p></details>
+				<h3 class="eth-subheading">Anthropic supplies two proved endpoints</h3>
+				<p>${a(ETH_URL.anthropicSolution, 'Solution.lean')} proves ${tex`\texttt{MainResults.ETHIsFalse}`} and ${tex`\texttt{MainResults.MainTheorem}`}. The first negates a positive SAT exponent over finite-alphabet Mathlib FinTM2 machines. The second supplies one counting machine and one constant ${tex`C`} for all widths, with exponent ${tex`C\min\{km/\sqrt{\log m},\ k^2n\log\log n/\sqrt{\log n}\}`}. It assumes ${tex`k\ge1`}, ${tex`n\ge4`}, ${tex`m\ge2`}, no duplicate clauses, and every declared variable occurring. Small cases and normalization require handling; unused variables multiply the restored count by their free choices. No space guarantee is stated there.</p>
+				<h3 class="eth-subheading">From the original models to a shared ETH definition</h3>
+				<p>The original OpenAI declaration does not literally end in ${tex`\neg\mathrm{ETH}`}. The later ${a(ETH_URL.bridgeSource, 'composed Lean theorems')} do: OpenAI’s proof passes through Hawkley’s links to Anthropic’s statement, and both routes use a proved simulation and encoding bridge to complexitylib’s ETH on cslib’s deterministic multitape machine. The November 4–5 reports describe those entire chains checked in a single Lean version. The earlier model-conversion and version questions should therefore be read together with these later answers.</p>
+				<details class="proof-detail"><summary>Why a challenge file can contain sorry</summary><p>The challenge specifies the proposition to prove. Its placeholder is not accepted as the solution: the comparator matches the supplied proof’s type to the challenge and restricts its axioms. The reports list <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Acceptance with <code>sorryAx</code> would be a materially different claim; it is not what these records report.</p><p>OpenAI’s release configuration disabled nanoda. That describes the original configuration, not all later runs: ${a(ETH_URL.kernelReport, 'independent records report both original proofs checked by Lean and nanoda')}. The later ported-chain records specify their own checker configurations and resource limits.</p></details>
+				<div class="aside"><b>A proof has a precise conclusion.</b> Kernel checking establishes the formal proposition; definition review connects its terms to the intended problem. Simulation and encoding arguments can themselves be formalized, as these bridges demonstrate. Human explanations make the mechanism easier to understand and reuse; they are not an extra condition for a checked derivation to be a proof.</div>
 			</section>
 
-			<section id="review">
-				<h2><small>13</small>Verification and review</h2>
-				<p>OpenAI's announcement (26 October 2026) describes a new release process: for the computer-science result it formed "an external group of collaborators to explain the result, while making the AI output publicly available for anyone to examine and build on". The group is led by <b>Russell Impagliazzo</b> and <b>Ramamohan Paturi</b> of UC San Diego, who proposed ETH with Francis Zane, and <b>Ryan Williams</b> of MIT. The announcement lists four principles: transparency (no non-disclosure agreements), no academic credit sought by OpenAI, recognition for the group's explanatory work, and independence (participation is voluntary and unpaid). OpenAI agreed to the group's requests that all raw data of the results be made public, and that it fund a conference on the implications of the work for the field.</p>
-				<blockquote class="q">Our involvement should not be taken as certification of the claim. A result of this significance requires careful, independent scrutiny and an understanding that others can reconstruct, question, and build upon.<cite>Impagliazzo, Paturi, Williams, ${a(URL.letter, 'message to the TCS community')}, released with the announcement (accessed 27–29 October 2026)</cite></blockquote>
-				<p>The letter separates two efforts. The first is organizing the community's examination of the claim: how researchers can contribute independently while sharing questions, gaps, corrections and verified steps; how to make the argument accessible; and how to study its consequences "while clearly distinguishing established conclusions from possibilities that remain to be explored". The second is developing norms for AI-generated breakthroughs: early access and conflicts of interest, credit for checking and explaining work, and supporting students as methods change. It proposes a virtual meeting before the end of 2026, a community repository maintained by the three, a feedback form and a discussion blog, and links Anthropic's refutation among the resources.</p>
-				<p>Early reactions, as reported on 27 October: Paturi told the Washington Times "If it holds up, it would be a major advance in our understanding of the limits of computation". Williams told TechCrunch the proof has "two or three alien-looking parts". Fedor Fomin told New Scientist "This came as a complete surprise, a shock … Nobody I know expected it", and Leslie Ann Goldberg said "Assuming that it is confirmed, this is an enormous breakthrough" (quotes as collected on Wikipedia's ETH article).</p>
-				<div class="columns">
-					<div class="panel" style="--c: var(--accent)">
-						<h3>Established, as of 29 October 2026</h3>
-						<ul>
-							<li>Two independent manuscripts, both dated October 2026, claim deterministic #${tex`k`}-SAT in ${tex`2^{O(n \log\log n/\sqrt{\log n})}`}</li>
-							<li>Both have Lean proofs of formal statements that imply ${tex`s_3 = 0`}, checked by the respective repositories' tooling</li>
-							<li>OpenAI's Lean statement includes polynomial space; its exponent is the weaker ${tex`n(\log\log n)^2/\sqrt{\log n}`}</li>
-							<li>All artifacts are public; the review group signed no NDAs</li>
-						</ul>
-					</div>
-					<div class="panel" style="--c: var(--green)">
-						<h3>Open</h3>
-						<ul>
-							<li>Independent human verification of either natural-language proof</li>
-							<li>A human-readable exposition; how the two proofs relate</li>
-							<li>Machine-checking of OpenAI's sharper Theorem 1.1</li>
-							<li>Which ETH- and SETH-based results have a second foundation, and which problems actually get faster</li>
-							<li>Whether the exponent can go below ${tex`n/\sqrt{\log n}`}, and whether any of this can be made practical</li>
-						</ul>
-					</div>
-				</div>
-			</section>
-
-			<section id="sources">
-				<h2><small>14</small>Sources</h2>
-				<ol class="sources">
-					<li>OpenAI, ${a(URL.paper, 'The Exponential Time Hypothesis is False')}, 17 October 2026, revised 25 October 2026. Theorem 1.1, §§2–6, Appendices A, D.</li>
-					<li>OpenAI, ${a(URL.doc, 'lean/docs/378.md')} (scope of the formalization, latest commit 26 October 2026) and ${a(URL.lean, 'ComparatorChallenges/SubexponentialSAT.lean')}.</li>
-					<li>OpenAI, ${a(URL.announce, 'Working with academic communities to build scientific understanding')}, 26 October 2026 (read via the Internet Archive).</li>
-					<li>Claude (Anthropic), ${a(URL.anthropicPdf, `A ${tex`2^{o(n)}`} Time Algorithm for 3-SAT`)}, 26 October 2026, and ${a(URL.anthropic, 'anthropics/formal-math/eth')} (README, MainResults.lean).</li>
-					<li>R. Impagliazzo, R. Paturi, R. Williams, ${a(URL.letter, 'Message to the TCS Community on ETH')}, October 2026.</li>
-					<li>${a(URL.wikiEth, 'Wikipedia: Exponential time hypothesis')} (reactions from the Washington Times, TechCrunch, New Scientist, Business Insider, 27 October 2026); ${a(URL.wikiAI, 'Wikipedia: List of mathematical discoveries by artificial intelligence')}.</li>
-					<li>${a(URL.unite, 'Unite.AI')}, ${a(URL.tnw, 'The Next Web')}, 26–27 October 2026.</li>
-					<li>R. Impagliazzo, R. Paturi, On the complexity of k-SAT, JCSS 62 (2001); R. Impagliazzo, R. Paturi, F. Zane, Which problems have strongly exponential complexity?, JCSS 63 (2001).</li>
-					<li>U. Schöning, A probabilistic algorithm for k-SAT and constraint satisfaction problems, FOCS 1999; R. Paturi, P. Pudlák, M. Saks, F. Zane, An improved exponential-time algorithm for k-SAT, J. ACM 52 (2005).</li>
-				</ol>
-				<p style="color:var(--dim);font-size:13px">Every figure except the history chart and the timeline computes what it shows: the solvers, the threshold sweep, the sparsification tree, the parameter costs, the swap matrix, the parity lift and the eight-square identity run in the page and are checked against brute force or exact arithmetic. Figures 6–9 are faithful small-scale versions of steps of the two proofs, not the algorithms themselves, which only pay off for astronomically large ${tex`n`}.</p>
-			</section>
+			${reviewChapter}
+			${sourcesChapter}
 		</article>
 	</div>
 	${footHtml('eth')}`;
 
+SECTIONS.forEach(([id], i) => {
+	const label = document.querySelector(`#${id} h2 small`);
+	if (label) label.textContent = /^\d+$/.test(label.textContent ?? '') ? String(i + 1) : `${i + 1} · ${label.textContent}`;
+});
+
+mountFigure('fig-proofmap', proofmapFigure);
+mountFigure('fig-verification', verificationFigure);
+mountFigure('fig-statement', statementFigure);
+mountFigure('fig-transport', transportFigure);
+mountFigure('fig-hermite', hermiteFigure);
+mountFigure('fig-frontier', frontierFigure);
+mountFigure('fig-segmentation', segmentationFigure);
+mountFigure('fig-evidence', evidenceFigure);
+mountFigure('fig-sources', sourcesFigure);
 mountFigure('fig-bench', benchFigure);
 mountFigure('fig-phase', phaseFigure);
 mountFigure('fig-history', historyFigure);
@@ -355,6 +365,15 @@ mountFigure('fig-web', webFigure);
 mountFigure('fig-pillars', pillarsFigure);
 mountFigure('fig-sampling', samplingFigure);
 mountFigure('fig-transfers', transfersFigure);
+
+// Keep dense legacy diagrams legible on phones; scrolling stays inside the figure.
+for (const svg of app.querySelectorAll<SVGSVGElement>('.fig-body > svg')) {
+	if (svg.viewBox.baseVal.width < 800) continue;
+	const scroll = document.createElement('div'); scroll.className = 'eth-wide-plot'; scroll.tabIndex = 0;
+	scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', 'Wide mathematical diagram; scroll horizontally');
+	const hint = document.createElement('p'); hint.className = 'eth-scroll-note'; hint.textContent = 'Scroll the diagram horizontally to inspect its labels.';
+	svg.before(hint, scroll); scroll.append(svg);
+}
 
 // Hero: the timeline thumbnail, full size
 heroThumb(app.querySelector<HTMLElement>('.hero-thumb')!, thumb);

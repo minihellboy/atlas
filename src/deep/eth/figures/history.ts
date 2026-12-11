@@ -26,7 +26,7 @@ export const BOUNDS: Bound[] = [
 	{ year: 2019, who: 'Hansen–Kaplan–Zamir–Zwick: biased PPSZ', base: 1.30704, track: 'rand', src: 'STOC 2019' },
 	{ year: 2026, who: 'Jiang–Cai (preprint)', base: 1.307031578, track: 'rand', src: 'OpenAI §1.1.1' },
 	{ year: 2026, who: 'Kutzkov: complementary branching, #3-SAT', base: 1.637, track: 'count', src: 'OpenAI §1.1.2' },
-	{ year: 2026.8, who: 'OpenAI; Anthropic (claimed): 2^{o(n)}', base: 1, track: 'count', src: 'deterministic, counts' },
+	{ year: 2026.8, who: 'OpenAI; Anthropic: subexponential', base: 1, track: 'count', src: 'deterministic, counts' },
 ];
 
 const COLOR: Record<Track, string> = { rand: C.blue, det: C.violet, count: C.green };
@@ -40,7 +40,7 @@ export function historyFigure(host: HTMLElement): void {
 		host,
 		'Figure 3',
 		'Forty years of exponents for 3-SAT',
-		`Each point is a worst-case bound ${tex`c^n`}, polynomial factors dropped; the line for each track steps down to the best value known at the time. Before 2026 every improvement changed the base ${tex`c`} by a little, and all of them were exponential: ${tex`c > 1`}. The October 2026 claims are deterministic, count solutions, and run in ${tex`2^{o(n)}`}, which on this scale is ${tex`c = 1`} for every fixed base (and is not polynomial; see Figure 4). Sources: the related-work sections of the two papers, except where the right column says otherwise. Hover a row.`,
+		`Each point is a worst-case bound ${tex`c^n`}, polynomial factors dropped; the line for each track steps down to the best value known at the time. Before 2026 every improvement changed the base ${tex`c`} by a little, and all of them were exponential: ${tex`c > 1`}. The October 2026 constructions are deterministic, count solutions, and run in ${tex`2^{o(n)}`}, whose limiting effective base ${tex`T(n)^{1/n}`} is 1 (and is not polynomial; see Figure 4). Sources: the related-work sections of the two papers, except where the right column says otherwise. Focus or hover a row.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	const px = (y: number): number => G.x0 + ((y - 1982) / (2028 - 1982)) * (G.x1 - G.x0);
@@ -48,7 +48,7 @@ export function historyFigure(host: HTMLElement): void {
 	axes(svg, G, [1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025].map((y) => [y, String(y)]), [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7].map((b) => [b, b.toFixed(1)]), px, py);
 	label(svg, G.x0, G.y0 - 22, 'base c of the best bound cⁿ', 13, C.text, serif);
 	el('line', { x1: G.x0, x2: G.x1, y1: py(4 / 3), y2: py(4 / 3), stroke: C.dim, 'stroke-dasharray': '2 5' }, svg);
-	label(svg, G.x0 + 6, py(1) - 8, 'c = 1: subexponential (2^{o(n)})', 10, C.accent);
+	label(svg, G.x0 + 6, py(1) - 8, 'limiting base 1: subexponential', 10, C.accent);
 	el('line', { x1: G.x0, x2: G.x1, y1: py(1), y2: py(1), stroke: C.accent, 'stroke-opacity': 0.5 }, svg);
 
 	// Step lines: the running best per track
@@ -74,12 +74,12 @@ export function historyFigure(host: HTMLElement): void {
 	label(svg, 1076, T.y, 'BASE c', 9, C.dim, { 'text-anchor': 'end' });
 	BOUNDS.forEach((b, i) => {
 		const y = T.y + 22 + i * T.row;
-		const row = el('g', { style: 'cursor: default' }, svg);
+		const row = el('g', { style: 'cursor: default', tabindex: 0, role: 'group', 'aria-label': `${b.who}, ${Math.floor(b.year)}, ${b.base === 1 ? 'limiting base 1' : `base ${b.base}`}` }, svg);
 		el('rect', { x: T.x - 4, y: y - 15, width: 484, height: T.row - 2, fill: 'transparent' }, row);
 		el('rect', { x: T.x, y: y - 8, width: 6, height: 6, fill: b.base === 1 ? C.accent : COLOR[b.track] }, row);
 		label(row, T.x + 12, y - 2, String(Math.floor(b.year)), 11, C.muted);
 		label(row, T.x + 56, y - 2, b.who, 11, b.base === 1 ? C.accent : C.text);
-		label(row, 1076, y - 2, b.base === 1 ? '1 (o(n))' : b.base.toFixed(b.base === 4 / 3 ? 3 : String(b.base).length > 6 ? 5 : 3), 11, b.base === 1 ? C.accent : C.text, { 'text-anchor': 'end' });
+		label(row, 1076, y - 2, b.base === 1 ? '→ 1' : b.base.toFixed(b.base === 4 / 3 ? 3 : String(b.base).length > 6 ? 5 : 3), 11, b.base === 1 ? C.accent : C.text, { 'text-anchor': 'end' });
 		row.addEventListener('mouseenter', () => {
 			ring.setAttribute('cx', String(px(b.year)));
 			ring.setAttribute('cy', String(py(b.base)));
@@ -87,6 +87,8 @@ export function historyFigure(host: HTMLElement): void {
 			srcLine.textContent = `${b.who} · ${TRACK[b.track]} · source: ${b.src}`;
 		});
 		row.addEventListener('mouseleave', () => ring.setAttribute('visibility', 'hidden'));
+		row.addEventListener('focus', () => row.dispatchEvent(new Event('mouseenter')));
+		row.addEventListener('blur', () => ring.setAttribute('visibility', 'hidden'));
 		dots[i].addEventListener('mouseenter', () => row.dispatchEvent(new Event('mouseenter')));
 	});
 	// Legend under the chart
@@ -94,5 +96,5 @@ export function historyFigure(host: HTMLElement): void {
 		el('rect', { x: G.x0 + i * 170, y: G.y1 + 30, width: 10, height: 10, fill: COLOR[t] }, svg);
 		label(svg, G.x0 + 16 + i * 170, G.y1 + 39, TRACK[t], 10, C.muted);
 	});
-	const srcLine = label(svg, T.x, H - 8, 'Hover a row for its source.', 10, C.dim);
+	const srcLine = label(svg, T.x, H - 8, 'Focus or hover a row for its source.', 10, C.dim);
 }

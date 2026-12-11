@@ -26,16 +26,17 @@ app.innerHTML = `
 		</div>
 	</header>
 	<section class="study-paths" aria-labelledby="study-paths-title">
-		<p class="eyebrow">Research snapshot · 29 October 2026</p>
+		<p class="eyebrow">Research snapshots · 29 October–15 November 2026</p>
 		<h2 id="study-paths-title">Follow the mechanism</h2>
 		<p>Read a theorem through the operation that makes its proof work. These paths connect exact experiments, the missing uniform estimate, and consequences for computing.</p>
 		<div class="study-path-grid">
+			<a href="${BASE}deep/quasirh/#amplification"><b>Amplify a common signal</b><span>Sixth powers → cancellation → a zero-free half-plane</span></a>
 			<a href="${BASE}deep/threesum/#wanted"><b>Compute only what is needed</b><span>Sparse outputs → bilinear identities → graph algorithms</span></a>
 			<a href="${BASE}deep/kls/#proof"><b>Control every observable</b><span>Tilts → cumulants → spectral gaps → sampling</span></a>
 			<a href="${BASE}deep/localsmoothing/#question"><b>Account for every scale</b><span>Focusing → logarithms → regularity → Fourier analysis</span></a>
 			<a href="${BASE}deep/eth/#web"><b>Track the size of a reduction</b><span>Counting → encodings → which speedups transfer</span></a>
 		</div>
-		<p class="study-scope">Fifteen primary PDFs fetched at pinned versions. Selected statements and proof mechanisms cross-checked; this is an exposition, with no independent full proof audit or Lean rebuild. Each deep dive links its original sources.</p>
+		<p class="study-scope">Source manifests pin twenty-two primary PDFs. The quasi-RH study also includes a downloaded Lean source snapshot and exact checks of selected proof calculations. These are targeted reviews, with no independent full proof certification or local Lean rebuild. Each deep dive links its original sources.</p>
 	</section>
 	<main class="deep-list"></main>
 	<section class="foundations-head" hidden>

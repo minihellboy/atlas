@@ -45,9 +45,9 @@ export function satisfies(f: CNF, a: ArrayLike<boolean | number>): boolean {
 	return f.clauses.every((c) => c.some((l) => litTrue(l, !!a[litVar(l)])));
 }
 
-export interface Result {
+export interface Result<Count extends number | bigint = number | bigint> {
 	sat: boolean | null; // null: an incomplete solver gave up
-	count?: number; // #SAT, for the counters
+	count?: Count; // #SAT; the component counter uses exact BigInt arithmetic
 	nodes: number; // what the solver counts as work: assignments, decisions, flips or trials
 	ms: number;
 	witness?: boolean[];
@@ -58,7 +58,7 @@ const now = (): number => (typeof performance !== 'undefined' ? performance.now(
 
 // --- Brute force: all 2ⁿ assignments as bit masks ------------------------------
 
-export function bruteForce(f: CNF): Result {
+export function bruteForce(f: CNF): Result<number> {
 	const t0 = now();
 	const { n } = f;
 	if (n > 30) throw new Error('brute force is limited to n ≤ 30');
@@ -173,27 +173,27 @@ export function dpll(f: CNF, maxNodes = Infinity): Result {
 
 // --- #SAT: DPLL counting with connected components and a component cache ------------
 
-export function countSAT(f: CNF, maxNodes = Infinity): Result {
+export function countSAT(f: CNF, maxNodes = Infinity): Result<bigint> {
 	const t0 = now();
-	const cache = new Map<string, number>();
+	const cache = new Map<string, bigint>();
 	let nodes = 0, gaveUp = false;
 
 	// Counts assignments of the variables in vars satisfying clauses (all clause
 	// variables are in vars). Clauses are reduced: no assigned literals left.
-	const count = (clauses: number[][], vars: number[]): number => {
-		if (gaveUp) return 0;
-		if (!clauses.length) return 2 ** vars.length;
-		for (const c of clauses) if (!c.length) return 0;
+	const count = (clauses: number[][], vars: number[]): bigint => {
+		if (gaveUp) return 0n;
+		if (!clauses.length) return 1n << BigInt(vars.length);
+		for (const c of clauses) if (!c.length) return 0n;
 		// Unit propagation: a unit literal is forced, the count is that of the rest
 		const unit = clauses.find((c) => c.length === 1);
 		if (unit) return count(assign(clauses, unit[0]), vars.filter((v) => v !== litVar(unit[0])));
 		// Split into connected components (variables linked by sharing a clause)
 		const comps = components(clauses, vars);
 		if (comps.length > 1) {
-			let prod = 1;
+			let prod = 1n;
 			for (const [cl, vs] of comps) {
 				prod *= count(cl, vs);
-				if (!prod) return 0;
+				if (!prod) return 0n;
 			}
 			return prod;
 		}
@@ -206,11 +206,11 @@ export function countSAT(f: CNF, maxNodes = Infinity): Result {
 		let v = -1, best = -1;
 		for (const [u, k] of occ) if (k > best) [v, best] = [u, k];
 		const rest = vars.filter((u) => u !== v);
-		let total = 0;
+		let total = 0n;
 		for (const l of [v + 1, -(v + 1)]) {
 			if (++nodes > maxNodes) {
 				gaveUp = true;
-				return 0;
+				return 0n;
 			}
 			total += count(assign(clauses, l), rest);
 		}
@@ -219,7 +219,7 @@ export function countSAT(f: CNF, maxNodes = Infinity): Result {
 	};
 	const vars = Array.from({ length: f.n }, (_, v) => v);
 	const total = count(f.clauses.map((c) => [...new Set(c)]).filter((c) => !c.some((l) => c.includes(-l))), vars);
-	return { sat: gaveUp ? null : total > 0, count: gaveUp ? undefined : total, nodes, ms: now() - t0, gaveUp };
+	return { sat: gaveUp ? null : total > 0n, count: gaveUp ? undefined : total, nodes, ms: now() - t0, gaveUp };
 }
 
 // Sets literal l true: drops satisfied clauses, removes the false literal elsewhere

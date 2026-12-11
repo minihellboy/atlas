@@ -3,7 +3,7 @@ import { createSvg, el, text, type Thumb } from '../../overview/thumbs/svg';
 // Left: counting satisfying assignments of a real random 3-CNF formula by
 // brute force, 2ⁿ assignments. Right: log₂ of running time against n for
 // brute force 2ⁿ, the best known 3-SAT bound ≈ 1.307ⁿ, and a 2^{o(n)} curve
-// (here n / log₂ n, an illustrative shape, not the claimed algorithm's bound).
+// (here n / log₂ n, an illustrative shape, not either algorithm's bound).
 function rng(seed: number): () => number {
 	let s = seed;
 	return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
@@ -48,7 +48,7 @@ export const thumb: Thumb = (host) => {
 	text(svg, P.x0, P.y0 - 8, 'log₂ time vs n', { 'font-size': 8, fill: '#9a9aaa' });
 	text(svg, px(84), py(96), '2ⁿ', { 'font-size': 8, fill: '#9a9aaa' });
 	text(svg, P.x1, py(62) - 4, '1.307ⁿ', { 'font-size': 8, fill: '#6fb3f2', 'text-anchor': 'end' });
-	text(svg, P.x1, py(28) + 10, '2^{o(n)} claimed', { 'font-size': 8, fill: '#d3b0f5', 'text-anchor': 'end' });
+	text(svg, P.x1, py(28) + 10, '2^{o(n)} bound', { 'font-size': 8, fill: '#d3b0f5', 'text-anchor': 'end' });
 	text(svg, 10, 175, 'ETH says 3-SAT needs 2^{Ω(n)}; o(n) curve is schematic', { 'font-size': 7.5, fill: '#5c5c6c' });
 
 	let shown = -1;

@@ -25,7 +25,7 @@ export function growthFigure(host: HTMLElement): void {
 		host,
 		'Figure 4',
 		'What "subexponential" buys: a growth calculator',
-		`Left: wall-clock time at ${tex`10^9`} operations per second, polynomial factors and hidden constants dropped (the claimed bounds then use the constant ${tex`c`} in their exponent). Right: the exponent per variable, ${tex`\log_2 T / n`}, for astronomically large ${tex`n`}; brute force is 1, and a bound is subexponential exactly when this tends to 0. Neither paper states its constant. With ${tex`c = 1`} the sparse bound beats ${tex`1.307^n`} from ${tex`n \approx 800`}; with the constants the proofs actually give, the crossovers move to the vertical lines on the right: ${tex`n`} around ${tex`10^{10^8}`} or ${tex`10^{10^{10}}`}, according to the Anthropic paper's own estimates and the paper parameters computed in Figure 5.`,
+		`Left: wall-clock time at ${tex`10^9`} operations per second, polynomial factors and hidden constants dropped (the displayed bound shapes then use the constant ${tex`c`} in their exponent). Right: the exponent per variable, ${tex`\log_2 T / n`}, for astronomically large ${tex`n`}; brute force is 1, and a bound is subexponential exactly when this tends to 0. This comparison suppresses polynomial factors and does not extract a usable implementation constant. With ${tex`c = 1`} the sparse bound beats ${tex`1.307^n`} from ${tex`n \approx 800`}; the separate source-specific upper-bound estimates are marked by vertical lines on the right: ${tex`n`} around ${tex`10^{10^8}`} or ${tex`10^{10^{10}}`}, according to the Anthropic paper's own estimates and the paper parameters computed in Figure 5.`,
 	);
 	const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, fig.body);
 	let n = 100, c = 1;
@@ -114,7 +114,7 @@ export function growthFigure(host: HTMLElement): void {
 				cross.textContent = x === null ? 'never (n ≤ 10^(10¹⁴))' : x === 0 ? 'always' : `n ≈ ${bigN(x)}`;
 			}
 		});
-		note.textContent = `c = ${c < 0.1 ? c.toFixed(3) : c.toFixed(2)} in the exponent of the three claimed bounds`;
+		note.textContent = `c = ${c < 0.1 ? c.toFixed(3) : c.toFixed(2)} in the exponent of the three displayed bound shapes`;
 	}
 
 	slider(fig.controls, 'n', { min: 1, max: 4, step: 0.01, value: Math.log10(n), format: (v) => String(Math.round(10 ** v)) }, (v) => {
